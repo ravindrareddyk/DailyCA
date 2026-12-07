@@ -1,6 +1,5 @@
 import json
 import os
-import re
 import sys
 from datetime import datetime, timezone, timedelta
 from typing import List
@@ -8,7 +7,6 @@ from pydantic import BaseModel
 from google import genai
 from google.genai import types
 
-# 1. Verify API key exists
 api_key = os.environ.get("GEMINI_API_KEY", "").strip()
 if not api_key:
     print("ERROR: GEMINI_API_KEY secret is missing or empty in GitHub Repository Secrets.")
@@ -19,7 +17,6 @@ now_ist = datetime.now(IST)
 today_str = now_ist.strftime("%Y-%m-%d")
 readable_date = now_ist.strftime("%B %d, %Y")
 
-# 2. Define strict JSON output schema
 class Article(BaseModel):
     id: str
     date: str
@@ -53,52 +50,68 @@ class DailyCABundle(BaseModel):
 
 client = genai.Client(api_key=api_key)
 
-prompt = f"""
-You are an expert UPSC, SSC, and Banking exam educator. Search for the most important Indian and global current affairs from the past 24 hours up to {readable_date} (IST).
-Focus strictly on: Polity & Governance, Economy & Banking, Science & Technology, Environment, Defence & IR, and Government Schemes.
-
-Generate 6 high-yield articles, 6 flashcards, and 5 MCQs.
-Rules:
-- Use today's date "{today_str}" for all article dates and IDs (e.g., "ca-{today_str}-1").
-- category must be one of: "Polity & Governance", "Economy & Banking", "Science & Tech", "Environment", "Government Schemes", "Defence & IR".
-- summary should be ~60 words covering Who, What, Where, and Key Figures.
-- prelimsPoints should contain 2 to 3 crisp factual bullets.
-- mainsPerspective should be 2 sentences on analytical significance.
-- options must have exactly 4 choices, and answerIndex must be 0, 1, 2, or 3.
+# STEP 1: Fetch grounded news using Google Search (no JSON mime type here)
+search_prompt = f"""
+Search for the 6 most important Indian and global current affairs from the past 24 hours up to {readable_date} (IST) relevant for UPSC, SSC, and Banking exams.
+Cover: Polity & Governance, Economy & Banking, Science & Technology, Environment, Defence & IR, and Government Schemes.
+For each of the 6 news items, provide:
+1. Exact headline and category
+2. Relevant exams (UPSC, SSC, Banking)
+3. A 60-word factual summary (Who, What, Where, Key Figures)
+4. 2-3 Prelims factual bullet points
+5. 2 sentences on Mains/Interview analytical significance
+6. Official source (e.g., PIB, RBI, The Hindu, ISRO)
 """
 
 try:
-    response = client.models.generate_content(
+    print("Step 1: Fetching live news with Google Search grounding...")
+    search_resp = client.models.generate_content(
         model="gemini-2.5-flash",
-        contents=prompt,
+        contents=search_prompt,
         config=types.GenerateContentConfig(
             tools=[types.Tool(google_search=types.GoogleSearch())],
-            response_mime_type="application/json",
-            response_schema=DailyCABundle,
             temperature=0.2,
         ),
     )
+    grounded_notes = search_resp.text
 except Exception as e:
-    print(f"Gemini API call failed: {e}")
+    print(f"Step 1 (Google Search grounding) failed: {e}")
     sys.exit(1)
 
-raw_text = (response.text or "").strip()
-# Extract JSON object safely in case any wrapper text exists
-match = re.search(r"\{.*\}", raw_text, flags=re.DOTALL)
-if not match:
-    print(f"Failed to find JSON in model output:\n{raw_text[:500]}")
+# STEP 2: Convert grounded notes into strict JSON schema (no tools here)
+format_prompt = f"""
+Convert the following verified current affairs report into the required JSON schema.
+Use today's date "{today_str}" for all article dates and IDs (e.g., "ca-{today_str}-1", "fc-{today_str}-1", "mcq-{today_str}-1").
+Ensure category is strictly one of: "Polity & Governance", "Economy & Banking", "Science & Tech", "Environment", "Government Schemes", "Defence & IR".
+Create 6 articles, 6 flashcards, and 5 competitive exam MCQs (each with 4 options and answerIndex 0-3) based strictly on this report:
+
+{grounded_notes}
+"""
+
+try:
+    print("Step 2: Formatting into strict JSON schema...")
+    json_resp = client.models.generate_content(
+        model="gemini-2.5-flash",
+        contents=format_prompt,
+        config=types.GenerateContentConfig(
+            response_mime_type="application/json",
+            response_schema=DailyCABundle,
+            temperature=0.1,
+        ),
+    )
+    new_data = json.loads(json_resp.text)
+except Exception as e:
+    print(f"Step 2 (JSON formatting) failed: {e}")
     sys.exit(1)
 
-new_data = json.loads(match.group(0))
-
-# 3. Load existing news.json and merge
+# STEP 3: Merge with existing news.json
 existing = {"lastUpdated": "", "articles": [], "flashcards": [], "mcqs": []}
 if os.path.exists("news.json"):
     try:
         with open("news.json", "r", encoding="utf-8") as f:
             existing = json.load(f)
-    except Exception as e:
-        print(f"Warning: Could not read existing news.json ({e}), starting fresh.")
+    except Exception:
+        pass
 
 existing_titles = {a.get("title") for a in existing.get("articles", [])}
 fresh_articles = [a for a in new_data.get("articles", []) if a.get("title") not in existing_titles]
