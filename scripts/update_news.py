@@ -1,6 +1,7 @@
 import json
 import os
 import sys
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
@@ -17,22 +18,30 @@ if not api_key:
 IST = timezone(timedelta(hours=5, minutes=30))
 now_ist = datetime.now(IST)
 today_str = now_ist.strftime("%Y-%m-%d")
+month_str = now_ist.strftime("%Y-%m")
 readable_date = now_ist.strftime("%B %d, %Y")
 
 MODEL_ID = "gemini-3.5-flash-lite"
 
-# Official National, International & Andhra Pradesh RSS feeds (100% free)
+# Comprehensive 12-Feed Magazine Source List (National, International, Environment, Economy & Andhra Pradesh)
 RSS_FEEDS = [
     ("PIB Press Releases", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"),
     ("The Hindu National", "https://www.thehindu.com/news/national/feeder/default.rss"),
     ("The Hindu International", "https://www.thehindu.com/news/international/feeder/default.rss"),
     ("The Hindu Economy", "https://www.thehindu.com/business/Economy/feeder/default.rss"),
+    ("The Hindu Sci-Tech", "https://www.thehindu.com/sci-tech/feeder/default.rss"),
+    ("The Hindu Environment", "https://www.thehindu.com/sci-tech/energy-and-environment/feeder/default.rss"),
     ("The Hindu Andhra Pradesh", "https://www.thehindu.com/news/national/andhra-pradesh/feeder/default.rss"),
+    ("Indian Express Explained", "https://indianexpress.com/section/explained/feed/"),
+    ("Indian Express India", "https://indianexpress.com/section/india/feed/"),
+    ("LiveMint Economy", "https://www.livemint.com/rss/economy"),
+    ("Down To Earth Environment", "https://www.downtoearth.org.in/rss/environment"),
+    ("New Indian Express AP", "https://www.newindianexpress.com/states/andhra-pradesh/rssfeed/?id=174&getXmlFeed=true"),
 ]
 
-def fetch_rss_headlines(limit_per_feed=7) -> str:
+def fetch_rss_headlines(limit_per_feed=10) -> str:
     collected = []
-    headers = {"User-Agent": "Mozilla/5.0 (compatible; DailyCABot/1.0)"}
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; DailyCAMagazineBot/2.0)"}
     for source_name, url in RSS_FEEDS:
         try:
             req = urllib.request.Request(url, headers=headers)
@@ -43,14 +52,18 @@ def fetch_rss_headlines(limit_per_feed=7) -> str:
             for item in items:
                 title = (item.findtext("title") or "").strip()
                 desc = (item.findtext("description") or "").strip()
-                clean_desc = ET.tostring(ET.fromstring(f"<d>{desc}</d>"), encoding="unicode", method="text") if "<" in desc else desc
+                if "<" in desc:
+                    try:
+                        desc = ET.tostring(ET.fromstring(f"<d>{desc}</d>"), encoding="unicode", method="text")
+                    except Exception:
+                        pass
                 if title:
-                    collected.append(f"[{source_name}] {title} — {clean_desc[:220]}")
+                    collected.append(f"[{source_name}] {title} — {desc.strip()[:320]}")
         except Exception as e:
             print(f"Warning: Could not fetch {source_name}: {e}")
     return "\n".join(collected)
 
-class Article(BaseModel):
+class MagazineArticle(BaseModel):
     id: str
     date: str
     region: str
@@ -58,6 +71,7 @@ class Article(BaseModel):
     exams: List[str]
     title: str
     summary: str
+    detailedAnalysis: str
     prelimsPoints: List[str]
     mainsPerspective: str
     source: str
@@ -79,77 +93,123 @@ class MCQ(BaseModel):
     answerIndex: int
     explanation: str
 
-class DailyCABundle(BaseModel):
-    articles: List[Article]
+class MagazineEditionBatch(BaseModel):
+    articles: List[MagazineArticle]
     flashcards: List[Flashcard]
     mcqs: List[MCQ]
 
-print("Step 1: Fetching live National, International & Andhra Pradesh headlines...")
+print("Step 1: Fetching 120+ live headlines across 12 National, International, Sci-Tech & AP feeds...")
 live_headlines = fetch_rss_headlines()
 if not live_headlines:
     print("ERROR: Could not fetch any RSS headlines.")
     sys.exit(1)
 
-prompt = f"""
-You are an expert UPSC, APPSC (Andhra Pradesh), SSC, and Banking exam educator. Today is {readable_date} (IST).
-Below are live news headlines fetched today from PIB, The Hindu (National, International, Economy, and Andhra Pradesh):
-
-{live_headlines}
-
-Select the 8 MOST exam-relevant items (at least 4 National, 2 International, and 2 Andhra Pradesh state governance/economy/scheme items; ignore routine crime/politics).
-
-Convert them into the required JSON schema:
-- Use today's date "{today_str}" for all article dates and IDs (e.g., "ca-{today_str}-1").
-- region must be strictly one of: "National", "International", or "Andhra Pradesh".
-- category must be strictly one of: "Polity & Governance", "Economy & Banking", "Science & Tech", "Environment", "Government Schemes", "Defence & IR".
-- exams must include applicable tags from ["UPSC", "APPSC", "SSC", "Banking"].
-- summary: ~60 words covering Who, What, Where, and Key Figures.
-- prelimsPoints: 2 to 3 crisp factual bullets.
-- mainsPerspective: 2 sentences on analytical significance.
-- Create 6 flashcards and 5 competitive exam MCQs (4 options each, answerIndex 0-3) covering National, International, and Andhra Pradesh items.
-"""
-
 client = genai.Client(api_key=api_key)
 
-try:
+def generate_batch(batch_label: str, focus_instruction: str, id_prefix: str) -> dict:
+    prompt = f"""
+You are the Chief Editor of a premier 50-page monthly UPSC, APPSC (Andhra Pradesh), SSC, and Banking Current Affairs Magazine (like Vision IAS Monthly + Eenadu Pratibha).
+Today is {readable_date} (IST).
+
+Below are today's raw news feeds:
+{live_headlines}
+
+TASK ({batch_label}):
+{focus_instruction}
+
+Write MAGAZINE-GRADE, IN-DEPTH exam notes (NOT short newspaper snippets):
+- Use today's date "{today_str}" for all article dates and IDs (e.g., "{id_prefix}-{today_str}-1").
+- region must be strictly one of: "National", "International", or "Andhra Pradesh".
+- category must be strictly one of: "Polity & Governance", "Economy & Banking", "Science & Tech", "Environment", "Government Schemes", "Defence & IR".
+- exams: applicable tags from ["UPSC", "APPSC", "SSC", "Banking"].
+- summary: 60-word crisp overview (Who, What, Where, Why in news).
+- detailedAnalysis: 150-200 word comprehensive magazine explanation covering constitutional/statutory provisions, historical background, institutional mechanism, and key statistics.
+- prelimsPoints: 4 to 5 high-yield factual bullets for Prelims, APPSC, SSC, and Banking.
+- mainsPerspective: 3-4 sentences covering significance, challenges, and way forward for UPSC/APPSC Mains.
+- Also generate 5 active-recall flashcards and 5 statement-based/factual MCQs (4 options, answerIndex 0-3) from these exact topics.
+"""
     response = client.models.generate_content(
         model=MODEL_ID,
         contents=prompt,
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
-            response_schema=DailyCABundle,
+            response_schema=MagazineEditionBatch,
         ),
     )
-    new_data = json.loads(response.text)
+    return json.loads(response.text)
+
+try:
+    print("Step 2A: Generating Batch 1 (Polity, Governance, Schemes & Andhra Pradesh APPSC - 8 deep articles)...")
+    batch_1 = generate_batch(
+        "Batch 1: Polity, Schemes & Andhra Pradesh",
+        "Select the 8 MOST important items covering Indian Polity & Governance, Supreme Court/Parliament, Social Justice, Government Schemes, and at least 3 dedicated Andhra Pradesh (APPSC) governance/welfare/infrastructure items.",
+        "mag-b1"
+    )
+    time.sleep(3)
+
+    print("Step 2B: Generating Batch 2 (Economy, Banking, Sci-Tech, Environment & International - 8 deep articles)...")
+    batch_2 = generate_batch(
+        "Batch 2: Economy, Banking, Sci-Tech, Environment & IR",
+        "Select the 8 MOST important items covering RBI/Economy & Banking, Science & Technology/ISRO, Environment/Biodiversity/Climate, and International Relations/Defence (at least 3 International items).",
+        "mag-b2"
+    )
 except Exception as e:
-    print(f"Gemini generation failed: {e}")
+    print(f"Gemini magazine generation failed: {e}")
     sys.exit(1)
 
-existing = {"lastUpdated": "", "articles": [], "flashcards": [], "mcqs": []}
-if os.path.exists("news.json"):
+combined_articles = batch_1.get("articles", []) + batch_2.get("articles", [])
+combined_cards = batch_1.get("flashcards", []) + batch_2.get("flashcards", [])
+combined_mcqs = batch_1.get("mcqs", []) + batch_2.get("mcqs", [])
+
+# Save into unlimited Monthly Magazine Archive (data/YYYY-MM.json)
+os.makedirs("data", exist_ok=True)
+monthly_file = f"data/{month_str}.json"
+monthly_data = {"month": month_str, "lastUpdated": "", "articles": [], "flashcards": [], "mcqs": []}
+
+if os.path.exists(monthly_file):
     try:
-        with open("news.json", "r", encoding="utf-8") as f:
-            existing = json.load(f)
+        with open(monthly_file, "r", encoding="utf-8") as f:
+            monthly_data = json.load(f)
     except Exception:
         pass
 
-existing_titles = {a.get("title") for a in existing.get("articles", [])}
-fresh_articles = [a for a in new_data.get("articles", []) if a.get("title") not in existing_titles]
+def merge_unique(new_items, old_items, key_fn):
+    seen = {key_fn(x) for x in old_items if key_fn(x)}
+    fresh = [x for x in new_items if key_fn(x) and key_fn(x) not in seen]
+    return fresh + old_items, len(fresh)
 
-existing_fronts = {c.get("front") for c in existing.get("flashcards", [])}
-fresh_cards = [c for c in new_data.get("flashcards", []) if c.get("front") not in existing_fronts]
+monthly_data["lastUpdated"] = now_ist.strftime("%Y-%m-%d %I:%M %p IST")
+monthly_data["articles"], added_art = merge_unique(combined_articles, monthly_data.get("articles", []), lambda x: x.get("title"))
+monthly_data["flashcards"], added_fc = merge_unique(combined_cards, monthly_data.get("flashcards", []), lambda x: x.get("front"))
+monthly_data["mcqs"], added_mcq = merge_unique(combined_mcqs, monthly_data.get("mcqs", []), lambda x: x.get("question"))
 
-existing_qs = {q.get("question") for q in existing.get("mcqs", [])}
-fresh_mcqs = [q for q in new_data.get("mcqs", []) if q.get("question") not in existing_qs]
+with open(monthly_file, "w", encoding="utf-8") as f:
+    json.dump(monthly_data, f, indent=2, ensure_ascii=False)
 
-merged = {
-    "lastUpdated": now_ist.strftime("%Y-%m-%d %I:%M %p IST"),
-    "articles": (fresh_articles + existing.get("articles", []))[:90],
-    "flashcards": (fresh_cards + existing.get("flashcards", []))[:75],
-    "mcqs": (fresh_mcqs + existing.get("mcqs", []))[:60],
-}
+# Update manifest of available monthly magazines
+available_months = sorted([fn.replace(".json", "") for fn in os.listdir("data") if fn.endswith(".json") and fn != "manifest.json"], reverse=True)
+with open("data/manifest.json", "w", encoding="utf-8") as f:
+    json.dump({"months": available_months, "lastUpdated": monthly_data["lastUpdated"]}, f, indent=2)
+
+# Also keep rolling latest 250 articles in root news.json for fast initial load
+existing_root = {"lastUpdated": "", "articles": [], "flashcards": [], "mcqs": []}
+if os.path.exists("news.json"):
+    try:
+        with open("news.json", "r", encoding="utf-8") as f:
+            existing_root = json.load(f)
+    except Exception:
+        pass
+
+root_articles, _ = merge_unique(combined_articles, existing_root.get("articles", []), lambda x: x.get("title"))
+root_cards, _ = merge_unique(combined_cards, existing_root.get("flashcards", []), lambda x: x.get("front"))
+root_mcqs, _ = merge_unique(combined_mcqs, existing_root.get("mcqs", []), lambda x: x.get("question"))
 
 with open("news.json", "w", encoding="utf-8") as f:
-    json.dump(merged, f, indent=2, ensure_ascii=False)
+    json.dump({
+        "lastUpdated": monthly_data["lastUpdated"],
+        "articles": root_articles[:250],
+        "flashcards": root_cards[:200],
+        "mcqs": root_mcqs[:150],
+    }, f, indent=2, ensure_ascii=False)
 
-print(f"Success! Updated news.json for {today_str} (+{len(fresh_articles)} articles)")
+print(f"Magazine Edition Updated ({month_str}): +{added_art} deep articles (Total this month: {len(monthly_data['articles'])} articles ≈ {max(1, len(monthly_data['articles']) // 3)} print pages)")
