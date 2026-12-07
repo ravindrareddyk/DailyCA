@@ -1,6 +1,8 @@
 import json
 import os
 import sys
+import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from typing import List
 from pydantic import BaseModel
@@ -18,6 +20,36 @@ today_str = now_ist.strftime("%Y-%m-%d")
 readable_date = now_ist.strftime("%B %d, %Y")
 
 MODEL_ID = "gemini-3.5-flash-lite"
+
+# Official & trusted Indian RSS feeds (100% free, no API keys needed)
+RSS_FEEDS = [
+    ("PIB Press Releases", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"),
+    ("The Hindu National", "https://www.thehindu.com/news/national/feeder/default.rss"),
+    ("The Hindu Economy", "https://www.thehindu.com/business/Economy/feeder/default.rss"),
+    ("The Hindu Sci-Tech", "https://www.thehindu.com/sci-tech/feeder/default.rss"),
+    ("LiveMint Economy", "https://www.livemint.com/rss/economy"),
+]
+
+def fetch_rss_headlines(limit_per_feed=8) -> str:
+    collected = []
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; DailyCABot/1.0)"}
+    for source_name, url in RSS_FEEDS:
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                xml_data = resp.read()
+            root = ET.fromstring(xml_data)
+            items = root.findall(".//item")[:limit_per_feed]
+            for item in items:
+                title = (item.findtext("title") or "").strip()
+                desc = (item.findtext("description") or "").strip()
+                # Strip basic HTML tags from description
+                clean_desc = ET.tostring(ET.fromstring(f"<d>{desc}</d>"), encoding="unicode", method="text") if "<" in desc else desc
+                if title:
+                    collected.append(f"[{source_name}] {title} — {clean_desc[:220]}")
+        except Exception as e:
+            print(f"Warning: Could not fetch {source_name}: {e}")
+    return "\n".join(collected)
 
 class Article(BaseModel):
     id: str
@@ -50,61 +82,48 @@ class DailyCABundle(BaseModel):
     flashcards: List[Flashcard]
     mcqs: List[MCQ]
 
-client = genai.Client(api_key=api_key)
-
-# STEP 1: Fetch grounded news using Google Search
-search_prompt = f"""
-Search for the 6 most important Indian and global current affairs from the past 24 hours up to {readable_date} (IST) relevant for UPSC, SSC, and Banking exams.
-Cover: Polity & Governance, Economy & Banking, Science & Technology, Environment, Defence & IR, and Government Schemes.
-For each of the 6 news items, provide:
-1. Exact headline and category
-2. Relevant exams (UPSC, SSC, Banking)
-3. A 60-word factual summary (Who, What, Where, Key Figures)
-4. 2-3 Prelims factual bullet points
-5. 2 sentences on Mains/Interview analytical significance
-6. Official source (e.g., PIB, RBI, The Hindu, ISRO)
-"""
-
-try:
-    print(f"Step 1: Fetching live news with Google Search grounding ({MODEL_ID})...")
-    search_resp = client.models.generate_content(
-        model=MODEL_ID,
-        contents=search_prompt,
-        config=types.GenerateContentConfig(
-            tools=[types.Tool(google_search=types.GoogleSearch())],
-        ),
-    )
-    grounded_notes = search_resp.text
-except Exception as e:
-    print(f"Step 1 (Google Search grounding) failed: {e}")
+print("Step 1: Fetching live headlines from PIB, The Hindu, and Mint RSS feeds...")
+live_headlines = fetch_rss_headlines()
+if not live_headlines:
+    print("ERROR: Could not fetch any RSS headlines.")
     sys.exit(1)
 
-# STEP 2: Convert grounded notes into strict JSON schema
-format_prompt = f"""
-Convert the following verified current affairs report into the required JSON schema.
-Use today's date "{today_str}" for all article dates and IDs (e.g., "ca-{today_str}-1", "fc-{today_str}-1", "mcq-{today_str}-1").
-Ensure category is strictly one of: "Polity & Governance", "Economy & Banking", "Science & Tech", "Environment", "Government Schemes", "Defence & IR".
-Create 6 articles, 6 flashcards, and 5 competitive exam MCQs (each with 4 options and answerIndex 0-3) based strictly on this report:
+print(f"Fetched {len(live_headlines.splitlines())} raw news items. Generating exam briefing with {MODEL_ID}...")
 
-{grounded_notes}
+prompt = f"""
+You are an expert UPSC, SSC, and Banking exam educator. Today is {readable_date} (IST).
+Below are live news headlines and summaries fetched today from PIB, The Hindu, and Mint:
+
+{live_headlines}
+
+Select the 6 MOST exam-relevant items for UPSC Civil Services, SSC CGL, and IBPS/RBI Banking exams (prioritizing Polity & Governance, Economy & Banking, Science & Tech, Environment, Defence & IR, and Government Schemes; ignore routine crime/politics/entertainment).
+
+Convert them into the required JSON schema:
+- Use today's date "{today_str}" for all article dates and IDs (e.g., "ca-{today_str}-1", "fc-{today_str}-1", "mcq-{today_str}-1").
+- category must be strictly one of: "Polity & Governance", "Economy & Banking", "Science & Tech", "Environment", "Government Schemes", "Defence & IR".
+- summary: ~60 words covering Who, What, Where, and Key Figures.
+- prelimsPoints: 2 to 3 crisp factual bullets for Prelims/SSC/Banking.
+- mainsPerspective: 2 sentences on analytical significance for UPSC Mains / interviews.
+- Create 6 flashcards and 5 competitive exam MCQs (4 options each, answerIndex 0-3) based on these 6 items.
 """
 
+client = genai.Client(api_key=api_key)
+
 try:
-    print("Step 2: Formatting into strict JSON schema...")
-    json_resp = client.models.generate_content(
+    response = client.models.generate_content(
         model=MODEL_ID,
-        contents=format_prompt,
+        contents=prompt,
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
             response_schema=DailyCABundle,
         ),
     )
-    new_data = json.loads(json_resp.text)
+    new_data = json.loads(response.text)
 except Exception as e:
-    print(f"Step 2 (JSON formatting) failed: {e}")
+    print(f"Gemini generation failed: {e}")
     sys.exit(1)
 
-# STEP 3: Merge with existing news.json
+# Merge with existing news.json
 existing = {"lastUpdated": "", "articles": [], "flashcards": [], "mcqs": []}
 if os.path.exists("news.json"):
     try:
