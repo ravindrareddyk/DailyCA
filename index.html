@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RaviCA – Daily & 6-Month Exam Current Affairs (UPSC • APPSC • SSC • Banking)</title>
+  <title>RetainCA – Daily & 6-Month Exam Current Affairs (UPSC • APPSC • SSC • Banking)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -87,7 +87,7 @@
         </div>
         <div>
           <div class="flex items-center gap-1.5">
-            <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">RaviCA</span>
+            <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">RetainCA</span>
             <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">DailyCA</span>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">National • International • Andhra Pradesh (APPSC)</p>
@@ -163,7 +163,7 @@
 
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
             <select id="month-filter" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">
-              <option value="ALL">All Months (6M)</option>
+              <option value="ALL">All Months (Magazine Archive)</option>
               <option value="2026-12">Dec 2026</option>
               <option value="2026-11">Nov 2026</option>
               <option value="2026-10">Oct 2026</option>
@@ -438,7 +438,11 @@
           <span class="text-[11px] uppercase tracking-wider font-bold text-slate-400">Include:</span>
           <label class="inline-flex items-center gap-2 cursor-pointer">
             <input id="toggle-weekly-briefs" type="checkbox" checked class="rounded text-indigo-600" />
-            <span>Part I: Topic Briefs</span>
+            <span>Part I: Magazine Notes</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input id="toggle-weekly-deep" type="checkbox" checked class="rounded text-indigo-600" />
+            <span>Include 200-Word Deep Analysis</span>
           </label>
           <label class="inline-flex items-center gap-2 cursor-pointer">
             <input id="toggle-weekly-oneliners" type="checkbox" checked class="rounded text-indigo-600" />
@@ -522,6 +526,7 @@
           exams: ["UPSC", "SSC", "Banking"],
           title: "Ayushman Bharat PM-JAY Crosses 50 Crore Ayushman Cards Milestone",
           summary: "The National Health Authority (NHA) under the Ministry of Health and Family Welfare announced that over 50 crore Ayushman Cards have been issued under AB PM-JAY, offering ₹5 lakh annual cashless secondary and tertiary hospitalization cover across 39,728 empanelled hospitals. Women constitute 49.4% of beneficiaries, with Uttar Pradesh leading all states.",
+          detailedAnalysis: "Launched in September 2018 as the second pillar of Ayushman Bharat alongside Health and Wellness Centres (now Ayushman Arogya Mandirs), AB PM-JAY is the world's largest publicly funded health assurance scheme. Eligibility is determined using Socio-Economic Caste Census (SECC) 2011 deprivation criteria, later expanded to include all senior citizens aged 70 years and above irrespective of income under the Vay Vandana Card. Funding is shared between the Centre and States in a 60:40 ratio (90:10 for North-Eastern and Himalayan states). The National Health Authority (NHA) acts as the apex implementing body, utilizing the Transaction Management System (TMS) and National Anti-Fraud Unit (NAFU) to prevent claim abuse.",
           prelimsPoints: [
             "Coverage: ₹5 lakh per family per year for secondary and tertiary care hospitalization.",
             "Gender Equity: Women account for 49.4% of total Ayushman cardholders nationwide.",
@@ -538,6 +543,7 @@
           exams: ["APPSC", "UPSC", "SSC"],
           title: "61st All-India DGsP/IGsP Conference Concludes at IISER Tirupati, Andhra Pradesh",
           summary: "The 61st All-India Conference of Directors General and Inspectors General of Police concluded at IISER Tirupati, Andhra Pradesh, with deliberations led by PM Narendra Modi and Home Minister Amit Shah. Key outcomes include a Narcotics Control Vision Document (2026–29), review of the three new criminal laws (BNS, BNSS, BSA), and a roadmap for AI-enabled SMART policing by 2047.",
+          detailedAnalysis: "Organized annually by the Intelligence Bureau (IB) under the Union Ministry of Home Affairs, the DGsP/IGsP Conference serves as India's highest internal security brainstorming forum. Since 2014, the conference has been hosted across diverse strategic locations outside New Delhi to foster cooperative security federalism. At IISER Tirupati, sessions focused on countering synthetic drug trafficking along the Bay of Bengal maritime corridor, operationalizing e-Sakshya and Inter-operable Criminal Justice System (ICJS 2.0) under the Bharatiya Nagarik Suraksha Sanhita (BNSS), and neutralizing left-wing extremism and cyber-financial fraud syndicates.",
           prelimsPoints: [
             "Venue: IISER Tirupati, Andhra Pradesh (December 4–6, 2026).",
             "Key Policy Output: Narcotics Control Vision Document (2026–29) and coastal security framework.",
@@ -554,6 +560,7 @@
           exams: ["Banking", "UPSC", "SSC"],
           title: "RBI MPC Hikes Policy Repo Rate by 50 bps to 6.00% Under Calibrated Tightening",
           summary: "The six-member Monetary Policy Committee (MPC), chaired by RBI Governor Sanjay Malhotra, voted 5–1 to raise the policy repo rate by 50 basis points to 6.00% to contain retail inflation. Consequently, the Standing Deposit Facility (SDF) rate stands at 5.75% and the Marginal Standing Facility (MSF) rate at 6.25%, while FY27 GDP growth is projected at 7.5%.",
+          detailedAnalysis: "Constituted under Section 45ZB of the amended RBI Act, 1934, the six-member Monetary Policy Committee (three RBI officials and three external members appointed by the Central Government) is mandated to maintain price stability while keeping in mind the objective of growth. Under the Flexible Inflation Targeting (FIT) framework, the CPI inflation target is set at 4% with a tolerance band of +/- 2%. The Standing Deposit Facility (SDF) introduced in 2022 acts as the floor of the Liquidity Adjustment Facility (LAF) corridor without requiring government securities as collateral, while the Marginal Standing Facility (MSF) serves as the ceiling.",
           prelimsPoints: [
             "Revised Policy Rates: Repo Rate = 6.00% | SDF = 5.75% | MSF & Bank Rate = 6.25%.",
             "Macro Projections (FY27): Real GDP growth projected at 7.5%; CPI inflation at 5.3%.",
@@ -570,6 +577,7 @@
           exams: ["UPSC", "SSC"],
           title: "India & Germany Finalize USD 8 Billion Project-75I Submarine Deal",
           summary: "India and Germany finalized commercial terms for an approximately USD 8 billion defence agreement under Project-75 (India) to construct six advanced conventional submarines equipped with Air-Independent Propulsion (AIP) technology. The project involves technology transfer to an Indian shipyard to strengthen indigenous underwater deterrence in the Indian Ocean Region.",
+          detailedAnalysis: "Approved by the Defence Acquisition Council (DAC), Project-75 (India) is the follow-on submarine acquisition programme to the Kalvari-class (Scorpene) submarines built under Project-75 at Mazagon Dock Shipbuilders Limited (MDL). Unlike conventional diesel-electric submarines that must surface or snorkel every few days to recharge batteries, Fuel-Cell Air-Independent Propulsion (AIP) enables submarines to remain submerged for up to two to three weeks, drastically lowering acoustic and radar detectability. Executed under the Strategic Partnership (SP) model of the Defence Acquisition Procedure (DAP), the deal includes phased indigenous content and land-attack cruise missile integration.",
           prelimsPoints: [
             "Project Name: Project-75 (India) / P-75I for six conventional submarines.",
             "Key Technology: Air-Independent Propulsion (AIP) enabling prolonged underwater endurance.",
@@ -586,6 +594,7 @@
           exams: ["APPSC", "UPSC"],
           title: "Andhra Pradesh Rolls Out 'Mee Bhoomi–Blockchain' & Swarna Andhra @2047 P4 Model",
           summary: "The Government of Andhra Pradesh launched tamper-proof blockchain-backed land records under the upgraded 'Mee Bhoomi' portal alongside the Public-Private-People Partnership (P4) poverty eradication framework under Swarna Andhra @2047. The P4 model connects high-net-worth mentors and diaspora with bottom-20% families across all 26 districts.",
+          detailedAnalysis: "Aligned with Viksit Bharat @2047, the Swarna Andhra @2047 vision document sets ten guiding principles (Padi Sutralu) to transform Andhra Pradesh into a USD 2.4 trillion economy with a per capita income exceeding USD 42,000. Its flagship social innovation, the P4 (Public-Private-People Partnership) model, mobilizes top-10% affluent citizens, corporates, and global Telugu diaspora ('Margadarsis') to adopt and mentor bottom-20% underprivileged families ('Bangaru Kutumbam') in education, skilling, and entrepreneurship. Concurrently, Mee Bhoomi 2.0 integrates Distributed Ledger Technology (DLT) with digital pattadar passbooks and geo-referenced resurvey maps.",
           prelimsPoints: [
             "Swarna Andhra @2047 Target: USD 2.4 trillion state economy with 15%+ annual GSDP growth.",
             "P4 Initiative: Public-Private-People Partnership pairing affluent families with underprivileged households.",
@@ -602,6 +611,7 @@
           exams: ["UPSC", "SSC"],
           title: "COP31 Climate Summit Concludes with New Global Adaptation Finance Compact",
           summary: "The 31st UN Climate Change Conference (COP31) concluded with a consensus roadmap to triple global adaptation finance by 2030 and operationalize direct access windows under the Loss and Damage Fund for climate-vulnerable developing nations and small island states.",
+          detailedAnalysis: "Building upon the New Collective Quantified Goal (NCQG) on climate finance and the Global Goal on Adaptation (GGA) framework established under the Paris Agreement (Article 7), COP31 addressed the persistent adaptation finance gap highlighted in the UNEP Adaptation Gap Report. Historically, over 75% of global climate finance has flowed toward mitigation rather than adaptation, predominantly as debt-creating loans rather than grants. The new compact establishes simplified direct-access windows for National Implementing Entities (such as NABARD in India) under the Loss and Damage Fund.",
           prelimsPoints: [
             "Key Outcome: Commitment to triple international adaptation finance flows by 2030.",
             "Loss & Damage Fund: Simplified direct-access protocols for coastal and agrarian communities.",
@@ -618,6 +628,7 @@
           exams: ["APPSC", "UPSC", "Banking"],
           title: "Kakinada Green Hydrogen & Ammonia Valley Receives ₹45,000 Crore Investment Boost",
           summary: "Under the Andhra Pradesh Integrated Clean Energy Policy, the Kakinada Green Hydrogen Valley secured ₹45,000 crore in Phase-I commitments to establish 1.5 MTPA green ammonia export capacity powered by round-the-clock hybrid solar-wind-pumped storage projects.",
+          detailedAnalysis: "Recognized as a major Green Hydrogen Hub under the Union Government's National Green Hydrogen Mission (NGHM), the Kakinada industrial corridor leverages deep-water port infrastructure, industrial water availability, and round-the-clock renewable energy from Rayalaseema's solar-wind and Pumped Storage Hydro Projects (PSPs) in Kurnool and Nandyal districts. Under the AP Integrated Clean Energy Policy, green hydrogen and green ammonia developers receive 100% exemption on electricity duty, wheeling charge waivers, and capital subsidies to make green molecules cost-competitive with grey hydrogen.",
           prelimsPoints: [
             "Hub Location: Kakinada Deep Water Port & SEZ corridor, Andhra Pradesh.",
             "Policy Alignment: AP Integrated Clean Energy Policy (targeting 160 GW renewable capacity).",
@@ -634,6 +645,7 @@
           exams: ["UPSC", "SSC"],
           title: "ISRO Successfully Completes Gaganyaan Uncrewed Orbital Test Flight (G1)",
           summary: "ISRO successfully executed the first uncrewed orbital test mission (Gaganyaan-G1) aboard the human-rated LVM3 launch vehicle from Satish Dhawan Space Centre, Sriharikota, validating the Environmental Control and Life Support System (ECLSS) and crew module splashdown recovery in the Bay of Bengal.",
+          detailedAnalysis: "The Gaganyaan programme aims to demonstrate indigenous human spaceflight capability by launching a three-member crew into a 400 km Low Earth Orbit (LEO) for a three-day mission and safely returning them to Earth. The human-rated LVM3 (HLVM3) features an upgraded Crew Escape System (CES) powered by quick-acting solid motors to pull the Orbital Module away in case of launch anomalies. During the G1 flight, the half-humanoid robot 'Vyommitra' tested cabin microgravity ergonomics, thermal protection tiles during atmospheric re-entry, and parachute deceleration systems.",
           prelimsPoints: [
             "Launch Vehicle: Human-rated LVM3 (HLVM3) from SDSC SHAR, Sriharikota (Andhra Pradesh).",
             "Onboard Payload: Vyommitra humanoid robot monitoring cabin pressure and thermal parameters.",
@@ -650,6 +662,7 @@
           exams: ["APPSC", "Banking"],
           title: "Vijayawada-Headquartered Coastal Local Area Bank Granted Scheduled Bank Status",
           summary: "The Reserve Bank of India included Coastal Local Area Bank Ltd., headquartered in Vijayawada, Andhra Pradesh, in the Second Schedule of the RBI Act, 1934, enabling it to access RBI liquidity windows (LAF/MSF) and expand MSME and agri-value-chain lending across coastal districts.",
+          detailedAnalysis: "Local Area Banks (LABs) were introduced in 1996 as low-cost regional institutions to mobilize rural savings and bridge credit gaps within a contiguous area of up to three to five districts. Coastal Local Area Bank Ltd., established in 1999 in Vijayawada, serves the Krishna, Guntur, East Godavari, West Godavari, and Visakhapatnam economic belt. Inclusion in the Second Schedule under Section 42(6)(a) of the RBI Act, 1934 requires a minimum paid-up capital and reserves benchmark and sound financial health, entitling the bank to borrow from the RBI at Bank Rate/Repo Rate and participate in clearing houses.",
           prelimsPoints: [
             "Headquarters: Vijayawada, Andhra Pradesh.",
             "Statutory Provision: Included under the Second Schedule of the Reserve Bank of India Act, 1934.",
@@ -666,6 +679,7 @@
           exams: ["UPSC", "Banking", "SSC"],
           title: "BRICS+ Launches Cross-Border Instant Settlement Pilot 'BRICS Pay Bridge'",
           summary: "Central banks of BRICS+ member nations inaugurated the 'BRICS Pay Bridge' interoperability pilot to settle bilateral trade invoices in local currencies, reducing foreign exchange conversion costs and settlement delays for MSME exporters.",
+          detailedAnalysis: "Following the expansion of BRICS to include major energy and trade economies (Egypt, Ethiopia, Iran, Saudi Arabia, and the UAE), reducing transaction friction in intra-BRICS trade became a key financial priority. BRICS Pay Bridge links national fast-payment networks (such as India's UPI, Brazil's PIX, and Russia's SPFS) using decentralized messaging gateways without relying exclusively on third-currency correspondent banks. For India, this complements the RBI's Special Rupee Vostro Account (SRVA) mechanism introduced in July 2022 to internationalize the Rupee.",
           prelimsPoints: [
             "Objective: Direct local-currency cross-border settlement among BRICS+ central banks.",
             "Alignment: Complements India's UPI-based bilateral cross-border payment linkages.",
@@ -682,6 +696,7 @@
           exams: ["APPSC", "UPSC"],
           title: "Andhra Pradesh Launches 'Matsyakarula Sevalo' & Polavaram Diaphragm Wall Fast-Track",
           summary: "The Andhra Pradesh government disbursed ₹20,000 per family to over 1.29 lakh marine fisherfolk families under 'Matsyakarula Sevalo' for the annual marine fishing ban period, while simultaneously approving accelerated completion schedules for the Polavaram Irrigation Project's new diaphragm wall.",
+          detailedAnalysis: "Along the east coast of India, the Union Government enforces a uniform 61-day marine fishing ban from April 15 to June 14 every year to allow fish stocks to spawn and replenish. Under 'Matsyakarula Sevalo', Andhra Pradesh doubles the livelihood compensation to ₹20,000 per eligible marine fisherfolk family via Direct Benefit Transfer (DBT). Simultaneously, the Polavaram Irrigation Project—declared a National Project under Section 90 of the Andhra Pradesh Reorganisation Act, 2014—is designed to irrigate 7.2 lakh acres, generate 960 MW hydropower, and divert 80 TMC of Godavari water to the Krishna river basin.",
           prelimsPoints: [
             "Matsyakarula Sevalo: ₹20,000 financial relief per fisherfolk family during the 61-day marine ban.",
             "Polavaram Project: Multi-purpose national irrigation project on the Godavari River in Eluru/Alluri districts.",
@@ -698,6 +713,7 @@
           exams: ["UPSC", "SSC"],
           title: "India Adds 5 New Ramsar Wetlands, Taking National Total to 90 Sites",
           summary: "On the occasion of Summer Solstice and International Yoga Day, the Union Environment Ministry announced the designation of five new Ramsar Wetlands of International Importance, raising India's tally to 90 sites—the highest in South Asia.",
+          detailedAnalysis: "Adopted in 1971 in the Iranian city of Ramsar and enforced in 1975, the Ramsar Convention on Wetlands is an intergovernmental treaty providing the framework for the conservation and wise use of wetlands and their resources. India ratified the convention in 1982, with Chilika Lake (Odisha) and Keoladeo National Park (Rajasthan) designated as its first two Ramsar sites. Under the Wetlands (Conservation and Management) Rules, 2017 notified under the Environment (Protection) Act, 1986, State Wetland Authorities oversee ecological management and prohibit industrial encroachment.",
           prelimsPoints: [
             "Total Ramsar Sites in India: Reached 90 wetlands across the country.",
             "Convention: Ramsar Convention on Wetlands (signed in 1971 in Ramsar, Iran).",
@@ -1019,6 +1035,7 @@
         exams: Array.isArray(item.exams) && item.exams.length > 0 ? item.exams : ["UPSC", "SSC", "Banking"],
         title: item.title || "Current Affairs Update",
         summary: item.summary || "",
+        detailedAnalysis: item.detailedAnalysis || "",
         prelimsPoints: Array.isArray(item.prelimsPoints) && item.prelimsPoints.length > 0
           ? item.prelimsPoints
           : (Array.isArray(item.examFacts) ? item.examFacts : [item.summary || "Key exam highlight"]),
@@ -1037,15 +1054,34 @@
       }
     }
 
+    function formatMonthLabel(ym) {
+      const [y, m] = ym.split("-");
+      const names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const idx = parseInt(m, 10) - 1;
+      return names[idx] ? `${names[idx]} ${y}` : ym;
+    }
+
     async function syncAllData(manualTrigger = false) {
       const syncDot = document.getElementById("sync-dot");
       const syncLabel = document.getElementById("sync-label");
       syncLabel.textContent = "Syncing...";
 
-      const [liveNews, archive6m] = await Promise.all([
+      // Fetch daily news.json, optional archive_6m.json, and data/manifest.json in parallel
+      const [liveNews, archive6m, manifest] = await Promise.all([
         fetchJsonSafe("./news.json"),
-        fetchJsonSafe("./archive_6m.json")
+        fetchJsonSafe("./archive_6m.json"),
+        fetchJsonSafe("./data/manifest.json")
       ]);
+
+      // Fetch all monthly magazine shards listed in data/manifest.json (e.g., data/2026-12.json)
+      let monthlyBundles = [];
+      let manifestMonths = [];
+      if (manifest && Array.isArray(manifest.months) && manifest.months.length > 0) {
+        manifestMonths = manifest.months.filter(m => /^\d{4}-\d{2}$/.test(m));
+        monthlyBundles = await Promise.all(
+          manifestMonths.map(m => fetchJsonSafe(`./data/${m}.json`))
+        );
+      }
 
       let mergedArticles = [];
       let mergedFlashcards = [];
@@ -1098,7 +1134,8 @@
         });
       };
 
-      // Priority order: 1. Daily live news.json -> 2. External archive_6m.json -> 3. Built-in 6-month archive
+      // Priority order: 1. Monthly Magazine Editions (data/YYYY-MM.json) -> 2. Daily news.json -> 3. archive_6m.json -> 4. Built-in archive
+      monthlyBundles.forEach((b, idx) => ingestBundle(b, `mag-${manifestMonths[idx] || idx}`));
       ingestBundle(liveNews, "live");
       ingestBundle(archive6m, "arch6m");
       ingestBundle(FALLBACK_DATA, "builtin");
@@ -1109,20 +1146,22 @@
       appState.flashcards = mergedFlashcards;
       appState.mcqs = mergedMcqs;
 
-      if (liveNews && Array.isArray(liveNews.articles) && liveNews.articles.length > 0) {
+      const hasExternalData = monthlyBundles.some(b => b && b.articles?.length) || (liveNews && liveNews.articles?.length);
+      if (hasExternalData) {
         uiState.syncSource = "external";
-        uiState.lastUpdated = liveNews.lastUpdated || mergedArticles[0].date;
+        uiState.lastUpdated = (manifest && manifest.lastUpdated) || (liveNews && liveNews.lastUpdated) || mergedArticles[0].date;
+        const approxPages = Math.max(1, Math.round(mergedArticles.length / 3));
         syncDot.className = "w-2 h-2 rounded-full bg-emerald-500";
-        syncLabel.textContent = "Synced: Live + 6M";
-        document.getElementById("edition-badge").textContent = `Live Feed + 6-Month Archive • Updated ${uiState.lastUpdated}`;
-        if (manualTrigger) showToast(`Synced ${mergedArticles.length} articles (Live + 6M Archive)!`, "success");
+        syncLabel.textContent = `Magazine Synced (${mergedArticles.length})`;
+        document.getElementById("edition-badge").textContent = `Magazine Edition (${mergedArticles.length} Topics • ~${approxPages} Print Pages) • Updated ${uiState.lastUpdated}`;
+        if (manualTrigger) showToast(`Synced ${mergedArticles.length} magazine briefs across ${manifestMonths.length || 1} edition(s)!`, "success");
       } else {
         uiState.syncSource = "builtin";
         uiState.lastUpdated = FALLBACK_DATA.lastUpdated;
         syncDot.className = "w-2 h-2 rounded-full bg-amber-500";
-        syncLabel.textContent = "6M Built-in Ready";
-        document.getElementById("edition-badge").textContent = `6-Month Archive (Jun–Dec 2026) • ${mergedArticles.length} Briefs`;
-        if (manualTrigger) showToast("Loaded built-in 6-month National, International & AP archive.", "info");
+        syncLabel.textContent = "Magazine Ready";
+        document.getElementById("edition-badge").textContent = `Magazine Archive (Jun–Dec 2026) • ${mergedArticles.length} Deep Briefs`;
+        if (manualTrigger) showToast("Loaded built-in magazine briefs (National, International & AP).", "info");
       }
 
       uiState.fcIndex = 0;
@@ -1138,6 +1177,37 @@
     // 4. FILTER CONTROLS & TAB NAVIGATION
     // =========================================================================
     function populateFilterDropdowns() {
+      // Dynamically populate Month dropdowns from all loaded articles
+      const allMonths = [...new Set(appState.articles.map(a => (a.date || "").slice(0, 7)).filter(m => /^\d{4}-\d{2}$/.test(m)))].sort().reverse();
+      const monthSelect = document.getElementById("month-filter");
+      if (monthSelect) {
+        monthSelect.innerHTML = `<option value="ALL">All Months (${appState.articles.length})</option>` +
+          allMonths.map(m => {
+            const cnt = appState.articles.filter(a => (a.date || "").startsWith(m)).length;
+            return `<option value="${escapeHTML(m)}">${escapeHTML(formatMonthLabel(m))} (${cnt})</option>`;
+          }).join("");
+        monthSelect.value = allMonths.includes(uiState.selectedMonth) ? uiState.selectedMonth : "ALL";
+        uiState.selectedMonth = monthSelect.value;
+      }
+
+      const weeklyRangeSelect = document.getElementById("weekly-range-select");
+      if (weeklyRangeSelect) {
+        const prevWeeklyVal = weeklyRangeSelect.value;
+        weeklyRangeSelect.innerHTML = `
+          <option value="7">Last 7 Days (Weekly)</option>
+          <option value="14">Last 14 Days (Fortnightly)</option>
+          ${allMonths.map(m => {
+            const cnt = appState.articles.filter(a => (a.date || "").startsWith(m)).length;
+            return `<option value="${escapeHTML(m)}">${escapeHTML(formatMonthLabel(m))} Magazine (${cnt} Topics)</option>`;
+          }).join("")}
+          <option value="ALL">Complete Archive (${appState.articles.length} Topics)</option>
+          <option value="CUSTOM">Custom Date Range</option>
+        `;
+        if ([...weeklyRangeSelect.options].some(o => o.value === prevWeeklyVal)) {
+          weeklyRangeSelect.value = prevWeeklyVal;
+        }
+      }
+
       // Date dropdown filtered by selected month if applicable
       const dateSelect = document.getElementById("date-filter");
       const matchingMonthArticles = uiState.selectedMonth === "ALL"
@@ -1338,6 +1408,18 @@
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3.5">
               ${escapeHTML(art.summary)}
             </p>
+
+            ${art.detailedAnalysis ? `
+              <div class="p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 mb-3.5">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5 flex items-center gap-1.5">
+                  <span>📖</span>
+                  <span>In-Depth Magazine Background & Statutory Provisions</span>
+                </div>
+                <p class="text-xs sm:text-[13px] text-slate-700 dark:text-slate-200 leading-relaxed">
+                  ${escapeHTML(art.detailedAnalysis)}
+                </p>
+              </div>
+            ` : ""}
 
             <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-800 mb-3.5">
               <div class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1.5">
@@ -1735,6 +1817,7 @@
 
       const { filteredArticles, filteredQuizzes, rangeLabel, regionVal, examVal } = getFilteredWeeklyData();
       const showBriefs = document.getElementById("toggle-weekly-briefs").checked;
+      const showDeep = document.getElementById("toggle-weekly-deep").checked;
       const showOneLiners = document.getElementById("toggle-weekly-oneliners").checked;
       const showMcqs = document.getElementById("toggle-weekly-mcqs").checked;
       const showNotes = document.getElementById("toggle-weekly-notes").checked;
@@ -1786,6 +1869,12 @@
                           <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed mb-2.5">
                             ${escapeHTML(art.summary)}
                           </p>
+                          ${showDeep && art.detailedAnalysis ? `
+                            <div class="mb-2.5 p-3 rounded-lg bg-white border border-slate-200/90 text-xs text-slate-800 leading-relaxed">
+                              <strong class="text-slate-900 uppercase text-[10px] tracking-wider block mb-1">Background & Statutory Context:</strong>
+                              ${escapeHTML(art.detailedAnalysis)}
+                            </div>
+                          ` : ""}
                           <div class="mb-2">
                             <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-800 mb-1">Key Prelims & Factual Pointers:</div>
                             <ul class="list-disc pl-4 space-y-0.5 text-xs text-slate-800">
@@ -2130,7 +2219,7 @@
       });
 
       ["weekly-region-select", "weekly-exam-select", "weekly-start-date", "weekly-end-date",
-        "toggle-weekly-briefs", "toggle-weekly-oneliners", "toggle-weekly-mcqs", "toggle-weekly-notes"].forEach(id => {
+        "toggle-weekly-briefs", "toggle-weekly-deep", "toggle-weekly-oneliners", "toggle-weekly-mcqs", "toggle-weekly-notes"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.addEventListener("change", renderWeeklySheet);
       });
