@@ -25,6 +25,9 @@ jobs:
       - name: Install Google GenAI SDK
         run: pip install --upgrade google-genai
 
+      - name: Install Google GenAI SDK
+        run: pip install --upgrade google-genai pydantic
+
       - name: Generate and merge daily news.json
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
