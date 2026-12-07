@@ -21,16 +21,16 @@ readable_date = now_ist.strftime("%B %d, %Y")
 
 MODEL_ID = "gemini-3.5-flash-lite"
 
-# Official & trusted Indian RSS feeds (100% free, no API keys needed)
+# Official National, International & Andhra Pradesh RSS feeds (100% free)
 RSS_FEEDS = [
     ("PIB Press Releases", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"),
     ("The Hindu National", "https://www.thehindu.com/news/national/feeder/default.rss"),
+    ("The Hindu International", "https://www.thehindu.com/news/international/feeder/default.rss"),
     ("The Hindu Economy", "https://www.thehindu.com/business/Economy/feeder/default.rss"),
-    ("The Hindu Sci-Tech", "https://www.thehindu.com/sci-tech/feeder/default.rss"),
-    ("LiveMint Economy", "https://www.livemint.com/rss/economy"),
+    ("The Hindu Andhra Pradesh", "https://www.thehindu.com/news/national/andhra-pradesh/feeder/default.rss"),
 ]
 
-def fetch_rss_headlines(limit_per_feed=8) -> str:
+def fetch_rss_headlines(limit_per_feed=7) -> str:
     collected = []
     headers = {"User-Agent": "Mozilla/5.0 (compatible; DailyCABot/1.0)"}
     for source_name, url in RSS_FEEDS:
@@ -43,7 +43,6 @@ def fetch_rss_headlines(limit_per_feed=8) -> str:
             for item in items:
                 title = (item.findtext("title") or "").strip()
                 desc = (item.findtext("description") or "").strip()
-                # Strip basic HTML tags from description
                 clean_desc = ET.tostring(ET.fromstring(f"<d>{desc}</d>"), encoding="unicode", method="text") if "<" in desc else desc
                 if title:
                     collected.append(f"[{source_name}] {title} — {clean_desc[:220]}")
@@ -54,6 +53,7 @@ def fetch_rss_headlines(limit_per_feed=8) -> str:
 class Article(BaseModel):
     id: str
     date: str
+    region: str
     category: str
     exams: List[str]
     title: str
@@ -64,12 +64,14 @@ class Article(BaseModel):
 
 class Flashcard(BaseModel):
     id: str
+    region: str
     category: str
     front: str
     back: str
 
 class MCQ(BaseModel):
     id: str
+    region: str
     category: str
     examTag: str
     question: str
@@ -82,29 +84,29 @@ class DailyCABundle(BaseModel):
     flashcards: List[Flashcard]
     mcqs: List[MCQ]
 
-print("Step 1: Fetching live headlines from PIB, The Hindu, and Mint RSS feeds...")
+print("Step 1: Fetching live National, International & Andhra Pradesh headlines...")
 live_headlines = fetch_rss_headlines()
 if not live_headlines:
     print("ERROR: Could not fetch any RSS headlines.")
     sys.exit(1)
 
-print(f"Fetched {len(live_headlines.splitlines())} raw news items. Generating exam briefing with {MODEL_ID}...")
-
 prompt = f"""
-You are an expert UPSC, SSC, and Banking exam educator. Today is {readable_date} (IST).
-Below are live news headlines and summaries fetched today from PIB, The Hindu, and Mint:
+You are an expert UPSC, APPSC (Andhra Pradesh), SSC, and Banking exam educator. Today is {readable_date} (IST).
+Below are live news headlines fetched today from PIB, The Hindu (National, International, Economy, and Andhra Pradesh):
 
 {live_headlines}
 
-Select the 6 MOST exam-relevant items for UPSC Civil Services, SSC CGL, and IBPS/RBI Banking exams (prioritizing Polity & Governance, Economy & Banking, Science & Tech, Environment, Defence & IR, and Government Schemes; ignore routine crime/politics/entertainment).
+Select the 8 MOST exam-relevant items (at least 4 National, 2 International, and 2 Andhra Pradesh state governance/economy/scheme items; ignore routine crime/politics).
 
 Convert them into the required JSON schema:
-- Use today's date "{today_str}" for all article dates and IDs (e.g., "ca-{today_str}-1", "fc-{today_str}-1", "mcq-{today_str}-1").
+- Use today's date "{today_str}" for all article dates and IDs (e.g., "ca-{today_str}-1").
+- region must be strictly one of: "National", "International", or "Andhra Pradesh".
 - category must be strictly one of: "Polity & Governance", "Economy & Banking", "Science & Tech", "Environment", "Government Schemes", "Defence & IR".
+- exams must include applicable tags from ["UPSC", "APPSC", "SSC", "Banking"].
 - summary: ~60 words covering Who, What, Where, and Key Figures.
-- prelimsPoints: 2 to 3 crisp factual bullets for Prelims/SSC/Banking.
-- mainsPerspective: 2 sentences on analytical significance for UPSC Mains / interviews.
-- Create 6 flashcards and 5 competitive exam MCQs (4 options each, answerIndex 0-3) based on these 6 items.
+- prelimsPoints: 2 to 3 crisp factual bullets.
+- mainsPerspective: 2 sentences on analytical significance.
+- Create 6 flashcards and 5 competitive exam MCQs (4 options each, answerIndex 0-3) covering National, International, and Andhra Pradesh items.
 """
 
 client = genai.Client(api_key=api_key)
@@ -123,7 +125,6 @@ except Exception as e:
     print(f"Gemini generation failed: {e}")
     sys.exit(1)
 
-# Merge with existing news.json
 existing = {"lastUpdated": "", "articles": [], "flashcards": [], "mcqs": []}
 if os.path.exists("news.json"):
     try:
@@ -143,12 +144,12 @@ fresh_mcqs = [q for q in new_data.get("mcqs", []) if q.get("question") not in ex
 
 merged = {
     "lastUpdated": now_ist.strftime("%Y-%m-%d %I:%M %p IST"),
-    "articles": (fresh_articles + existing.get("articles", []))[:60],
-    "flashcards": (fresh_cards + existing.get("flashcards", []))[:50],
-    "mcqs": (fresh_mcqs + existing.get("mcqs", []))[:40],
+    "articles": (fresh_articles + existing.get("articles", []))[:90],
+    "flashcards": (fresh_cards + existing.get("flashcards", []))[:75],
+    "mcqs": (fresh_mcqs + existing.get("mcqs", []))[:60],
 }
 
 with open("news.json", "w", encoding="utf-8") as f:
     json.dump(merged, f, indent=2, ensure_ascii=False)
 
-print(f"Success! Updated news.json for {today_str} (+{len(fresh_articles)} articles, +{len(fresh_cards)} cards, +{len(fresh_mcqs)} MCQs)")
+print(f"Success! Updated news.json for {today_str} (+{len(fresh_articles)} articles)")
