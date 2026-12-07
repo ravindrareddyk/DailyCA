@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RetainCA – Daily Exam Current Affairs (UPSC • SSC • Banking)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Hide horizontal scrollbar on filter pill rows */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* 3D Flashcard Flip */
+    .perspective-1000 { perspective: 1000px; }
+    .preserve-3d { transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeSlideUp 0.25s ease-out forwards; }
+
+    /* Clean A4 Print / PDF Formatting for Weekly Revision Sheet */
+    @media print {
+      @page {
+        size: A4;
+        margin: 14mm;
+      }
+      html, body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 10.5pt !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print,
+      header,
+      nav,
+      #toast-container,
+      #template-modal,
+      #tab-feed,
+      #tab-flashcards,
+      #tab-quiz,
+      #tab-saved {
+        display: none !important;
+      }
+      #tab-weekly {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #weekly-paper-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .print-avoid-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 pb-24 md:pb-10">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="no-print fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
+
+  <!-- Top Sticky Header -->
+  <header class="no-print sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white font-extrabold text-lg shadow-sm">
+          R
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">RetainCA</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">DailyCA</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Read • Retain • Recall for UPSC, SSC & Banking</p>
+        </div>
+      </div>
+
+      <!-- Status & Utility Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <!-- Sync Status Pill + Manual Sync Button -->
+        <button id="sync-btn" title="Fetch latest news.json from repository" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all">
+          <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span id="sync-label">Checking...</span>
+        </button>
+
+        <!-- news.json Schema / Template Helper -->
+        <button id="open-template-btn" title="View news.json format & GitHub update guide" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/80 dark:hover:bg-indigo-900/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 transition-all">
+          news.json
+        </button>
+
+        <!-- Study Streak Badge -->
+        <div title="Daily Study Streak" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/80 text-amber-800 dark:text-amber-300 text-xs font-bold">
+          <span>🔥</span>
+          <span id="streak-count">1</span>
+        </div>
+
+        <!-- XP Counter -->
+        <div title="Exam Retention XP" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/80 text-emerald-800 dark:text-emerald-300 text-xs font-bold">
+          <span>⚡</span>
+          <span id="xp-count">0</span>
+          <span class="hidden sm:inline text-[10px]">XP</span>
+        </div>
+
+        <!-- Dark / Light Mode Toggle -->
+        <button id="theme-toggle-btn" aria-label="Toggle Dark Mode" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop Top Navigation Tabs -->
+    <nav class="no-print hidden md:block border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/70">
+      <div class="max-w-5xl mx-auto px-4 flex items-center gap-2 py-2 overflow-x-auto no-scrollbar">
+        <button data-tab="feed" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all shrink-0">
+          <span>📰</span> Daily Feed (Read)
+        </button>
+        <button data-tab="flashcards" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all shrink-0">
+          <span>🗂️</span> Smart Flashcards (Retain)
+          <span id="deck-badge-desktop" class="text-[11px] px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900 dark:text-indigo-300">0</span>
+        </button>
+        <button data-tab="quiz" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all shrink-0">
+          <span>🎯</span> Quiz Arena (Recall)
+        </button>
+        <button data-tab="saved" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all shrink-0">
+          <span>🔖</span> Saved & Notes
+          <span id="saved-badge-desktop" class="text-[11px] px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200">0</span>
+        </button>
+        <button data-tab="weekly" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all shrink-0">
+          <span>🖨️</span> Weekly Sheet
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-5xl mx-auto px-4 pt-5">
+
+    <!-- ==================== TAB 1: DAILY FEED (READ) ==================== -->
+    <section id="tab-feed" class="tab-panel animate-fade-up">
+      <!-- Edition Banner & Search/Date Controls -->
+      <div class="mb-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+          <div>
+            <span id="edition-badge" class="inline-block text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+              Latest Exam Briefing
+            </span>
+            <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+              Daily Current Affairs Digest
+            </h1>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <!-- Date Dropdown -->
+            <select id="date-filter" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">
+              <option value="ALL">All Dates</option>
+            </select>
+
+            <!-- Search Input -->
+            <div class="relative">
+              <input id="search-input" type="text" placeholder="Search PIB, RBI, schemes..." class="w-full sm:w-60 pl-9 pr-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <span class="absolute left-3 top-2.5 text-slate-400 text-xs">🔍</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="category-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Exam Focus Filter Pills -->
+        <div class="flex items-center gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800 overflow-x-auto no-scrollbar">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1 shrink-0">Exam Focus:</span>
+          <button data-exam="ALL" class="exam-pill active-exam-pill px-2.5 py-1 rounded-lg text-xs font-semibold shrink-0">All Exams</button>
+          <button data-exam="UPSC" class="exam-pill px-2.5 py-1 rounded-lg text-xs font-semibold shrink-0">UPSC CSE</button>
+          <button data-exam="SSC" class="exam-pill px-2.5 py-1 rounded-lg text-xs font-semibold shrink-0">SSC CGL / CHSL</button>
+          <button data-exam="Banking" class="exam-pill px-2.5 py-1 rounded-lg text-xs font-semibold shrink-0">Banking / RBI</button>
+        </div>
+      </div>
+
+      <!-- Feed Count Bar -->
+      <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-3 px-1">
+        <span id="feed-count-label">Showing 0 briefs</span>
+        <button id="reset-filters-btn" class="hidden text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Reset Filters</button>
+      </div>
+
+      <!-- Article Cards List -->
+      <div id="feed-container" class="space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SMART FLASHCARDS (RETAIN) ==================== -->
+    <section id="tab-flashcards" class="tab-panel hidden animate-fade-up">
+      <div class="max-w-2xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Active Recall Flashcards</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Tap the card to flip. Rate your recall to schedule spaced repetition & earn XP.</p>
+          </div>
+          <select id="fc-category-filter" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+            <option value="ALL">All Categories</option>
+          </select>
+        </div>
+
+        <!-- Progress Indicator -->
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2 px-1">
+          <span id="fc-counter">Card 1 of 1</span>
+          <span id="fc-mastered-label" class="text-emerald-600 dark:text-emerald-400">Mastered: 0</span>
+        </div>
+
+        <!-- 3D Flip Card -->
+        <div id="fc-card-wrapper" class="perspective-1000 w-full h-72 sm:h-80 cursor-pointer select-none mb-4">
+          <div id="fc-card-inner" class="preserve-3d relative w-full h-full">
+            <!-- Front Face -->
+            <div class="backface-hidden absolute inset-0 rounded-3xl bg-white dark:bg-slate-900 border-2 border-indigo-100 dark:border-slate-800 shadow-lg p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span id="fc-front-cat" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">Category</span>
+                <span id="fc-srs-badge" class="text-[11px] font-semibold text-slate-400">New Card</span>
+              </div>
+              <div class="my-auto text-center">
+                <p class="text-[11px] uppercase tracking-widest font-bold text-slate-400 mb-2">Question / Prompt</p>
+                <h3 id="fc-front-text" class="text-base sm:text-xl font-bold text-slate-900 dark:text-white leading-snug">
+                  Loading flashcard...
+                </h3>
+              </div>
+              <div class="text-center text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+                Tap card to reveal answer ↻
+              </div>
+            </div>
+
+            <!-- Back Face -->
+            <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-700 text-white shadow-lg p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/20">Verified Exam Fact</span>
+                <span class="text-xs opacity-80">Tap to flip back</span>
+              </div>
+              <div class="my-auto text-center">
+                <p id="fc-back-text" class="text-sm sm:text-lg font-semibold leading-relaxed">
+                  Answer appears here.
+                </p>
+              </div>
+              <div class="text-center text-[11px] opacity-80">
+                Rate how well you remembered this below ↓
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spaced Repetition Rating Buttons -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-3 mb-4">
+          <button data-srs="1" class="srs-btn p-3 rounded-2xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-900/70 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-center transition-all">
+            <div class="text-xs sm:text-sm font-extrabold">Again</div>
+            <div class="text-[10px] opacity-80">Day 1 (+5 XP)</div>
+          </button>
+          <button data-srs="7" class="srs-btn p-3 rounded-2xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/70 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-center transition-all">
+            <div class="text-xs sm:text-sm font-extrabold">Good</div>
+            <div class="text-[10px] opacity-80">Day 7 (+10 XP)</div>
+          </button>
+          <button data-srs="30" class="srs-btn p-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/70 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-center transition-all">
+            <div class="text-xs sm:text-sm font-extrabold">Mastered</div>
+            <div class="text-[10px] opacity-80">Day 30 (+20 XP)</div>
+          </button>
+        </div>
+
+        <!-- Prev / Next Navigation -->
+        <div class="flex items-center justify-between gap-3">
+          <button id="fc-prev-btn" class="flex-1 py-2.5 px-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+            ← Previous
+          </button>
+          <button id="fc-next-btn" class="flex-1 py-2.5 px-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+            Next →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: QUIZ ARENA (RECALL) ==================== -->
+    <section id="tab-quiz" class="tab-panel hidden animate-fade-up">
+      <div class="max-w-2xl mx-auto">
+        <!-- Quiz Header & Score Strip -->
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm mb-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Prelims & Banking MCQ Arena</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Test your retention with exam-pattern statement and factual MCQs.</p>
+            </div>
+            <select id="quiz-category-filter" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+              <option value="ALL">All Subjects</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100 dark:border-slate-800 text-center">
+            <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+              <div class="text-[10px] uppercase font-bold text-slate-400">Score</div>
+              <div id="quiz-score-val" class="text-sm sm:text-base font-extrabold text-indigo-600 dark:text-indigo-400">0 / 0</div>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+              <div class="text-[10px] uppercase font-bold text-slate-400">Accuracy</div>
+              <div id="quiz-accuracy-val" class="text-sm sm:text-base font-extrabold text-emerald-600 dark:text-emerald-400">0%</div>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+              <div class="text-[10px] uppercase font-bold text-slate-400">Focus Area</div>
+              <div id="quiz-weak-val" class="text-xs sm:text-sm font-bold text-amber-600 dark:text-amber-400 truncate">Balanced</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active MCQ Card -->
+        <div id="quiz-card-box" class="p-5 sm:p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span id="quiz-q-tag" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+              UPSC Prelims
+            </span>
+            <span id="quiz-q-counter" class="text-xs font-semibold text-slate-400">Question 1 of 1</span>
+          </div>
+
+          <h3 id="quiz-question-text" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-relaxed whitespace-pre-line mb-5">
+            Loading question...
+          </h3>
+
+          <div id="quiz-options-list" class="space-y-2.5 mb-5">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Explanation Box (Revealed on Answer) -->
+          <div id="quiz-explanation-box" class="hidden p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 mb-5">
+            <div id="quiz-result-banner" class="text-xs font-extrabold uppercase tracking-wider mb-1"></div>
+            <p id="quiz-explanation-text" class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <button id="quiz-prev-btn" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs sm:text-sm font-bold transition-all">
+              ← Prev
+            </button>
+            <button id="quiz-next-btn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all">
+              Next Question →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SAVED & NOTES ==================== -->
+    <section id="tab-saved" class="tab-panel hidden animate-fade-up">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm mb-4">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Bookmarked Briefs & Personal Notes</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Your saved articles and quick margin notes stored locally on your device.</p>
+        </div>
+        <button id="export-notes-btn" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all shrink-0">
+          ⬇ Export Revision Notes (.txt)
+        </button>
+      </div>
+
+      <div id="saved-container" class="space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: WEEKLY REVISION SHEET (PRINT / PDF) ==================== -->
+    <section id="tab-weekly" class="tab-panel hidden animate-fade-up">
+      <!-- Filter & Print Controls Toolbar -->
+      <div class="no-print mb-6 p-4 sm:p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xl">🖨️</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Weekend Revision Compendium & Print Mode</h2>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+              Customize your weekly compilation below, then export directly as a clean A4 PDF or standalone HTML sheet.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button id="weekly-print-btn" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs sm:text-sm font-bold shadow-md shadow-indigo-600/20 transition-all">
+              <span>🖨️ Print / Save as PDF</span>
+            </button>
+            <button id="weekly-download-html-btn" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs sm:text-sm font-bold shadow-sm transition-all">
+              <span>⬇ Download Clean HTML Sheet</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Date Range & Exam Focus Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4">
+          <div>
+            <label for="weekly-range-select" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Date Window</label>
+            <select id="weekly-range-select" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold">
+              <option value="7">Last 7 Days (From Latest)</option>
+              <option value="14">Last 14 Days (Fortnightly)</option>
+              <option value="ALL">All Synced Items</option>
+              <option value="CUSTOM">Custom Date Range</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="weekly-exam-select" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Exam Focus Filter</label>
+            <select id="weekly-exam-select" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold">
+              <option value="ALL">All Exams (UPSC • SSC • Bank)</option>
+              <option value="UPSC">UPSC Civil Services / CDS</option>
+              <option value="SSC">SSC CGL / CHSL / Railways</option>
+              <option value="Banking">Banking / RBI / IBPS / NABARD</option>
+            </select>
+          </div>
+
+          <div id="weekly-custom-dates" class="hidden sm:col-span-2 grid grid-cols-2 gap-2">
+            <div>
+              <label for="weekly-start-date" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Start Date</label>
+              <input id="weekly-start-date" type="date" class="w-full px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm" />
+            </div>
+            <div>
+              <label for="weekly-end-date" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">End Date</label>
+              <input id="weekly-end-date" type="date" class="w-full px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Inclusion Checkboxes -->
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <span class="text-[11px] uppercase tracking-wider font-bold text-slate-400">Include Sections:</span>
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input id="toggle-weekly-briefs" type="checkbox" checked class="rounded text-indigo-600 focus:ring-indigo-500" />
+            <span>Part I: Subject-Wise Topic Briefs</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input id="toggle-weekly-oneliners" type="checkbox" checked class="rounded text-indigo-600 focus:ring-indigo-500" />
+            <span>Part II: One-Liner Rapid Revision Table</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input id="toggle-weekly-mcqs" type="checkbox" checked class="rounded text-indigo-600 focus:ring-indigo-500" />
+            <span>Part III: Weekend Self-Test MCQs + Key</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input id="toggle-weekly-notes" type="checkbox" checked class="rounded text-indigo-600 focus:ring-indigo-500" />
+            <span>My Saved Personal Notes</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Crisp White Paper A4 Academic Compendium Preview -->
+      <div id="weekly-paper-sheet" class="mx-auto max-w-4xl bg-white text-slate-900 rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-10">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Sticky Navigation Bar -->
+  <nav class="no-print md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1.5 py-1.5">
+    <div class="grid grid-cols-5 gap-1">
+      <button data-tab="feed" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold">
+        <span class="text-base">📰</span>
+        <span>Read</span>
+      </button>
+      <button data-tab="flashcards" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold">
+        <span class="text-base">🗂️</span>
+        <span>Retain</span>
+      </button>
+      <button data-tab="quiz" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold">
+        <span class="text-base">🎯</span>
+        <span>Recall</span>
+      </button>
+      <button data-tab="saved" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold relative">
+        <span class="text-base">🔖</span>
+        <span>Saved</span>
+        <span id="saved-badge-mobile" class="absolute top-1 right-2.5 w-4 h-4 rounded-full bg-indigo-600 text-white text-[9px] flex items-center justify-center font-bold">0</span>
+      </button>
+      <button data-tab="weekly" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold">
+        <span class="text-base">🖨️</span>
+        <span>Weekly</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal: news.json Schema & GitHub Update Helper -->
+  <div id="template-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">External news.json Sync Schema</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">This app automatically fetches <code>./news.json</code> on load and when you tap Sync.</p>
+        </div>
+        <button id="close-template-btn" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white font-bold">✕</button>
+      </div>
+
+      <div class="my-4 overflow-y-auto flex-1">
+        <pre id="schema-preview-code" class="p-4 rounded-2xl bg-slate-950 text-emerald-400 text-[11px] leading-relaxed overflow-x-auto font-mono"></pre>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+        <button id="copy-schema-btn" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold">
+          Copy Sample JSON
+        </button>
+        <button id="download-schema-btn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
+          Download news.json Template
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. BUILT-IN FALLBACK ARCHIVE (HIGH-YIELD EXAM CURRENT AFFAIRS)
+    // =========================================================================
+    const FALLBACK_DATA = {
+      lastUpdated: "2026-12-07 05:00 AM IST (Built-in Archive)",
+      articles: [
+        {
+          id: "builtin-2026-12-07-1",
+          date: "2026-12-07",
+          category: "Government Schemes",
+          exams: ["UPSC", "SSC", "Banking"],
+          title: "Ayushman Bharat PM-JAY Crosses 50 Crore Ayushman Cards Milestone",
+          summary: "The National Health Authority (NHA) under the Ministry of Health and Family Welfare announced that over 50 crore Ayushman Cards have been issued under AB PM-JAY, offering ₹5 lakh annual cashless secondary and tertiary hospitalization cover across 39,728 empanelled hospitals. Women constitute 49.4% of beneficiaries, with Uttar Pradesh leading all states.",
+          prelimsPoints: [
+            "Coverage: ₹5 lakh per family per year for secondary and tertiary care hospitalization.",
+            "Gender Equity: Women account for 49.4% of total Ayushman cardholders nationwide.",
+            "Top Performing State: Uttar Pradesh leads with over 6.15 crore cards issued."
+          ],
+          mainsPerspective: "Crossing 50 crore cards demonstrates the scale of India's public health insurance architecture in reducing catastrophic out-of-pocket healthcare expenditure, though strengthening tier-2/3 hospital empanelment and claim settlement efficiency remains vital for Universal Health Coverage.",
+          source: "PIB / Ministry of Health"
+        },
+        {
+          id: "builtin-2026-12-07-2",
+          date: "2026-12-07",
+          category: "Science & Tech",
+          exams: ["UPSC", "SSC"],
+          title: "India Achieves 1,000 km Quantum-Secure Communication Milestone Under NQM",
+          summary: "Union Science & Technology Minister Dr. Jitendra Singh announced that India has achieved 1,000 km of quantum-secure communication in three years—reaching halfway toward its eight-year target of 2,000 km under the National Quantum Mission (NQM). Additionally, 46 undergraduate quantum teaching labs have been operationalized across 17 States and 2 Union Territories.",
+          prelimsPoints: [
+            "National Quantum Mission (NQM) is implemented by the Department of Science & Technology (DST).",
+            "Current Milestone: 1,000 km quantum-secure communication achieved against a 2,000 km target.",
+            "Infrastructure: 46 undergraduate quantum teaching labs established across 17 States and 2 UTs."
+          ],
+          mainsPerspective: "Quantum Key Distribution (QKD) and post-quantum cryptography are critical for safeguarding banking networks, defence communications, and critical information infrastructure against future quantum decryption threats.",
+          source: "PIB / DST"
+        },
+        {
+          id: "builtin-2026-12-07-3",
+          date: "2026-12-07",
+          category: "Economy & Banking",
+          exams: ["Banking", "UPSC", "SSC"],
+          title: "RBI Governor Launches Financial Inclusion Saturation Campaign in Rajasthan",
+          summary: "Reserve Bank of India Governor Sanjay Malhotra launched a financial inclusion saturation campaign at Jatwara village in Jaipur district, Rajasthan, highlighting that nearly 98% of India's adults now have access to formal banking services. The campaign focuses on Jan Dhan re-KYC, micro-insurance (PMJJBY, PMSBY), and digital fraud awareness.",
+          prelimsPoints: [
+            "Launch Location: Jatwara (Bassi tehsil, Jaipur district), Rajasthan.",
+            "Key Metric: Approximately 98% of India's adult population now holds formal banking access.",
+            "Focus Areas: Re-KYC of PMJDY accounts, Atal Pension Yojana, and digital payment safety."
+          ],
+          mainsPerspective: "While account ownership has reached near-universal saturation, shifting focus from account opening to active usage, credit deepening for MSMEs, and grassroots cyber-hygiene is essential for sustainable financial inclusion.",
+          source: "RBI / PIB"
+        },
+        {
+          id: "builtin-2026-12-07-4",
+          date: "2026-12-07",
+          category: "Polity & Governance",
+          exams: ["UPSC", "SSC"],
+          title: "61st All-India DGsP/IGsP Conference Concludes at IISER Tirupati",
+          summary: "The 61st All-India Conference of Directors General and Inspectors General of Police concluded at IISER Tirupati, Andhra Pradesh, with deliberations led by PM Narendra Modi and Home Minister Amit Shah. Key outcomes include a Narcotics Control Vision Document (2026–29), review of the three new criminal laws (BNS, BNSS, BSA), and a roadmap for AI-enabled SMART policing by 2047.",
+          prelimsPoints: [
+            "Venue: IISER Tirupati, Andhra Pradesh (December 4–6, 2026).",
+            "Key Policy Output: Narcotics Control Vision Document (2026–29) and coastal security framework.",
+            "Legal Reforms Reviewed: Ground-level rollout of Bharatiya Nyaya Sanhita (BNS), BNSS, and BSA."
+          ],
+          mainsPerspective: "Modernizing internal security requires integrating predictive AI analytics, forensic capacity building under the new criminal laws, and coordinated federal intelligence sharing against narco-terrorism and cybercrime.",
+          source: "Ministry of Home Affairs"
+        },
+        {
+          id: "builtin-2026-12-06-5",
+          date: "2026-12-06",
+          category: "Economy & Banking",
+          exams: ["Banking", "UPSC", "SSC"],
+          title: "RBI MPC Hikes Policy Repo Rate by 50 bps to 6.00% Under Calibrated Tightening",
+          summary: "The six-member Monetary Policy Committee (MPC), chaired by RBI Governor Sanjay Malhotra, voted 5–1 to raise the policy repo rate by 50 basis points to 6.00% to contain retail inflation. Consequently, the Standing Deposit Facility (SDF) rate stands at 5.75% and the Marginal Standing Facility (MSF) rate at 6.25%, while FY27 GDP growth is projected at 7.5%.",
+          prelimsPoints: [
+            "Revised Policy Rates: Repo Rate = 6.00% | SDF = 5.75% | MSF & Bank Rate = 6.25%.",
+            "Macro Projections (FY27): Real GDP growth projected at 7.5%; CPI inflation at 5.3%.",
+            "Regulatory Reform: RBI proposed expanding Account Aggregator framework to joint accounts and legal entities."
+          ],
+          mainsPerspective: "The rate hike underscores the MPC's statutory commitment to price stability under the flexible inflation targeting framework (4% ± 2%) even amidst resilient domestic GDP growth.",
+          source: "Reserve Bank of India"
+        },
+        {
+          id: "builtin-2026-12-06-6",
+          date: "2026-12-06",
+          category: "Environment",
+          exams: ["UPSC", "SSC"],
+          title: "1,205.96 sq. km Eco-Sensitive Zone Notified Around Ramgarh Vishdhari Tiger Reserve",
+          summary: "The Union Ministry of Environment, Forest and Climate Change notified a 1,205.96 sq. km Eco-Sensitive Zone (ESZ) around Ramgarh Vishdhari Tiger Reserve in Bundi district, Rajasthan, prohibiting commercial mining and stone quarrying. Located at the junction of the Vindhyan and Aravalli ranges, the reserve forms a vital tiger corridor between Ranthambore and Mukundara Hills.",
+          prelimsPoints: [
+            "Location: Bundi district, Rajasthan (junction of Vindhyan and Aravalli hill ranges).",
+            "Drainage: Traversed by the Mez River, a tributary of the Chambal River.",
+            "Ecological Role: Connects Ranthambore Tiger Reserve in the northeast with Mukundara Hills in the south."
+          ],
+          mainsPerspective: "Notifying buffer Eco-Sensitive Zones prevents habitat fragmentation and human-wildlife conflict while ensuring genetic connectivity across central-western Indian tiger landscapes.",
+          source: "MoEFCC / PIB"
+        },
+        {
+          id: "builtin-2026-12-05-7",
+          date: "2026-12-05",
+          category: "Polity & Governance",
+          exams: ["UPSC", "SSC"],
+          title: "Parliament Passes Delimitation Bill, 2026 & 132nd Constitution Amendment Bill",
+          summary: "Parliament approved the Delimitation Bill, 2026 and the Constitution (132nd Amendment) Bill, 2026, proposing a uniform 50% expansion in legislative seats—raising the maximum strength of the Lok Sabha from 550 to 850—while operationalizing 33% women's reservation ahead of the 2029 general elections and retaining the inter-state seat freeze until post-2051 Census.",
+          prelimsPoints: [
+            "Proposed Maximum Lok Sabha Strength: Increased from 550 to 850 seats.",
+            "Operationalizes 33% reservation for women in Lok Sabha and State Legislative Assemblies.",
+            "Requires ratification by at least half of State Legislatures under Article 368(2)."
+          ],
+          mainsPerspective: "Expanding legislative seats proportionally while preserving the inter-state freeze balances representational adequacy for growing populations without penalizing southern states that achieved early demographic stabilization.",
+          source: "Sansad TV / The Hindu"
+        },
+        {
+          id: "builtin-2026-12-05-8",
+          date: "2026-12-05",
+          category: "Defence & IR",
+          exams: ["UPSC", "SSC"],
+          title: "India & Germany Finalize USD 8 Billion Project-75I Submarine Deal",
+          summary: "India and Germany finalized commercial terms for an approximately USD 8 billion defence agreement under Project-75 (India) to construct six advanced conventional submarines equipped with Air-Independent Propulsion (AIP) technology. The project involves technology transfer to an Indian shipyard to strengthen indigenous underwater deterrence in the Indian Ocean Region.",
+          prelimsPoints: [
+            "Project Name: Project-75 (India) / P-75I for six conventional submarines.",
+            "Key Technology: Air-Independent Propulsion (AIP) enabling prolonged underwater endurance.",
+            "Strategic Significance: Enhances Indian Navy's sub-surface warfare capability in the Indo-Pacific."
+          ],
+          mainsPerspective: "AIP-equipped conventional submarines bridge the endurance gap between diesel-electric and nuclear submarines, reinforcing maritime domain security across critical sea lanes of communication.",
+          source: "Ministry of Defence"
+        }
+      ],
+      flashcards: [
+        {
+          id: "fc-1",
+          category: "Government Schemes",
+          front: "How many Ayushman Cards have been issued under AB PM-JAY as of December 2026, and which state leads?",
+          back: "Over 50 crore Ayushman Cards issued; Uttar Pradesh leads all states with over 6.15 crore cards (women make up 49.4%)."
+        },
+        {
+          id: "fc-2",
+          category: "Economy & Banking",
+          front: "What are the revised RBI Policy Repo Rate, SDF Rate, and MSF Rate after the December 2026 MPC review?",
+          back: "Repo Rate: 6.00% (+50 bps) | Standing Deposit Facility (SDF): 5.75% | MSF & Bank Rate: 6.25%."
+        },
+        {
+          id: "fc-3",
+          category: "Science & Tech",
+          front: "What quantum-secure communication distance milestone has India achieved under the National Quantum Mission?",
+          back: "1,000 km achieved (halfway to the 2,000 km target), alongside 46 undergraduate quantum teaching labs across 17 States and 2 UTs."
+        },
+        {
+          id: "fc-4",
+          category: "Environment",
+          front: "Which river drains the Ramgarh Vishdhari Tiger Reserve in Rajasthan, and which two tiger reserves does it connect?",
+          back: "Drained by the Mez River (Chambal tributary); connects Ranthambore Tiger Reserve and Mukundara Hills Tiger Reserve."
+        },
+        {
+          id: "fc-5",
+          category: "Polity & Governance",
+          front: "What is the proposed maximum strength of the Lok Sabha under the Constitution (132nd Amendment) Bill, 2026?",
+          back: "Increased from 550 to 850 seats (uniform 50% expansion) while operationalizing 33% women's reservation."
+        },
+        {
+          id: "fc-6",
+          category: "Polity & Governance",
+          front: "Where was the 61st All-India Conference of DGsP/IGsP held in December 2026?",
+          back: "IISER Tirupati, Andhra Pradesh (launched Narcotics Control Vision Document 2026–29)."
+        }
+      ],
+      mcqs: [
+        {
+          id: "mcq-1",
+          category: "Environment",
+          examTag: "UPSC Prelims",
+          question: "Consider the following statements regarding Ramgarh Vishdhari Tiger Reserve:\n1. It is located in Bundi district of Rajasthan at the junction of the Vindhyan and Aravalli hill ranges.\n2. It is drained by the Mez River, which is a tributary of the Chambal River.\n3. It forms a wildlife corridor connecting Ranthambore and Mukundara Hills Tiger Reserves.\n\nWhich of the statements given above are correct?",
+          options: [
+            "1 and 2 only",
+            "2 and 3 only",
+            "1 and 3 only",
+            "1, 2 and 3"
+          ],
+          correctIndex: 3,
+          explanation: "All three statements are correct. Ramgarh Vishdhari Tiger Reserve in Bundi, Rajasthan sits at the Vindhyan–Aravalli junction, is drained by the Mez River (Chambal tributary), and links Ranthambore with Mukundara Hills."
+        },
+        {
+          id: "mcq-2",
+          category: "Economy & Banking",
+          examTag: "RBI / IBPS Banking",
+          question: "Following the RBI Monetary Policy Committee (MPC) decision in December 2026 to hike the policy repo rate by 50 basis points to 6.00%, what is the revised Standing Deposit Facility (SDF) rate?",
+          options: [
+            "5.50%",
+            "5.75%",
+            "6.00%",
+            "6.25%"
+          ],
+          correctIndex: 1,
+          explanation: "The Standing Deposit Facility (SDF) rate remains 25 basis points below the policy repo rate. With the repo rate at 6.00%, the SDF rate stands at 5.75% and the MSF rate stands at 6.25%."
+        },
+        {
+          id: "mcq-3",
+          category: "Government Schemes",
+          examTag: "SSC CGL / Prelims",
+          question: "With reference to Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY), which state tops the country in total Ayushman Cards issued as the scheme crossed the 50-crore card milestone?",
+          options: [
+            "Maharashtra",
+            "Madhya Pradesh",
+            "Uttar Pradesh",
+            "Rajasthan"
+          ],
+          correctIndex: 2,
+          explanation: "Uttar Pradesh leads all states in Ayushman Card issuance with over 6.15 crore cards out of the 50+ crore cards issued nationwide under AB PM-JAY."
+        },
+        {
+          id: "mcq-4",
+          category: "Science & Tech",
+          examTag: "UPSC Prelims",
+          question: "Under the National Quantum Mission (NQM) implemented by the Department of Science & Technology, India recently achieved 1,000 km of quantum-secure communication. What is the mission's overall distance target for quantum-secure communication?",
+          options: [
+            "1,500 km",
+            "2,000 km",
+            "3,000 km",
+            "5,000 km"
+          ],
+          correctIndex: 1,
+          explanation: "India achieved 1,000 km of quantum-secure communication within three years, reaching halfway toward the National Quantum Mission's eight-year target of 2,000 km."
+        },
+        {
+          id: "mcq-5",
+          category: "Polity & Governance",
+          examTag: "UPSC / SSC",
+          question: "Where was the 61st All-India Conference of Directors General and Inspectors General of Police (DGsP/IGsP) held in December 2026?",
+          options: [
+            "Bhubaneswar, Odisha",
+            "Jaipur, Rajasthan",
+            "IISER Tirupati, Andhra Pradesh",
+            "Kevadia, Gujarat"
+          ],
+          correctIndex: 2,
+          explanation: "The 61st All-India DGsP/IGsP Conference was held at IISER Tirupati, Andhra Pradesh from December 4–6, 2026."
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = "retainca_dailyca_v2";
+    const CATEGORIES = [
+      "ALL",
+      "Polity & Governance",
+      "Economy & Banking",
+      "Science & Tech",
+      "Environment",
+      "Government Schemes",
+      "Defence & IR"
+    ];
+
+    let appState = {
+      darkMode: false,
+      xp: 0,
+      streak: 1,
+      lastVisitDate: "",
+      articles: [...FALLBACK_DATA.articles],
+      flashcards: [...FALLBACK_DATA.flashcards],
+      mcqs: [...FALLBACK_DATA.mcqs],
+      bookmarks: [],
+      notes: {},
+      srsProgress: {},
+      quizAnswers: {}
+    };
+
+    let uiState = {
+      activeTab: "feed",
+      selectedDate: "ALL",
+      selectedCategory: "ALL",
+      selectedExam: "ALL",
+      searchQuery: "",
+      expandedArticles: {},
+      fcCategory: "ALL",
+      fcIndex: 0,
+      fcFlipped: false,
+      quizCategory: "ALL",
+      quizIndex: 0,
+      syncSource: "builtin",
+      lastUpdated: FALLBACK_DATA.lastUpdated
+    };
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState.darkMode = Boolean(parsed.darkMode);
+          appState.xp = Number(parsed.xp) || 0;
+          appState.streak = Number(parsed.streak) || 1;
+          appState.lastVisitDate = parsed.lastVisitDate || "";
+          appState.bookmarks = Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [];
+          appState.notes = parsed.notes && typeof parsed.notes === "object" ? parsed.notes : {};
+          appState.srsProgress = parsed.srsProgress && typeof parsed.srsProgress === "object" ? parsed.srsProgress : {};
+          appState.quizAnswers = parsed.quizAnswers && typeof parsed.quizAnswers === "object" ? parsed.quizAnswers : {};
+        }
+      } catch (err) {
+        console.warn("Could not restore saved state:", err);
+      }
+
+      // Daily streak calculation
+      const todayStr = new Date().toISOString().split("T")[0];
+      if (appState.lastVisitDate !== todayStr) {
+        if (appState.lastVisitDate) {
+          const prev = new Date(appState.lastVisitDate + "T00:00:00");
+          const curr = new Date(todayStr + "T00:00:00");
+          const diffDays = Math.round((curr - prev) / 86400000);
+          appState.streak = diffDays === 1 ? appState.streak + 1 : 1;
+        }
+        appState.lastVisitDate = todayStr;
+        saveState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          darkMode: appState.darkMode,
+          xp: appState.xp,
+          streak: appState.streak,
+          lastVisitDate: appState.lastVisitDate,
+          bookmarks: appState.bookmarks,
+          notes: appState.notes,
+          srsProgress: appState.srsProgress,
+          quizAnswers: appState.quizAnswers
+        }));
+      } catch (err) {
+        console.warn("Could not save state:", err);
+      }
+      updateHeaderBadges();
+    }
+
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+      const colors = {
+        success: "bg-emerald-600 text-white",
+        warning: "bg-amber-600 text-white",
+        info: "bg-slate-900 dark:bg-indigo-600 text-white"
+      };
+      const toast = document.createElement("div");
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl text-xs font-bold shadow-lg transition-all ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        setTimeout(() => toast.remove(), 250);
+      }, 2800);
+    }
+
+    function addXP(points, reason) {
+      appState.xp += points;
+      saveState();
+      if (reason) showToast(`+${points} XP • ${reason}`, "success");
+    }
+
+    function applyTheme() {
+      const htmlEl = document.documentElement;
+      const iconEl = document.getElementById("theme-icon");
+      if (appState.darkMode) {
+        htmlEl.classList.add("dark");
+        if (iconEl) iconEl.textContent = "☀️";
+      } else {
+        htmlEl.classList.remove("dark");
+        if (iconEl) iconEl.textContent = "🌙";
+      }
+    }
+
+    function updateHeaderBadges() {
+      document.getElementById("streak-count").textContent = appState.streak;
+      document.getElementById("xp-count").textContent = appState.xp;
+      document.getElementById("deck-badge-desktop").textContent = appState.flashcards.length;
+      document.getElementById("saved-badge-desktop").textContent = appState.bookmarks.length;
+      document.getElementById("saved-badge-mobile").textContent = appState.bookmarks.length;
+    }
+
+    // =========================================================================
+    // 3. EXTERNAL ./news.json LOADER (WITH CACHE-BUSTING & FALLBACK)
+    // =========================================================================
+    async function syncExternalNews(manualTrigger = false) {
+      const syncDot = document.getElementById("sync-dot");
+      const syncLabel = document.getElementById("sync-label");
+      syncLabel.textContent = "Syncing...";
+
+      try {
+        const res = await fetch(`./news.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        if (!data || !Array.isArray(data.articles) || data.articles.length === 0) {
+          throw new Error("Empty or invalid news.json structure");
+        }
+
+        // Normalize articles
+        appState.articles = data.articles.map((item, idx) => ({
+          id: item.id || `news-${item.date || "today"}-${idx}`,
+          date: item.date || new Date().toISOString().split("T")[0],
+          category: item.category || item.subject || "Polity & Governance",
+          exams: Array.isArray(item.exams) && item.exams.length > 0 ? item.exams : ["UPSC", "SSC", "Banking"],
+          title: item.title || "Current Affairs Update",
+          summary: item.summary || "",
+          prelimsPoints: Array.isArray(item.prelimsPoints) && item.prelimsPoints.length > 0
+            ? item.prelimsPoints
+            : (Array.isArray(item.examFacts) ? item.examFacts : [item.summary || "Key exam highlight"]),
+          mainsPerspective: item.mainsPerspective || item.context || "",
+          source: item.source || "PIB / News"
+        }));
+
+        // Normalize flashcards (use provided flashcards or synthesize from articles)
+        if (Array.isArray(data.flashcards) && data.flashcards.length > 0) {
+          appState.flashcards = data.flashcards.map((fc, idx) => ({
+            id: fc.id || `fc-ext-${idx}`,
+            category: fc.category || "General",
+            front: fc.front || fc.question || "Key Fact",
+            back: fc.back || fc.answer || ""
+          }));
+        } else {
+          appState.flashcards = appState.articles.map((art, idx) => ({
+            id: `fc-auto-${idx}`,
+            category: art.category,
+            front: `Key exam takeaway regarding: ${art.title}?`,
+            back: art.prelimsPoints[0] || art.summary
+          }));
+        }
+
+        // Normalize MCQs (supports both 'mcqs' and 'quizzes' keys)
+        const rawMcqs = Array.isArray(data.mcqs) && data.mcqs.length > 0
+          ? data.mcqs
+          : (Array.isArray(data.quizzes) ? data.quizzes : []);
+
+        if (rawMcqs.length > 0) {
+          appState.mcqs = rawMcqs.map((q, idx) => ({
+            id: q.id || `mcq-ext-${idx}`,
+            category: q.category || q.subject || "General",
+            examTag: q.examTag || "Exam Practice",
+            question: q.question || "",
+            options: Array.isArray(q.options) && q.options.length === 4 ? q.options : ["Option A", "Option B", "Option C", "Option D"],
+            correctIndex: typeof q.answerIndex === "number" ? q.answerIndex : (typeof q.correctIndex === "number" ? q.correctIndex : 0),
+            explanation: q.explanation || "Refer to the corresponding Daily Feed briefing."
+          }));
+        }
+
+        uiState.syncSource = "external";
+        uiState.lastUpdated = data.lastUpdated || appState.articles[0].date;
+
+        syncDot.className = "w-2 h-2 rounded-full bg-emerald-500";
+        syncLabel.textContent = "Synced: news.json";
+        document.getElementById("edition-badge").textContent = `Live Repo Feed • Updated ${uiState.lastUpdated}`;
+
+        if (manualTrigger) showToast("Synced latest news.json from repository!", "success");
+      } catch (err) {
+        // Graceful fallback to built-in December 2026 archive
+        uiState.syncSource = "builtin";
+        uiState.lastUpdated = FALLBACK_DATA.lastUpdated;
+
+        syncDot.className = "w-2 h-2 rounded-full bg-amber-500";
+        syncLabel.textContent = "Built-in Archive";
+        document.getElementById("edition-badge").textContent = `Built-in Archive • ${FALLBACK_DATA.lastUpdated}`;
+
+        if (manualTrigger) {
+          showToast("Using built-in archive (upload news.json to sync live).", "warning");
+        }
+      }
+
+      uiState.fcIndex = 0;
+      uiState.fcFlipped = false;
+      uiState.quizIndex = 0;
+
+      populateFilterDropdowns();
+      updateHeaderBadges();
+      renderAllActiveViews();
+    }
+
+    // =========================================================================
+    // 4. FILTER CONTROLS & TAB SWITCHING
+    // =========================================================================
+    function populateFilterDropdowns() {
+      // Date dropdown
+      const dateSelect = document.getElementById("date-filter");
+      const uniqueDates = [...new Set(appState.articles.map(a => a.date).filter(Boolean))].sort().reverse();
+      dateSelect.innerHTML = `<option value="ALL">All Dates (${uniqueDates.length})</option>` +
+        uniqueDates.map(d => `<option value="${escapeHTML(d)}">${escapeHTML(d)}</option>`).join("");
+      dateSelect.value = uniqueDates.includes(uiState.selectedDate) ? uiState.selectedDate : "ALL";
+
+      // Category pills in Feed
+      const catContainer = document.getElementById("category-pills");
+      catContainer.innerHTML = CATEGORIES.map(cat => {
+        const isActive = uiState.selectedCategory === cat;
+        const label = cat === "ALL" ? "All Topics" : cat;
+        return `<button data-cat="${escapeHTML(cat)}" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition-all ${
+          isActive
+            ? "bg-indigo-600 text-white shadow-sm"
+            : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
+        }">${escapeHTML(label)}</button>`;
+      }).join("");
+
+      document.querySelectorAll(".cat-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          uiState.selectedCategory = btn.dataset.cat;
+          populateFilterDropdowns();
+          renderFeed();
+        });
+      });
+
+      // Flashcard category dropdown
+      const fcSelect = document.getElementById("fc-category-filter");
+      const fcCats = ["ALL", ...new Set(appState.flashcards.map(c => c.category).filter(Boolean))];
+      fcSelect.innerHTML = fcCats.map(c => `<option value="${escapeHTML(c)}">${c === "ALL" ? "All Categories" : escapeHTML(c)}</option>`).join("");
+      fcSelect.value = fcCats.includes(uiState.fcCategory) ? uiState.fcCategory : "ALL";
+
+      // Quiz category dropdown
+      const qSelect = document.getElementById("quiz-category-filter");
+      const qCats = ["ALL", ...new Set(appState.mcqs.map(q => q.category).filter(Boolean))];
+      qSelect.innerHTML = qCats.map(c => `<option value="${escapeHTML(c)}">${c === "ALL" ? "All Subjects" : escapeHTML(c)}</option>`).join("");
+      qSelect.value = qCats.includes(uiState.quizCategory) ? uiState.quizCategory : "ALL";
+    }
+
+    function switchTab(tabName) {
+      uiState.activeTab = tabName;
+
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("hidden", panel.id !== `tab-${tabName}`);
+      });
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? "tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm transition-all shrink-0"
+          : "tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-all shrink-0";
+      });
+
+      document.querySelectorAll(".mobile-tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? "mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/70 relative"
+          : "mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold text-slate-500 dark:text-slate-400 relative";
+      });
+
+      renderAllActiveViews();
+    }
+
+    function renderAllActiveViews() {
+      if (uiState.activeTab === "feed") renderFeed();
+      if (uiState.activeTab === "flashcards") renderFlashcards();
+      if (uiState.activeTab === "quiz") renderQuiz();
+      if (uiState.activeTab === "saved") renderSavedHub();
+      if (uiState.activeTab === "weekly") renderWeeklySheet();
+    }
+
+    // =========================================================================
+    // 5. TAB 1: DAILY FEED RENDERER
+    // =========================================================================
+    function getFilteredArticles() {
+      const q = uiState.searchQuery.trim().toLowerCase();
+      return appState.articles.filter(art => {
+        if (uiState.selectedDate !== "ALL" && art.date !== uiState.selectedDate) return false;
+        if (uiState.selectedCategory !== "ALL" && art.category !== uiState.selectedCategory) return false;
+        if (uiState.selectedExam !== "ALL") {
+          const examList = Array.isArray(art.exams) ? art.exams.map(e => e.toLowerCase()) : [];
+          if (!examList.some(e => e.includes(uiState.selectedExam.toLowerCase()))) return false;
+        }
+        if (q) {
+          const blob = [
+            art.title,
+            art.summary,
+            art.category,
+            art.source,
+            ...(art.prelimsPoints || [])
+          ].join(" ").toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderFeed() {
+      const container = document.getElementById("feed-container");
+      const countLabel = document.getElementById("feed-count-label");
+      const resetBtn = document.getElementById("reset-filters-btn");
+
+      const hasFilters = uiState.selectedDate !== "ALL" ||
+        uiState.selectedCategory !== "ALL" ||
+        uiState.selectedExam !== "ALL" ||
+        uiState.searchQuery.trim() !== "";
+
+      resetBtn.classList.toggle("hidden", !hasFilters);
+
+      const items = getFilteredArticles();
+      countLabel.textContent = `Showing ${items.length} exam brief${items.length === 1 ? "" : "s"}`;
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center">
+            <div class="text-3xl mb-2">📭</div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">No matching current affairs briefs</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Try clearing your search term or switching back to All Topics / All Dates.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = items.map(art => {
+        const isBookmarked = appState.bookmarks.includes(art.id);
+        const isExpanded = Boolean(uiState.expandedArticles[art.id]);
+        const savedNote = appState.notes[art.id] || "";
+
+        return `
+          <article class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-indigo-200 dark:hover:border-indigo-800/80 transition-all">
+            <!-- Top Meta Row -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                  ${escapeHTML(art.category)}
+                </span>
+                ${(art.exams || []).map(ex => `
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                    ${escapeHTML(ex)}
+                  </span>
+                `).join("")}
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-medium text-slate-400">${escapeHTML(art.date)} • ${escapeHTML(art.source)}</span>
+                <button data-bookmark-id="${escapeHTML(art.id)}" title="Bookmark for Revision" class="bookmark-btn p-1.5 rounded-xl border transition-all ${
+                  isBookmarked
+                    ? "bg-amber-50 border-amber-300 text-amber-600 dark:bg-amber-950/60 dark:border-amber-700 dark:text-amber-300"
+                    : "bg-slate-50 border-slate-200 text-slate-400 hover:text-slate-700 dark:bg-slate-800 dark:border-slate-700"
+                }">
+                  ${isBookmarked ? "🔖" : "📑"}
+                </button>
+              </div>
+            </div>
+
+            <!-- Headline -->
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug mb-2">
+              ${escapeHTML(art.title)}
+            </h2>
+
+            <!-- 60-Word Summary -->
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3.5">
+              ${escapeHTML(art.summary)}
+            </p>
+
+            <!-- Prelims / SSC / Banking Factual Bullets -->
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-800 mb-3.5">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1.5">
+                ⚡ Key Prelims, SSC & Banking Pointers
+              </div>
+              <ul class="list-disc pl-4 space-y-1 text-xs sm:text-[13px] text-slate-700 dark:text-slate-200">
+                ${(art.prelimsPoints || []).map(pt => `<li>${escapeHTML(pt)}</li>`).join("")}
+              </ul>
+            </div>
+
+            <!-- Expandable Mains & Interview Analysis -->
+            ${art.mainsPerspective ? `
+              <div class="mb-3.5">
+                <button data-expand-id="${escapeHTML(art.id)}" class="expand-btn text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1">
+                  <span>${isExpanded ? "▾ Hide Mains & Interview Perspective" : "▸ Expand Mains & Interview Perspective"}</span>
+                </button>
+                ${isExpanded ? `
+                  <div class="mt-2 p-3.5 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60 text-xs sm:text-[13px] text-slate-700 dark:text-slate-200 leading-relaxed">
+                    <strong class="text-indigo-800 dark:text-indigo-300">Analytical Significance:</strong> ${escapeHTML(art.mainsPerspective)}
+                  </div>
+                ` : ""}
+              </div>
+            ` : ""}
+
+            <!-- Personal Quick Note Input -->
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
+              <input
+                type="text"
+                data-note-input="${escapeHTML(art.id)}"
+                value="${escapeHTML(savedNote)}"
+                placeholder="✍️ Add personal margin note (auto-saved)..."
+                class="note-input flex-1 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Attach listeners
+      container.querySelectorAll(".bookmark-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.bookmarkId;
+          const idx = appState.bookmarks.indexOf(id);
+          if (idx >= 0) {
+            appState.bookmarks.splice(idx, 1);
+            showToast("Removed from Saved Briefs", "info");
+          } else {
+            appState.bookmarks.push(id);
+            addXP(5, "Bookmarked for revision");
+          }
+          saveState();
+          renderFeed();
+        });
+      });
+
+      container.querySelectorAll(".expand-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.expandId;
+          uiState.expandedArticles[id] = !uiState.expandedArticles[id];
+          renderFeed();
+        });
+      });
+
+      container.querySelectorAll(".note-input").forEach(inp => {
+        inp.addEventListener("change", () => {
+          const id = inp.dataset.noteInput;
+          const val = inp.value.trim();
+          if (val) {
+            appState.notes[id] = val;
+            if (!appState.bookmarks.includes(id)) appState.bookmarks.push(id);
+            showToast("Personal note saved!", "success");
+          } else {
+            delete appState.notes[id];
+          }
+          saveState();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 6. TAB 2: SMART FLASHCARDS RENDERER
+    // =========================================================================
+    function getFilteredFlashcards() {
+      if (uiState.fcCategory === "ALL") return appState.flashcards;
+      return appState.flashcards.filter(c => c.category === uiState.fcCategory);
+    }
+
+    function renderFlashcards() {
+      const deck = getFilteredFlashcards();
+      const counterEl = document.getElementById("fc-counter");
+      const masteredEl = document.getElementById("fc-mastered-label");
+      const frontCat = document.getElementById("fc-front-cat");
+      const srsBadge = document.getElementById("fc-srs-badge");
+      const frontText = document.getElementById("fc-front-text");
+      const backText = document.getElementById("fc-back-text");
+      const cardInner = document.getElementById("fc-card-inner");
+
+      const masteredCount = Object.values(appState.srsProgress).filter(v => v === 30).length;
+      masteredEl.textContent = `Mastered: ${masteredCount}`;
+
+      if (deck.length === 0) {
+        counterEl.textContent = "Card 0 of 0";
+        frontCat.textContent = "Empty";
+        frontText.textContent = "No flashcards available in this category.";
+        backText.textContent = "";
+        return;
+      }
+
+      if (uiState.fcIndex >= deck.length) uiState.fcIndex = 0;
+      if (uiState.fcIndex < 0) uiState.fcIndex = deck.length - 1;
+
+      const card = deck[uiState.fcIndex];
+      const interval = appState.srsProgress[card.id];
+
+      counterEl.textContent = `Card ${uiState.fcIndex + 1} of ${deck.length}`;
+      frontCat.textContent = card.category;
+      srsBadge.textContent = interval ? `Next review: +${interval}d` : "New Card";
+      frontText.textContent = card.front;
+      backText.textContent = card.back;
+
+      cardInner.classList.toggle("rotate-y-180", uiState.fcFlipped);
+    }
+
+    // =========================================================================
+    // 7. TAB 3: QUIZ ARENA RENDERER
+    // =========================================================================
+    function getFilteredMCQs() {
+      if (uiState.quizCategory === "ALL") return appState.mcqs;
+      return appState.mcqs.filter(q => q.category === uiState.quizCategory);
+    }
+
+    function updateQuizStats() {
+      const entries = Object.entries(appState.quizAnswers);
+      const total = entries.length;
+      let correct = 0;
+      const wrongByCat = {};
+
+      entries.forEach(([qId, chosenIdx]) => {
+        const qObj = appState.mcqs.find(m => m.id === qId);
+        if (!qObj) return;
+        if (chosenIdx === qObj.correctIndex) {
+          correct++;
+        } else {
+          wrongByCat[qObj.category] = (wrongByCat[qObj.category] || 0) + 1;
+        }
+      });
+
+      document.getElementById("quiz-score-val").textContent = `${correct} / ${total}`;
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      document.getElementById("quiz-accuracy-val").textContent = `${pct}%`;
+
+      const weakEntries = Object.entries(wrongByCat).sort((a, b) => b[1] - a[1]);
+      document.getElementById("quiz-weak-val").textContent = weakEntries.length > 0 ? weakEntries[0][0] : "Balanced";
+    }
+
+    function renderQuiz() {
+      updateQuizStats();
+      const list = getFilteredMCQs();
+      const tagEl = document.getElementById("quiz-q-tag");
+      const countEl = document.getElementById("quiz-q-counter");
+      const qTextEl = document.getElementById("quiz-question-text");
+      const optsEl = document.getElementById("quiz-options-list");
+      const expBox = document.getElementById("quiz-explanation-box");
+      const resBanner = document.getElementById("quiz-result-banner");
+      const expText = document.getElementById("quiz-explanation-text");
+
+      if (list.length === 0) {
+        qTextEl.textContent = "No questions available for this subject.";
+        optsEl.innerHTML = "";
+        expBox.classList.add("hidden");
+        return;
+      }
+
+      if (uiState.quizIndex >= list.length) uiState.quizIndex = 0;
+      if (uiState.quizIndex < 0) uiState.quizIndex = list.length - 1;
+
+      const q = list[uiState.quizIndex];
+      const answeredIdx = appState.quizAnswers[q.id];
+      const hasAnswered = typeof answeredIdx === "number";
+      const letters = ["A", "B", "C", "D"];
+
+      tagEl.textContent = `${q.category} • ${q.examTag}`;
+      countEl.textContent = `Question ${uiState.quizIndex + 1} of ${list.length}`;
+      qTextEl.textContent = q.question;
+
+      optsEl.innerHTML = q.options.map((opt, idx) => {
+        let btnStyle = "bg-slate-50 hover:bg-indigo-50 dark:bg-slate-800/80 dark:hover:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200";
+        if (hasAnswered) {
+          if (idx === q.correctIndex) {
+            btnStyle = "bg-emerald-50 dark:bg-emerald-950/70 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-bold";
+          } else if (idx === answeredIdx) {
+            btnStyle = "bg-rose-50 dark:bg-rose-950/70 border-rose-500 text-rose-900 dark:text-rose-200";
+          } else {
+            btnStyle = "bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 opacity-60";
+          }
+        }
+
+        return `
+          <button data-opt-idx="${idx}" ${hasAnswered ? "disabled" : ""} class="quiz-opt-btn w-full text-left p-3.5 rounded-2xl border text-xs sm:text-sm transition-all flex items-start gap-3 ${btnStyle}">
+            <span class="w-6 h-6 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-xs font-extrabold shrink-0">
+              ${letters[idx]}
+            </span>
+            <span class="pt-0.5">${escapeHTML(opt)}</span>
+          </button>
+        `;
+      }).join("");
+
+      if (hasAnswered) {
+        const isCorrect = answeredIdx === q.correctIndex;
+        expBox.classList.remove("hidden");
+        resBanner.textContent = isCorrect ? "✓ Correct Answer! (+15 XP)" : `✕ Incorrect • Correct Option: (${letters[q.correctIndex]})`;
+        resBanner.className = isCorrect
+          ? "text-xs font-extrabold uppercase tracking-wider mb-1 text-emerald-600 dark:text-emerald-400"
+          : "text-xs font-extrabold uppercase tracking-wider mb-1 text-rose-600 dark:text-rose-400";
+        expText.textContent = q.explanation;
+      } else {
+        expBox.classList.add("hidden");
+      }
+
+      optsEl.querySelectorAll(".quiz-opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const chosen = parseInt(btn.dataset.optIdx, 10);
+          appState.quizAnswers[q.id] = chosen;
+          if (chosen === q.correctIndex) {
+            addXP(15, "Correct MCQ");
+          } else {
+            saveState();
+          }
+          renderQuiz();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 8. TAB 4: SAVED & NOTES RENDERER
+    // =========================================================================
+    function renderSavedHub() {
+      const container = document.getElementById("saved-container");
+      const savedIds = new Set([...appState.bookmarks, ...Object.keys(appState.notes)]);
+      const savedArticles = appState.articles.filter(a => savedIds.has(a.id));
+
+      if (savedArticles.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center">
+            <div class="text-3xl mb-2">🔖</div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">No saved briefs or notes yet</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Tap the bookmark icon or add a personal note on any Daily Feed card to collect it here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = savedArticles.map(art => `
+        <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">${escapeHTML(art.category)} • ${escapeHTML(art.date)}</span>
+            <button data-unsave-id="${escapeHTML(art.id)}" class="unsave-btn text-xs font-semibold text-rose-600 hover:underline">Remove</button>
+          </div>
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-2">${escapeHTML(art.title)}</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-3">${escapeHTML(art.summary)}</p>
+          ${appState.notes[art.id] ? `
+            <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200">
+              <strong>✍️ Your Note:</strong> ${escapeHTML(appState.notes[art.id])}
+            </div>
+          ` : ""}
+        </div>
+      `).join("");
+
+      container.querySelectorAll(".unsave-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.unsaveId;
+          appState.bookmarks = appState.bookmarks.filter(b => b !== id);
+          delete appState.notes[id];
+          saveState();
+          renderSavedHub();
+          showToast("Removed from Saved Hub", "info");
+        });
+      });
+    }
+
+    // =========================================================================
+    // 9. TAB 5: WEEKLY REVISION SHEET (PRINT / PDF COMPENDIUM)
+    // =========================================================================
+    const SUBJECT_ORDER = [
+      "Polity & Governance",
+      "Economy & Banking",
+      "Science & Tech",
+      "Environment",
+      "Government Schemes",
+      "Defence & IR"
+    ];
+
+    function matchesExamFocus(item, examFilter) {
+      if (examFilter === "ALL") return true;
+      const blob = [
+        item.category || "",
+        item.examTag || "",
+        ...(Array.isArray(item.exams) ? item.exams : [])
+      ].join(" ").toLowerCase();
+
+      if (examFilter === "UPSC") return blob.includes("upsc") || blob.includes("prelims");
+      if (examFilter === "SSC") return blob.includes("ssc") || blob.includes("cgl");
+      if (examFilter === "Banking") return blob.includes("bank") || blob.includes("rbi") || blob.includes("ibps") || blob.includes("economy");
+      return true;
+    }
+
+    function getFilteredWeeklyData() {
+      const rangeVal = document.getElementById("weekly-range-select").value;
+      const examVal = document.getElementById("weekly-exam-select").value;
+      const startInput = document.getElementById("weekly-start-date").value;
+      const endInput = document.getElementById("weekly-end-date").value;
+
+      const sorted = [...appState.articles].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      const latestDate = sorted[0]?.date || new Date().toISOString().split("T")[0];
+
+      let minDate = "0000-00-00";
+      let maxDate = "9999-12-31";
+
+      if (rangeVal === "7" || rangeVal === "14") {
+        const days = parseInt(rangeVal, 10);
+        const anchor = new Date(latestDate + "T00:00:00");
+        if (!isNaN(anchor.getTime())) {
+          const cutoff = new Date(anchor.getTime() - (days - 1) * 86400000);
+          minDate = cutoff.toISOString().split("T")[0];
+          maxDate = latestDate;
+        }
+      } else if (rangeVal === "CUSTOM") {
+        if (startInput) minDate = startInput;
+        if (endInput) maxDate = endInput;
+      }
+
+      const filteredArticles = sorted.filter(art => {
+        const d = art.date || "";
+        return d >= minDate && d <= maxDate && matchesExamFocus(art, examVal);
+      });
+
+      const filteredQuizzes = appState.mcqs.filter(q => matchesExamFocus(q, examVal));
+
+      const dates = filteredArticles.map(a => a.date).filter(Boolean).sort();
+      const rangeLabel = dates.length > 0
+        ? (dates[0] === dates[dates.length - 1] ? dates[0] : `${dates[0]} to ${dates[dates.length - 1]}`)
+        : "Selected Period";
+
+      return { filteredArticles, filteredQuizzes, rangeLabel, examVal };
+    }
+
+    function renderWeeklySheet() {
+      const sheet = document.getElementById("weekly-paper-sheet");
+      if (!sheet) return;
+
+      const { filteredArticles, filteredQuizzes, rangeLabel, examVal } = getFilteredWeeklyData();
+      const showBriefs = document.getElementById("toggle-weekly-briefs").checked;
+      const showOneLiners = document.getElementById("toggle-weekly-oneliners").checked;
+      const showMcqs = document.getElementById("toggle-weekly-mcqs").checked;
+      const showNotes = document.getElementById("toggle-weekly-notes").checked;
+
+      // Group articles by subject
+      const grouped = {};
+      filteredArticles.forEach(art => {
+        const cat = art.category || "General";
+        if (!grouped[cat]) grouped[cat] = [];
+        grouped[cat].push(art);
+      });
+
+      const orderedCats = [
+        ...SUBJECT_ORDER.filter(c => grouped[c]?.length > 0),
+        ...Object.keys(grouped).filter(c => !SUBJECT_ORDER.includes(c))
+      ];
+
+      let part1Html = "";
+      if (showBriefs) {
+        if (filteredArticles.length === 0) {
+          part1Html = `<div class="p-6 rounded-xl border border-dashed border-slate-300 text-center text-sm text-slate-500 my-4">No articles match this date range and exam filter.</div>`;
+        } else {
+          let counter = 1;
+          part1Html = `
+            <section class="mb-8">
+              <div class="flex items-center justify-between border-b-2 border-slate-900 pb-1.5 mb-4">
+                <h2 class="font-serif text-base sm:text-lg font-bold uppercase tracking-wide text-slate-900">
+                  Part I • Subject-Wise Categorized Revision Notes
+                </h2>
+                <span class="text-xs font-semibold text-slate-500">${filteredArticles.length} Topics</span>
+              </div>
+              ${orderedCats.map(cat => `
+                <div class="mb-6">
+                  <div class="inline-block px-3 py-1 mb-3 rounded bg-slate-900 text-white text-xs font-bold uppercase tracking-wider">
+                    ${escapeHTML(cat)} (${grouped[cat].length})
+                  </div>
+                  <div class="space-y-4">
+                    ${grouped[cat].map(art => {
+                      const num = counter++;
+                      const note = showNotes ? appState.notes[art.id] : "";
+                      return `
+                        <div class="print-avoid-break p-4 rounded-xl border border-slate-200 bg-slate-50/50">
+                          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 mb-1">
+                            <span class="font-bold text-indigo-700">${escapeHTML((art.exams || []).join(" • "))}</span>
+                            <span>Date: <strong>${escapeHTML(art.date)}</strong> • Source: ${escapeHTML(art.source)}</span>
+                          </div>
+                          <h3 class="font-serif text-sm sm:text-base font-bold text-slate-900 leading-snug mb-2">
+                            ${num}. ${escapeHTML(art.title)}
+                          </h3>
+                          <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed mb-2.5">
+                            ${escapeHTML(art.summary)}
+                          </p>
+                          <div class="mb-2">
+                            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-800 mb-1">Key Prelims & Factual Pointers:</div>
+                            <ul class="list-disc pl-4 space-y-0.5 text-xs text-slate-800">
+                              ${(art.prelimsPoints || []).map(p => `<li>${escapeHTML(p)}</li>`).join("")}
+                            </ul>
+                          </div>
+                          ${art.mainsPerspective ? `
+                            <div class="mt-2 pt-2 border-t border-slate-200/80 text-xs text-slate-700">
+                              <strong class="text-slate-900">Mains / Analytical Takeaway:</strong> ${escapeHTML(art.mainsPerspective)}
+                            </div>
+                          ` : ""}
+                          ${note ? `
+                            <div class="mt-2 p-2 rounded bg-amber-50 border border-amber-200 text-xs text-slate-900">
+                              <strong>✍️ My Revision Note:</strong> ${escapeHTML(note)}
+                            </div>
+                          ` : ""}
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+              `).join("")}
+            </section>
+          `;
+        }
+      }
+
+      let part2Html = "";
+      if (showOneLiners && filteredArticles.length > 0) {
+        part2Html = `
+          <section class="mb-8 print-avoid-break">
+            <div class="flex items-center justify-between border-b-2 border-slate-900 pb-1.5 mb-3">
+              <h2 class="font-serif text-base sm:text-lg font-bold uppercase tracking-wide text-slate-900">
+                Part II • High-Yield One-Liner Rapid Revision Table
+              </h2>
+              <span class="text-xs font-semibold text-slate-500">Weekend Active Recall</span>
+            </div>
+            <div class="overflow-x-auto border border-slate-300 rounded-lg">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-100 border-b border-slate-300 text-slate-900 font-bold uppercase tracking-wider text-[10px]">
+                    <th class="py-2 px-3 border-r border-slate-300 w-10">#</th>
+                    <th class="py-2 px-3 border-r border-slate-300 w-2/5">Topic & Subject</th>
+                    <th class="py-2 px-3">High-Yield Exam Fact</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${filteredArticles.map((art, i) => `
+                    <tr class="print-avoid-break ${i % 2 === 1 ? "bg-slate-50/70" : "bg-white"}">
+                      <td class="py-2 px-3 border-r border-slate-200 font-bold text-slate-500 align-top">${i + 1}</td>
+                      <td class="py-2 px-3 border-r border-slate-200 font-semibold text-slate-900 align-top">
+                        <span class="text-[10px] font-bold text-indigo-700 block mb-0.5">[${escapeHTML(art.category)}]</span>
+                        ${escapeHTML(art.title)}
+                      </td>
+                      <td class="py-2 px-3 text-slate-800 align-top leading-relaxed">
+                        ${escapeHTML((art.prelimsPoints && art.prelimsPoints[0]) || art.summary)}
+                      </td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `;
+      }
+
+      let part3Html = "";
+      if (showMcqs && filteredQuizzes.length > 0) {
+        const letters = ["A", "B", "C", "D"];
+        part3Html = `
+          <section class="mb-4">
+            <div class="flex items-center justify-between border-b-2 border-slate-900 pb-1.5 mb-4">
+              <h2 class="font-serif text-base sm:text-lg font-bold uppercase tracking-wide text-slate-900">
+                Part III • Weekend Self-Test Practice MCQs
+              </h2>
+              <span class="text-xs font-semibold text-slate-500">${filteredQuizzes.length} Questions</span>
+            </div>
+            <div class="space-y-4 mb-6">
+              ${filteredQuizzes.map((q, idx) => `
+                <div class="print-avoid-break p-3.5 rounded-xl border border-slate-200">
+                  <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                    <span>Q${idx + 1}. ${escapeHTML(q.category)}</span>
+                    <span>${escapeHTML(q.examTag)}</span>
+                  </div>
+                  <div class="text-xs sm:text-[13px] font-semibold text-slate-900 whitespace-pre-line leading-relaxed mb-2.5">
+                    ${escapeHTML(q.question)}
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-800">
+                    ${q.options.map((opt, oIdx) => `
+                      <div class="px-2.5 py-1.5 rounded bg-slate-50 border border-slate-200/80">
+                        <strong>(${letters[oIdx]})</strong> ${escapeHTML(opt)}
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="print-avoid-break p-4 rounded-xl bg-slate-100 border border-slate-300">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 mb-2.5">
+                ✓ Weekend Practice Quiz — Answer Key & Explanations
+              </h3>
+              <div class="space-y-2 text-xs text-slate-800">
+                ${filteredQuizzes.map((q, idx) => `
+                  <div class="leading-relaxed">
+                    <strong class="text-slate-900">Q${idx + 1}: (${letters[q.correctIndex]}) ${escapeHTML(q.options[q.correctIndex] || "")}</strong> — ${escapeHTML(q.explanation)}
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      const examBanner = examVal === "ALL" ? "UPSC • SSC • BANKING" : `${examVal.toUpperCase()} SPECIAL EDITION`;
+
+      sheet.innerHTML = `
+        <div class="border-b-4 border-double border-slate-900 pb-4 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-widest text-indigo-700 mb-1">
+            <span>DailyCA • RetainCA Exam Compendium</span>
+            <span>${escapeHTML(examBanner)}</span>
+          </div>
+          <h1 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            Weekend Current Affairs Revision Sheet
+          </h1>
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-2 text-xs text-slate-600">
+            <span><strong>Coverage Period:</strong> ${escapeHTML(rangeLabel)}</span>
+            <span><strong>Total Briefs:</strong> ${filteredArticles.length} Topics • <strong>Practice MCQs:</strong> ${showMcqs ? filteredQuizzes.length : 0}</span>
+            <span><strong>Printed:</strong> ${new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}</span>
+          </div>
+        </div>
+
+        ${part1Html}
+        ${part2Html}
+        ${part3Html}
+
+        <div class="mt-8 pt-3 border-t border-slate-300 flex items-center justify-between text-[10px] text-slate-500">
+          <span>Generated via DailyCA (ravindrareddyk.github.io/DailyCA)</span>
+          <span>Read • Retain • Recall</span>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      loadSavedState();
+      applyTheme();
+      updateHeaderBadges();
+
+      // Theme toggle
+      document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+        appState.darkMode = !appState.darkMode;
+        applyTheme();
+        saveState();
+      });
+
+      // Manual Sync button
+      document.getElementById("sync-btn").addEventListener("click", () => {
+        syncExternalNews(true);
+      });
+
+      // Tab buttons (desktop & mobile)
+      document.querySelectorAll("[data-tab]").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // Feed filters
+      document.getElementById("date-filter").addEventListener("change", (e) => {
+        uiState.selectedDate = e.target.value;
+        renderFeed();
+      });
+
+      document.getElementById("search-input").addEventListener("input", (e) => {
+        uiState.searchQuery = e.target.value;
+        renderFeed();
+      });
+
+      document.querySelectorAll(".exam-pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+          uiState.selectedExam = pill.dataset.exam;
+          document.querySelectorAll(".exam-pill").forEach(p => {
+            const active = p.dataset.exam === uiState.selectedExam;
+            p.className = active
+              ? "exam-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white dark:bg-indigo-600 shrink-0"
+              : "exam-pill px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0";
+          });
+          renderFeed();
+        });
+      });
+
+      // Set initial exam pill styling
+      document.querySelector('.exam-pill[data-exam="ALL"]').className =
+        "exam-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white dark:bg-indigo-600 shrink-0";
+
+      document.getElementById("reset-filters-btn").addEventListener("click", () => {
+        uiState.selectedDate = "ALL";
+        uiState.selectedCategory = "ALL";
+        uiState.selectedExam = "ALL";
+        uiState.searchQuery = "";
+        document.getElementById("search-input").value = "";
+        document.querySelectorAll(".exam-pill").forEach(p => {
+          p.className = p.dataset.exam === "ALL"
+            ? "exam-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white dark:bg-indigo-600 shrink-0"
+            : "exam-pill px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0";
+        });
+        populateFilterDropdowns();
+        renderFeed();
+      });
+
+      // Flashcard controls
+      document.getElementById("fc-card-wrapper").addEventListener("click", () => {
+        uiState.fcFlipped = !uiState.fcFlipped;
+        renderFlashcards();
+      });
+
+      document.getElementById("fc-category-filter").addEventListener("change", (e) => {
+        uiState.fcCategory = e.target.value;
+        uiState.fcIndex = 0;
+        uiState.fcFlipped = false;
+        renderFlashcards();
+      });
+
+      document.getElementById("fc-prev-btn").addEventListener("click", () => {
+        uiState.fcIndex--;
+        uiState.fcFlipped = false;
+        renderFlashcards();
+      });
+
+      document.getElementById("fc-next-btn").addEventListener("click", () => {
+        uiState.fcIndex++;
+        uiState.fcFlipped = false;
+        renderFlashcards();
+      });
+
+      document.querySelectorAll(".srs-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const deck = getFilteredFlashcards();
+          if (deck.length === 0) return;
+          const card = deck[uiState.fcIndex];
+          const days = parseInt(btn.dataset.srs, 10);
+          appState.srsProgress[card.id] = days;
+          const xpReward = days === 30 ? 20 : (days === 7 ? 10 : 5);
+          addXP(xpReward, `Scheduled +${days}d`);
+          uiState.fcIndex++;
+          uiState.fcFlipped = false;
+          renderFlashcards();
+        });
+      });
+
+      // Quiz controls
+      document.getElementById("quiz-category-filter").addEventListener("change", (e) => {
+        uiState.quizCategory = e.target.value;
+        uiState.quizIndex = 0;
+        renderQuiz();
+      });
+
+      document.getElementById("quiz-prev-btn").addEventListener("click", () => {
+        uiState.quizIndex--;
+        renderQuiz();
+      });
+
+      document.getElementById("quiz-next-btn").addEventListener("click", () => {
+        uiState.quizIndex++;
+        renderQuiz();
+      });
+
+      // Export Saved Notes (.txt)
+      document.getElementById("export-notes-btn").addEventListener("click", () => {
+        const savedIds = new Set([...appState.bookmarks, ...Object.keys(appState.notes)]);
+        const savedArticles = appState.articles.filter(a => savedIds.has(a.id));
+        if (savedArticles.length === 0) {
+          showToast("Bookmark an article or add a note first!", "warning");
+          return;
+        }
+        const lines = [
+          "RETAINCA — PERSONAL EXAM REVISION NOTES",
+          `Exported: ${new Date().toLocaleDateString("en-IN")}`,
+          "========================================\n"
+        ];
+        savedArticles.forEach((art, i) => {
+          lines.push(`${i + 1}. [${art.category}] ${art.title} (${art.date})`);
+          lines.push(`Summary: ${art.summary}`);
+          (art.prelimsPoints || []).forEach(p => lines.push(`  • ${p}`));
+          if (appState.notes[art.id]) lines.push(`  >> My Note: ${appState.notes[art.id]}`);
+          lines.push("");
+        });
+        const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `RetainCA_Notes_${new Date().toISOString().split("T")[0]}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Revision notes downloaded (.txt)!", "success");
+      });
+
+      // Weekly Sheet controls
+      document.getElementById("weekly-range-select").addEventListener("change", (e) => {
+        document.getElementById("weekly-custom-dates").classList.toggle("hidden", e.target.value !== "CUSTOM");
+        renderWeeklySheet();
+      });
+
+      ["weekly-exam-select", "weekly-start-date", "weekly-end-date", "toggle-weekly-briefs", "toggle-weekly-oneliners", "toggle-weekly-mcqs", "toggle-weekly-notes"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("change", renderWeeklySheet);
+      });
+
+      document.getElementById("weekly-print-btn").addEventListener("click", () => {
+        window.print();
+      });
+
+      document.getElementById("weekly-download-html-btn").addEventListener("click", () => {
+        const sheetHtml = document.getElementById("weekly-paper-sheet").innerHTML;
+        const dateStamp = new Date().toISOString().split("T")[0];
+        const docHtml = [
+          "<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8' />",
+          "<meta name='viewport' content='width=device-width, initial-scale=1.0' />",
+          `<title>DailyCA Weekly Revision Sheet (${dateStamp})</title>`,
+          "<script src='https://cdn.tailwindcss.com'><\/script>",
+          "<link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Merriweather:wght@400;700&display=swap' rel='stylesheet' />",
+          "<style>body{font-family:'Inter',sans-serif;background:#f8fafc;color:#0f172a}.font-serif{font-family:'Merriweather',Georgia,serif}@media print{@page{size:A4;margin:14mm}body{background:#fff}.sheet{box-shadow:none!important;border:none!important;padding:0!important;max-width:100%!important}.print-avoid-break{break-inside:avoid;page-break-inside:avoid}}</style>",
+          "</head><body class='p-4 sm:p-8'><div class='sheet max-w-4xl mx-auto bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-10'>",
+          sheetHtml,
+          "</div></body></html>"
+        ].join("");
+
+        const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `DailyCA_Weekly_Sheet_${dateStamp}.html`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Standalone Weekly Sheet (.html) downloaded!", "success");
+      });
+
+      // Template Modal controls
+      const sampleSchema = JSON.stringify({
+        lastUpdated: FALLBACK_DATA.lastUpdated,
+        articles: [FALLBACK_DATA.articles[0]],
+        flashcards: [FALLBACK_DATA.flashcards[0]],
+        mcqs: [FALLBACK_DATA.mcqs[0]]
+      }, null, 2);
+
+      document.getElementById("schema-preview-code").textContent = sampleSchema;
+
+      document.getElementById("open-template-btn").addEventListener("click", () => {
+        document.getElementById("template-modal").classList.remove("hidden");
+      });
+
+      document.getElementById("close-template-btn").addEventListener("click", () => {
+        document.getElementById("template-modal").classList.add("hidden");
+      });
+
+      document.getElementById("copy-schema-btn").addEventListener("click", () => {
+        const ta = document.createElement("textarea");
+        ta.value = sampleSchema;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("Sample news.json copied to clipboard!", "success");
+      });
+
+      document.getElementById("download-schema-btn").addEventListener("click", () => {
+        const blob = new Blob([sampleSchema], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "news.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("news.json template downloaded!", "success");
+      });
+
+      // Activate initial tab & sync live news.json
+      switchTab("feed");
+      syncExternalNews(false);
+    });
+  </script>
+</body>
+</html>
