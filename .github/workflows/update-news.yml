@@ -2,9 +2,17 @@ name: Update Daily Current Affairs (5:00 AM IST)
 
 on:
   schedule:
-    # 5:00 AM IST = 23:30 UTC (IST is UTC+5:30)
     - cron: '30 23 * * *'
-  workflow_dispatch: # Allows manual "Run workflow" testing anytime
+  workflow_dispatch:
+    inputs:
+      run_backfill:
+        description: 'Run one-time 6-Month Magazine Backfill (Jun-Nov 2026)?'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
 
 permissions:
   contents: write
@@ -22,25 +30,28 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install Google GenAI SDK
-        run: pip install --upgrade google-genai
-
-      - name: Install Google GenAI SDK
+      - name: Install dependencies
         run: pip install --upgrade google-genai pydantic
+
+      - name: Run 6-Month Magazine Backfill (if selected)
+        if: ${{ github.event.inputs.run_backfill == 'true' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/backfill_6m.py
 
       - name: Generate and merge daily news.json
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/update_news.py
 
-      - name: Commit and push updated news.json
+      - name: Commit and push updated magazine archives
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add news.json
+          git add news.json data/
           if git diff --staged --quiet; then
-            echo "No changes to news.json"
+            echo "No changes to commit"
           else
-            git commit -m "chore: update daily current affairs ($(TZ='Asia/Kolkata' date +'%Y-%m-%d'))"
+            git commit -m "chore: update magazine current affairs ($(TZ='Asia/Kolkata' date +'%Y-%m-%d'))"
             git push
           fi
