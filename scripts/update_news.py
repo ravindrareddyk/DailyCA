@@ -17,6 +17,8 @@ now_ist = datetime.now(IST)
 today_str = now_ist.strftime("%Y-%m-%d")
 readable_date = now_ist.strftime("%B %d, %Y")
 
+MODEL_ID = "gemini-3.5-flash-lite"
+
 class Article(BaseModel):
     id: str
     date: str
@@ -50,7 +52,7 @@ class DailyCABundle(BaseModel):
 
 client = genai.Client(api_key=api_key)
 
-# STEP 1: Fetch grounded news using Google Search (no JSON mime type here)
+# STEP 1: Fetch grounded news using Google Search
 search_prompt = f"""
 Search for the 6 most important Indian and global current affairs from the past 24 hours up to {readable_date} (IST) relevant for UPSC, SSC, and Banking exams.
 Cover: Polity & Governance, Economy & Banking, Science & Technology, Environment, Defence & IR, and Government Schemes.
@@ -64,13 +66,12 @@ For each of the 6 news items, provide:
 """
 
 try:
-    print("Step 1: Fetching live news with Google Search grounding...")
+    print(f"Step 1: Fetching live news with Google Search grounding ({MODEL_ID})...")
     search_resp = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model=MODEL_ID,
         contents=search_prompt,
         config=types.GenerateContentConfig(
             tools=[types.Tool(google_search=types.GoogleSearch())],
-            temperature=0.2,
         ),
     )
     grounded_notes = search_resp.text
@@ -78,7 +79,7 @@ except Exception as e:
     print(f"Step 1 (Google Search grounding) failed: {e}")
     sys.exit(1)
 
-# STEP 2: Convert grounded notes into strict JSON schema (no tools here)
+# STEP 2: Convert grounded notes into strict JSON schema
 format_prompt = f"""
 Convert the following verified current affairs report into the required JSON schema.
 Use today's date "{today_str}" for all article dates and IDs (e.g., "ca-{today_str}-1", "fc-{today_str}-1", "mcq-{today_str}-1").
@@ -91,12 +92,11 @@ Create 6 articles, 6 flashcards, and 5 competitive exam MCQs (each with 4 option
 try:
     print("Step 2: Formatting into strict JSON schema...")
     json_resp = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model=MODEL_ID,
         contents=format_prompt,
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
             response_schema=DailyCABundle,
-            temperature=0.1,
         ),
     )
     new_data = json.loads(json_resp.text)
