@@ -1,96 +1,105 @@
 import json
 import os
 import re
+import sys
 from datetime import datetime, timezone, timedelta
+from typing import List
+from pydantic import BaseModel
 from google import genai
 from google.genai import types
+
+# 1. Verify API key exists
+api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+if not api_key:
+    print("ERROR: GEMINI_API_KEY secret is missing or empty in GitHub Repository Secrets.")
+    sys.exit(1)
 
 IST = timezone(timedelta(hours=5, minutes=30))
 now_ist = datetime.now(IST)
 today_str = now_ist.strftime("%Y-%m-%d")
 readable_date = now_ist.strftime("%B %d, %Y")
 
-client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+# 2. Define strict JSON output schema
+class Article(BaseModel):
+    id: str
+    date: str
+    category: str
+    exams: List[str]
+    title: str
+    summary: str
+    prelimsPoints: List[str]
+    mainsPerspective: str
+    source: str
+
+class Flashcard(BaseModel):
+    id: str
+    category: str
+    front: str
+    back: str
+
+class MCQ(BaseModel):
+    id: str
+    category: str
+    examTag: str
+    question: str
+    options: List[str]
+    answerIndex: int
+    explanation: str
+
+class DailyCABundle(BaseModel):
+    articles: List[Article]
+    flashcards: List[Flashcard]
+    mcqs: List[MCQ]
+
+client = genai.Client(api_key=api_key)
 
 prompt = f"""
 You are an expert UPSC, SSC, and Banking exam educator. Search for the most important Indian and global current affairs from the past 24 hours up to {readable_date} (IST).
-Focus strictly on: Polity & Governance, Economy & Banking, Science & Technology, Environment, Defence, and Government Schemes.
+Focus strictly on: Polity & Governance, Economy & Banking, Science & Technology, Environment, Defence & IR, and Government Schemes.
 
-Return ONLY valid raw JSON (no markdown code fences, no commentary) matching this exact schema:
-{{
-  "articles": [
-    {{
-      "id": "ca-{today_str}-1",
-      "date": "{today_str}",
-      "category": "Polity & Governance",
-      "exams": ["UPSC", "SSC"],
-      "title": "Concise exam-focused headline",
-      "summary": "60-word crisp summary covering Who, What, Where, and Key Figures.",
-      " PrelimsPoints": [
-        "Key factual bullet 1",
-        "Key factual bullet 2"
-      ],
-      "mainsPerspective": "2-3 sentence analytical significance for UPSC Mains / Banking interviews.",
-      "source": "PIB / The Hindu / RBI"
-    }}
-  ],
-  "flashcards": [
-    {{
-      "id": "fc-{today_str}-1",
-      "category": "Economy & Banking",
-      "front": "Direct factual question from today's news",
-      "back": "Crisp, accurate answer with key figure/institution"
-    }}
-  ],
-  "mcqs": [
-    {{
-      "id": "mcq-{today_str}-1",
-      "category": "Polity & Governance",
-      "examTag": "UPSC Prelims",
-      "question": "Statement-based or direct competitive exam MCQ",
-      "options": ["Option A", "Option B", "Option C", "Option D"],
-      "answerIndex": 0,
-      "explanation": "Clear explanation referencing today's current affair."
-    }}
-  ]
-}}
-
+Generate 6 high-yield articles, 6 flashcards, and 5 MCQs.
 Rules:
-- Generate 6 to 8 high-yield articles, 6 flashcards, and 5 MCQs.
-- Ensure category values use ONLY: "Polity & Governance", "Economy & Banking", "Science & Tech", "Environment", "Government Schemes", or "Defence & IR".
-- Use exact key name "prelimsPoints" (lowercase p).
-- Ensure answerIndex is an integer 0, 1, 2, or 3.
+- Use today's date "{today_str}" for all article dates and IDs (e.g., "ca-{today_str}-1").
+- category must be one of: "Polity & Governance", "Economy & Banking", "Science & Tech", "Environment", "Government Schemes", "Defence & IR".
+- summary should be ~60 words covering Who, What, Where, and Key Figures.
+- prelimsPoints should contain 2 to 3 crisp factual bullets.
+- mainsPerspective should be 2 sentences on analytical significance.
+- options must have exactly 4 choices, and answerIndex must be 0, 1, 2, or 3.
 """
 
-response = client.models.generate_content(
-    model="gemini-3.8-flash",
-    contents=prompt,
-    config=types.GenerateContentConfig(
-        tools=[types.Tool(google_search=types.GoogleSearch())],
-        temperature=0.2,
-    ),
-)
+try:
+    response = client.models.generate_content(
+        model="gemini-2.5-flash",
+        contents=prompt,
+        config=types.GenerateContentConfig(
+            tools=[types.Tool(google_search=types.GoogleSearch())],
+            response_mime_type="application/json",
+            response_schema=DailyCABundle,
+            temperature=0.2,
+        ),
+    )
+except Exception as e:
+    print(f"Gemini API call failed: {e}")
+    sys.exit(1)
 
-raw_text = response.text.strip()
-# Strip markdown fences if model wraps output
-raw_text = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_text, flags=re.MULTILINE).strip()
-new_data = json.loads(raw_text)
+raw_text = (response.text or "").strip()
+# Extract JSON object safely in case any wrapper text exists
+match = re.search(r"\{.*\}", raw_text, flags=re.DOTALL)
+if not match:
+    print(f"Failed to find JSON in model output:\n{raw_text[:500]}")
+    sys.exit(1)
 
-# Normalize key casing just in case
-for art in new_data.get("articles", []):
-    if " PrelimsPoints" in art:
-        art["prelimsPoints"] = art.pop(" PrelimsPoints")
+new_data = json.loads(match.group(0))
 
-# Load existing news.json to keep rolling history (up to 60 items)
+# 3. Load existing news.json and merge
 existing = {"lastUpdated": "", "articles": [], "flashcards": [], "mcqs": []}
 if os.path.exists("news.json"):
     try:
         with open("news.json", "r", encoding="utf-8") as f:
             existing = json.load(f)
-    except Exception:
-        pass
+    except Exception as e:
+        print(f"Warning: Could not read existing news.json ({e}), starting fresh.")
 
-# Deduplicate by title/front/question and prepend today's fresh items
 existing_titles = {a.get("title") for a in existing.get("articles", [])}
 fresh_articles = [a for a in new_data.get("articles", []) if a.get("title") not in existing_titles]
 
@@ -110,4 +119,4 @@ merged = {
 with open("news.json", "w", encoding="utf-8") as f:
     json.dump(merged, f, indent=2, ensure_ascii=False)
 
-print(f"Successfully updated news.json for {today_str} (+{len(fresh_articles)} articles)")
+print(f"Success! Updated news.json for {today_str} (+{len(fresh_articles)} articles, +{len(fresh_cards)} cards, +{len(fresh_mcqs)} MCQs)")
