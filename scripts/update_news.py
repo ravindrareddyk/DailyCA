@@ -71,9 +71,11 @@ class MagazineArticle(BaseModel):
     exams: List[str]
     title: str
     summary: str
-    detailedAnalysis: str
+    detailedPoints: List[str]
     prelimsPoints: List[str]
     mainsPerspective: str
+    examTrap: str
+    keyTerms: List[str]
     source: str
 
 class Flashcard(BaseModel):
@@ -108,7 +110,7 @@ client = genai.Client(api_key=api_key)
 
 def generate_batch(batch_label: str, focus_instruction: str, id_prefix: str) -> dict:
     prompt = f"""
-You are the Chief Editor of a premier 50-page monthly UPSC, APPSC (Andhra Pradesh), SSC, and Banking Current Affairs Magazine (like Vision IAS Monthly + Eenadu Pratibha).
+You are the Chief Editor of a visual, NCERT-style competitive exam current affairs guide for UPSC, APPSC (Andhra Pradesh), SSC, and Banking.
 Today is {readable_date} (IST).
 
 Below are today's raw news feeds:
@@ -117,16 +119,24 @@ Below are today's raw news feeds:
 TASK ({batch_label}):
 {focus_instruction}
 
-Write MAGAZINE-GRADE, IN-DEPTH exam notes (NOT short newspaper snippets):
+Write SCANNABLE, STEP-BY-STEP, HIGH-RETENTION study cards (NO dense paragraphs):
+- Wrap the most important Prelims facts, dates, rupee/dollar amounts, percentages, articles/sections, and key names inside double equals like ==this== so the UI highlights them in bright yellow.
 - Use today's date "{today_str}" for all article dates and IDs (e.g., "{id_prefix}-{today_str}-1").
 - region must be strictly one of: "National", "International", or "Andhra Pradesh".
 - category must be strictly one of: "Polity & Governance", "Economy & Banking", "Science & Tech", "Environment", "Government Schemes", "Defence & IR".
 - exams: applicable tags from ["UPSC", "APPSC", "SSC", "Banking"].
-- summary: 60-word crisp overview (Who, What, Where, Why in news).
-- detailedAnalysis: 150-200 word comprehensive magazine explanation covering constitutional/statutory provisions, historical background, institutional mechanism, and key statistics.
-- prelimsPoints: 4 to 5 high-yield factual bullets for Prelims, APPSC, SSC, and Banking.
-- mainsPerspective: 3-4 sentences covering significance, challenges, and way forward for UPSC/APPSC Mains.
-- Also generate 5 active-recall flashcards and 5 statement-based/factual MCQs (4 options, answerIndex 0-3) from these exact topics.
+- summary: 2 crisp sentences with ==yellow highlights== on the core Who/What/Where/Figures.
+- detailedPoints: Exactly 4 numbered step-by-step points formatted with bold lead-ins:
+  1. "1. Context & Trigger: ..."
+  2. "2. Key Provisions & Numbers: ..."
+  3. "3. Constitutional / Statutory Basis: ..."
+  4. "4. Regional / APPSC & National Impact: ..."
+  (Include ==yellow highlights== inside each step).
+- prelimsPoints: 3 to 4 crisp factual bullets with ==yellow highlights== for Prelims, APPSC, SSC, and Banking.
+- mainsPerspective: 2 sentences covering analytical significance and way forward for Mains/Interviews.
+- examTrap: 1–2 sentences warning about a common Prelims/MCQ trap or confusing distinction (e.g., statutory vs constitutional, ministry/scheme confusion, year/limit trap).
+- keyTerms: 4 to 6 short key-term tags (schemes, articles, acts, organizations) for last-minute pill revision.
+- Also generate 5 active-recall flashcards (with ==yellow highlights== in `back`) and 5 exam MCQs (4 options, answerIndex 0-3) from these exact topics.
 """
     response = client.models.generate_content(
         model=MODEL_ID,
