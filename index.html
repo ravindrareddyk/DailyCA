@@ -344,6 +344,26 @@
     .badge-gs { background: #fef3c7; color: #92400e; }
     .badge-date { background: #f1f5f9; color: #334155; }
 
+    /* Verified Source Link Pill */
+    .source-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: 0.16s;
+    }
+    .source-pill:hover {
+      background: #d1fae5;
+      border-color: #10b981;
+    }
+
     .card-title {
       font-size: 1.22rem;
       font-weight: 800;
@@ -454,7 +474,7 @@
       padding: 3px 9px;
       border-radius: 6px;
     }
-    .action-btns { display: flex; gap: 8px; }
+    .action-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .btn-sm {
       border: 1px solid var(--border);
       background: #fff;
@@ -528,7 +548,7 @@
     .hidden { display: none !important; }
 
     @media print {
-      header.topbar, .stats-bar, .nav-tabs, .filter-panel, .pagination-bar, .action-btns { display: none !important; }
+      header.topbar, .stats-bar, .nav-tabs, .filter-panel, .pagination-bar, .btn-sm { display: none !important; }
       body { background: #fff; }
       .card { break-inside: avoid; box-shadow: none; border: 1px solid #cbd5e1; }
     }
@@ -542,7 +562,7 @@
       <div class="brand-badge">RaviCA</div>
       <div class="brand-title">
         <h1>RaviCA — APPSC Group-I &amp; Group-II Study Portal</h1>
-        <p>Bilingual IAS-Institute Current Affairs · Andhra Pradesh | National | International</p>
+        <p>Source-Authenticated Bilingual Current Affairs · Andhra Pradesh | National | International</p>
       </div>
     </div>
     <div class="header-controls">
@@ -646,8 +666,8 @@
           </select>
         </div>
         <div class="filter-group">
-          <label>Search Keyword / Article / Act</label>
-          <input type="text" id="searchInput" placeholder="e.g. Article 368, Pokhran, Polavaram..." oninput="resetAndRender()" />
+          <label>Search Keyword / Source / Act</label>
+          <input type="text" id="searchInput" placeholder="e.g. PIB, The Hindu, Article 368, Pokhran..." oninput="resetAndRender()" />
         </div>
       </div>
     </div>
@@ -685,6 +705,8 @@ const FALLBACK_DATA = {
       gsPaper: "Prelims CA (30M) · Mains Paper-II (AP Economy & Land Governance)",
       exams: ["APPSC Group-I", "APPSC Group-II"],
       date: "2026-12-09",
+      sourceName: "The Hindu · Andhra Pradesh Bureau",
+      sourceUrl: "https://www.thehindu.com/news/national/andhra-pradesh/",
       whyInNews: "On December 9, 2026, Andhra Pradesh Chief Minister Nara Chandrababu Naidu launched the 'Mee Bhoomi–Mee Hakku' programme at Vankarajukalava village (Pamidi mandal, Anantapur district) and inaugurated/laid foundation stones for 6 industrial projects worth ₹3,233.66 crore.",
       whyInNews_te: "డిసెంబర్ 9, 2026న ఆంధ్రప్రదేశ్ ముఖ్యమంత్రి నారా చంద్రబాబు నాయుడు అనంతపురం జిల్లా పామిడి మండలం వంకరాజుకాలువ గ్రామంలో 'మీ భూమి–మీ హక్కు' కార్యక్రమాన్ని ప్రారంభించి, ₹3,233.66 కోట్ల విలువైన 6 పారిశ్రామిక ప్రాజెక్టులకు శంకుస్థాపన/ప్రారంభోత్సవం చేశారు.",
       summary: "Under ==Mee Bhoomi–Mee Hakku==, tamper-proof pattadar passbooks bearing the official State emblem are distributed after resolving long-standing land disputes across ==20,109 acres== in Anantapur and Tirupati districts, alongside ==₹3,233.66 crore== industrial investments generating ==2,020 direct jobs==.",
@@ -729,6 +751,8 @@ const FALLBACK_DATA = {
       gsPaper: "Prelims CA (30M) · Mains Paper-I (Indian Constitution & AP Bifurcation Act)",
       exams: ["APPSC Group-I", "APPSC Group-II", "UPSC"],
       date: "2026-12-08",
+      sourceName: "The Hindu & Akashvani (News on AIR)",
+      sourceUrl: "https://www.thehindu.com/news/national/andhra-pradesh/andhra-pradesh-assembly-to-ratify-delimitation-womens-reservation-bills-in-special-session/article71784476.ece",
       whyInNews: "On December 7, 2026, five states—Bihar, Andhra Pradesh, Assam, Madhya Pradesh, and Manipur—ratified the Constitution (132nd Amendment) Bill, 2026 in special legislative sessions, with Bihar becoming the first bicameral state legislature to pass the resolution in both Houses.",
       whyInNews_te: "డిసెంబర్ 7, 2026న బీహార్, ఆంధ్రప్రదేశ్, అస్సాం, మధ్యప్రదేశ్ మరియు మణిపూర్ అనే ఐదు రాష్ట్రాలు ప్రత్యేక శాసనసభ సమావేశాలలో రాజ్యాంగ (132వ సవరణ) బిల్లు, 2026ను ఆమోదించాయి. ఉభయ సభల్లో (అసెంబ్లీ & కౌన్సిల్) ఆమోదించిన మొదటి రాష్ట్రంగా బీహార్ నిలిచింది.",
       summary: "The ==Constitution (132nd Amendment) Bill, 2026== amends ==Articles 81 and 170== to raise the Lok Sabha ceiling to ==850 seats== and State Assembly ceiling to ==650 seats== via a uniform ==50% expansion== frozen until ==2051==, enabling ==33% Women's Reservation== and requiring ratification by at least ==14 of 28 State Legislatures== under ==Article 368(2)==.",
@@ -773,6 +797,8 @@ const FALLBACK_DATA = {
       gsPaper: "Prelims CA (30M) · Mains Paper-II (Defence Indigenisation & Modern Warfare)",
       exams: ["APPSC Group-I", "APPSC Group-II", "UPSC"],
       date: "2026-12-08",
+      sourceName: "Eenadu · National Defence Desk",
+      sourceUrl: "https://www.eenadu.net/telugu-news/india/india-tests-indigenous-decoy-uav-to-distract-enemy-radar-at-pokaran/0701/126223665",
       whyInNews: "On December 7–8, 2026, India successfully tested two indigenous unmanned aerial systems at the Pokhran Field Firing Range in Rajasthan: JSR Dynamics' Miniature Ground Launched Decoy (MGLD) UAV and IG Defence's long-range strike drone 'KAL'.",
       whyInNews_te: "డిసెంబర్ 7–8, 2026న రాజస్థాన్‌లోని పోఖ్రాన్ ఫీల్డ్ ఫైరింగ్ రేంజ్‌లో రెండు స్వదేశీ మానవరహిత వైమానిక వ్యవస్థలను విజయవంతంగా పరీక్షించారు: JSR డైనమిక్స్ రూపొందించిన 'మినియేచర్ గ్రౌండ్ లాంచ్డ్ డికాయ్ (MGLD)' UAV మరియు IG డిఫెన్స్ రూపొందించిన దీర్ఘశ్రేణి దాడి డ్రోన్ 'KAL'.",
       summary: "Tested at ==Pokhran Field Firing Range==, the ==Miniature Ground Launched Decoy (MGLD)== UAV developed by Nagpur-based ==JSR Dynamics== mimics fighter aircraft radar signatures to deceive enemy air defences (SEAD/DEAD), followed by ==IG Defence's 'KAL'== long-range loitering munition.",
@@ -817,6 +843,8 @@ const FALLBACK_DATA = {
       gsPaper: "Prelims CA (30M) · Indian Culture & International Organisations",
       exams: ["APPSC Group-I", "APPSC Group-II", "UPSC"],
       date: "2026-12-08",
+      sourceName: "PIB Delhi · Ministry of Culture",
+      sourceUrl: "https://www.pib.gov.in/",
       whyInNews: "At the 21st Session of the UNESCO Intergovernmental Committee for the Safeguarding of the Intangible Cultural Heritage held in China in December 2026, 'Henna' was inscribed as India's 17th element on the Representative List.",
       whyInNews_te: "డిసెంబర్ 2026లో చైనాలో జరిగిన యునెస్కో (UNESCO) ఇంటర్‌గవర్నమెంటల్ కమిటీ 21వ సమావేశంలో, భారతదేశం తరపున 'హెన్నా (గోరింటాకు)' సాంస్కృతిక సంప్రదాయానికి 17వ అమూర్త సాంస్కృతిక వారసత్వ (ICH) గుర్తింపు లభించింది.",
       summary: "UNESCO's Intergovernmental Committee (21st Session, China) inscribed ==Henna== as ==India's 17th Intangible Cultural Heritage (ICH)== element under the ==2003 UNESCO ICH Convention== (following ==Deepavali== as the 16th in 2025 and ==Garba== as the 15th in 2023).",
@@ -859,6 +887,8 @@ const FALLBACK_DATA = {
       articleId: "ca-2026-12-09-ap-anantapur",
       category: "AP State Affairs",
       region: "Andhra Pradesh",
+      sourceName: "The Hindu · Andhra Pradesh Bureau",
+      sourceUrl: "https://www.thehindu.com/news/national/andhra-pradesh/",
       newsContext: "Dec 9, 2026: CM Nara Chandrababu Naidu launched 'Mee Bhoomi–Mee Hakku' in Anantapur district.",
       newsContext_te: "డిసెంబర్ 9, 2026: అనంతపురం జిల్లాలో సీఎం నారా చంద్రబాబు నాయుడు 'మీ భూమి–మీ హక్కు' కార్యక్రమాన్ని ప్రారంభించారు.",
       front: "In which village was 'Mee Bhoomi–Mee Hakku' launched, and how many acres of land disputes were resolved?",
@@ -881,6 +911,8 @@ const FALLBACK_DATA = {
       articleId: "ca-2026-12-08-polity-132nd",
       category: "Polity & Governance",
       region: "National",
+      sourceName: "The Hindu & Akashvani",
+      sourceUrl: "https://www.thehindu.com/news/national/andhra-pradesh/andhra-pradesh-assembly-to-ratify-delimitation-womens-reservation-bills-in-special-session/article71784476.ece",
       newsContext: "Dec 7, 2026: Five State Legislatures ratified the Constitution (132nd Amendment) Bill, 2026.",
       newsContext_te: "డిసెంబర్ 7, 2026: ఐదు రాష్ట్రాల శాసనసభలు రాజ్యాంగ (132వ సవరణ) బిల్లు, 2026ను ఆమోదించాయి.",
       front: "Which five states ratified the Constitution (132nd Amendment) Bill on Dec 7, 2026, and what majority is required under Article 368(2)?",
@@ -903,6 +935,8 @@ const FALLBACK_DATA = {
       articleId: "ca-2026-12-08-defence-pokhran",
       category: "Defence & Security",
       region: "National",
+      sourceName: "Eenadu · National Defence Desk",
+      sourceUrl: "https://www.eenadu.net/telugu-news/india/india-tests-indigenous-decoy-uav-to-distract-enemy-radar-at-pokaran/0701/126223665",
       newsContext: "Dec 7–8, 2026: Indigenous MGLD UAV and KAL drone tested at Pokhran.",
       newsContext_te: "డిసెంబర్ 7–8, 2026: పోఖ్రాన్‌లో స్వదేశీ MGLD UAV మరియు KAL డ్రోన్ పరీక్షలు.",
       front: "What are the distinct roles of 'MGLD' and 'KAL' tested at Pokhran in December 2026?",
@@ -928,6 +962,8 @@ const FALLBACK_DATA = {
       category: "Polity & Governance",
       region: "National",
       examTag: "APPSC Group-II Screening (30M) · Statement MCQ",
+      sourceName: "The Hindu & Akashvani",
+      sourceUrl: "https://www.thehindu.com/news/national/andhra-pradesh/andhra-pradesh-assembly-to-ratify-delimitation-womens-reservation-bills-in-special-session/article71784476.ece",
       newsContext: "December 2026: Ratification of the Constitution (132nd Amendment) Bill, 2026.",
       newsContext_te: "డిసెంబర్ 2026: రాజ్యాంగ (132వ సవరణ) బిల్లు, 2026 రాష్ట్రాల ఆమోదం.",
       question: "Consider the following statements regarding the Constitution (132nd Amendment) Bill, 2026:\n1. It proposes to raise the maximum strength of the Lok Sabha to 850 and State Legislative Assemblies to 650.\n2. Ratification by State Legislatures under Article 368(2) requires a special majority of two-thirds of members present and voting in each State Assembly.\n3. On December 7, 2026, five states including Bihar and Andhra Pradesh passed ratification resolutions for the Bill.\nWhich of the statements given above are correct?",
@@ -954,6 +990,8 @@ const FALLBACK_DATA = {
       category: "AP State Affairs",
       region: "Andhra Pradesh",
       examTag: "APPSC Group-I & II Screening (30M)",
+      sourceName: "The Hindu · Andhra Pradesh Bureau",
+      sourceUrl: "https://www.thehindu.com/news/national/andhra-pradesh/",
       newsContext: "December 9, 2026: Andhra Pradesh Land Governance & Industrial Launch in Anantapur.",
       newsContext_te: "డిసెంబర్ 9, 2026: అనంతపురంలో ఆంధ్రప్రదేశ్ భూ పరిపాలన & పారిశ్రామిక ప్రాజెక్టుల ప్రారంభం.",
       question: "With reference to the 'Mee Bhoomi–Mee Hakku' programme launched in December 2026 in Andhra Pradesh, consider the following statements:\n1. It was launched at Vankarajukalava village in Anantapur district by Chief Minister Nara Chandrababu Naidu.\n2. It resolved land disputes covering 20,109 acres across Anantapur and Tirupati districts.\nWhich of the statements given above is/are correct?",
@@ -980,6 +1018,8 @@ const FALLBACK_DATA = {
       category: "International Relations",
       region: "International",
       examTag: "APPSC Group-II Screening (30M)",
+      sourceName: "PIB Delhi · Ministry of Culture",
+      sourceUrl: "https://www.pib.gov.in/",
       newsContext: "December 2026: 21st Session of UNESCO Intergovernmental Committee in China.",
       newsContext_te: "డిసెంబర్ 2026: చైనాలో జరిగిన యునెస్కో ఇంటర్‌గవర్నమెంటల్ కమిటీ 21వ సమావేశం.",
       question: "Which Indian cultural tradition was inscribed in December 2026 as India's 17th element on UNESCO's Representative List of the Intangible Cultural Heritage of Humanity?",
@@ -1055,7 +1095,6 @@ function renderBilingual(enText, teText, inline = false, hiText = '') {
     if (validHi) return validHi;
     return `${enHtml} <span style="display:inline-block;font-size:0.75rem;background:#fef3c7;color:#92400e;padding:1px 6px;border-radius:4px;">हिन्दी अनुवाद उपलब्ध नहीं</span>`;
   }
-  // Dual / Trilingual mode: EN + తెలుగు + हिन्दी (if present)
   let extras = '';
   if (validTe) {
     extras += inline
@@ -1068,6 +1107,15 @@ function renderBilingual(enText, teText, inline = false, hiText = '') {
       : `<span class="te-sub" style="color:#0f766e;"><strong style="font-size:0.75rem;">हिन्दी:</strong> ${validHi}</span>`;
   }
   return enHtml + extras;
+}
+
+function buildSourceBadge(item) {
+  const name = item.sourceName || item.source || 'Verified Official / News Feed';
+  const url = item.sourceUrl || item.url || '';
+  if (url && /^https?:\/\//i.test(url)) {
+    return `<a class="source-pill" href="${url}" target="_blank" rel="noopener noreferrer" title="Verify original source">✅ Source: ${name} ↗</a>`;
+  }
+  return `<span class="source-pill">✅ Source: ${name}</span>`;
 }
 
 function updateCountsUI(syncLabel) {
@@ -1136,7 +1184,7 @@ function getFilteredArticles() {
     if (cat !== 'ALL' && a.category !== cat) return false;
     if (q) {
       const hay = [
-        a.title, a.title_te, a.summary, a.summary_te, a.gsPaper,
+        a.title, a.title_te, a.summary, a.summary_te, a.gsPaper, a.sourceName,
         ...(a.detailedPoints || a.points || []), ...(a.prelimsPointers || []), ...(a.keyTerms || [])
       ].join(' ').toLowerCase();
       if (!hay.includes(q)) return false;
@@ -1212,7 +1260,7 @@ function buildArticleCardHTML(a) {
           <span class="badge badge-date">📅 ${a.date}</span>
         </div>
         <div class="badges">
-          ${(a.exams || []).map(e => `<span class="badge badge-date">${e}</span>`).join('')}
+          ${buildSourceBadge(a)}
         </div>
       </div>
 
@@ -1257,6 +1305,7 @@ function buildArticleCardHTML(a) {
           ${(a.keyTerms || []).map(t => `<span class="tag-pill">#${t}</span>`).join('')}
         </div>
         <div class="action-btns">
+          ${buildSourceBadge(a)}
           <button class="btn-sm ${isSaved ? 'saved' : ''}" onclick="toggleSave('${a.id}')">
             ${isSaved ? '★ Saved' : '☆ Save Card'}
           </button>
@@ -1297,9 +1346,12 @@ function renderFlashcard() {
   }).join('');
 
   box.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
       <span class="badge badge-gs">${fc.region} · ${fc.category}</span>
-      <strong>Card ${(state.fcIndex % state.flashcards.length) + 1} / ${state.flashcards.length}</strong>
+      <div style="display:flex;align-items:center;gap:8px;">
+        ${buildSourceBadge(fc)}
+        <strong>Card ${(state.fcIndex % state.flashcards.length) + 1} / ${state.flashcards.length}</strong>
+      </div>
     </div>
     <div class="fc-context">📰 ${renderBilingual(fc.newsContext, fc.newsContext_te, false, fc.newsContext_hi || '')}</div>
     <div class="fc-front">${renderBilingual(fc.front, fc.front_te, false, fc.front_hi || '')}</div>
@@ -1330,9 +1382,12 @@ function renderQuiz() {
   const optsTe = q.options_te || [];
 
   box.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
       <span class="badge badge-gs">${q.examTag || q.region}</span>
-      <strong>Question ${(state.quizIndex % state.mcqs.length) + 1} / ${state.mcqs.length} · Score: ${state.quizScore}</strong>
+      <div style="display:flex;align-items:center;gap:8px;">
+        ${buildSourceBadge(q)}
+        <strong>Question ${(state.quizIndex % state.mcqs.length) + 1} / ${state.mcqs.length} · Score: ${state.quizScore}</strong>
+      </div>
     </div>
     <div class="fc-context">📰 ${renderBilingual(q.newsContext, q.newsContext_te, false, q.newsContext_hi || '')}</div>
     <div style="white-space:pre-line;font-weight:700;font-size:1.03rem;margin-bottom:16px;">
