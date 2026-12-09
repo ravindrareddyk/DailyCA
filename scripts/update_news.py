@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 from google import genai
 from google.genai import types
 
-# RaviCA — Automated Bilingual APPSC Group-I & Group-II Current Affairs Engine
+# RaviCA — Automated Trilingual (EN + Telugu + Hindi) APPSC Group-I & Group-II Current Affairs Engine
 MODEL_CANDIDATES = [
     "gemini-3.5-flash-lite",
     "gemini-2.5-flash-lite",
@@ -17,7 +17,6 @@ MODEL_CANDIDATES = [
 
 IST = timezone(timedelta(hours=5, minutes=30))
 
-# Authoritative RSS feeds across Andhra Pradesh, National & International tiers
 RSS_FEEDS = [
     # 1. ANDHRA PRADESH (APPSC Screening 30M & Mains Priority)
     {"name": "The Hindu Andhra Pradesh", "url": "https://www.thehindu.com/news/national/andhra-pradesh/feeder/default.rss", "region": "Andhra Pradesh"},
@@ -42,25 +41,32 @@ RSS_FEEDS = [
 class BilingualStudyCard(BaseModel):
     id: str = Field(description="Unique slug ID, e.g., ca-2026-12-09-01")
     title: str = Field(description="Factually verified, non-partisan English headline")
-    title_te: str = Field(description="Accurate Telugu translation using standard Telugu Akademi / APPSC terminology")
+    title_te: str = Field(description="STRICTLY TELUGU SCRIPT (తెలుగు) translation using standard Telugu Akademi / APPSC terminology")
+    title_hi: str = Field(description="STRICTLY HINDI DEVANAGARI SCRIPT (हिन्दी) translation for UPSC/National aspirants")
     region: str = Field(description="Strictly one of: Andhra Pradesh, National, International")
     category: str = Field(description="Strictly one of: AP State Affairs, Polity & Governance, Economy & Banking, Science & Tech, Defence & Security, Environment & Geography, Schemes & Welfare, International Relations")
     gsPaper: str = Field(description="APPSC Prelims & Mains mapping, e.g., 'Prelims CA (30M) · Mains Paper-I (Polity)'")
     exams: list[str] = Field(description="Relevant exams from: APPSC Group-I, APPSC Group-II, UPSC")
     date: str = Field(description="Verified publication date in YYYY-MM-DD format")
     whyInNews: str = Field(description="1-2 sentence strictly verified factual trigger")
-    whyInNews_te: str = Field(description="Accurate Telugu translation of whyInNews")
+    whyInNews_te: str = Field(description="STRICTLY TELUGU SCRIPT (తెలుగు) translation of whyInNews")
+    whyInNews_hi: str = Field(description="STRICTLY HINDI SCRIPT (हिन्दी) translation of whyInNews")
     summary: str = Field(description="2-3 sentence crisp summary with ==yellow highlighted== key facts")
-    summary_te: str = Field(description="Accurate Telugu translation of summary with ==yellow highlighted== key facts")
+    summary_te: str = Field(description="STRICTLY TELUGU SCRIPT (తెలుగు) translation of summary with ==yellow highlighted== key facts")
+    summary_hi: str = Field(description="STRICTLY HINDI SCRIPT (हिन्दी) translation of summary with ==yellow highlighted== key facts")
     detailedPoints: list[str] = Field(description="4 verified analytical bullet points with ==double equals== around high-yield facts")
-    detailedPoints_te: list[str] = Field(description="4 corresponding Telugu bullet points with identical figures/dates wrapped in ==double equals==")
+    detailedPoints_te: list[str] = Field(description="4 corresponding STRICTLY TELUGU (తెలుగు) bullet points with identical figures/dates wrapped in ==double equals==")
+    detailedPoints_hi: list[str] = Field(description="4 corresponding STRICTLY HINDI (हिन्दी) bullet points with identical figures/dates wrapped in ==double equals==")
     prelimsPointers: list[str] = Field(description="4 crisp factual Screening Test pointers with ==double equals== around dates, numbers, articles, and bodies")
-    prelimsPointers_te: list[str] = Field(description="4 corresponding Telugu Screening Test pointers")
+    prelimsPointers_te: list[str] = Field(description="4 corresponding STRICTLY TELUGU (తెలుగు) Screening Test pointers")
+    prelimsPointers_hi: list[str] = Field(description="4 corresponding STRICTLY HINDI (हिन्दी) Screening Test pointers")
     mainsAngle: str = Field(description="Group-I Mains / Group-II deeper context + relevant Act, Article, Survey data, or SC verdict")
-    mainsAngle_te: str = Field(description="Accurate Telugu translation of mainsAngle")
+    mainsAngle_te: str = Field(description="STRICTLY TELUGU (తెలుగు) translation of mainsAngle")
+    mainsAngle_hi: str = Field(description="STRICTLY HINDI (हिन्दी) translation of mainsAngle")
     mainsQuestion: str = Field(description="150-word Group-I Mains practice question")
     examTrap: str = Field(description="Specific 1/3rd negative-marking trap (e.g., wrong date, wrong ministry, or 'first state' exaggeration)")
-    examTrap_te: str = Field(description="Accurate Telugu translation of examTrap")
+    examTrap_te: str = Field(description="STRICTLY TELUGU (తెలుగు) translation of examTrap")
+    examTrap_hi: str = Field(description="STRICTLY HINDI (हिन्दी) translation of examTrap")
     keyTerms: list[str] = Field(description="3 to 5 short revision keyword pills")
 
 
@@ -70,13 +76,17 @@ class BilingualFlashcard(BaseModel):
     category: str
     region: str
     newsContext: str
-    newsContext_te: str
+    newsContext_te: str = Field(description="STRICTLY TELUGU SCRIPT (తెలుగు)")
+    newsContext_hi: str = Field(description="STRICTLY HINDI SCRIPT (हिन्दी)")
     front: str
-    front_te: str
+    front_te: str = Field(description="STRICTLY TELUGU SCRIPT (తెలుగు)")
+    front_hi: str = Field(description="STRICTLY HINDI SCRIPT (हिन्दी)")
     back: str
-    back_te: str
+    back_te: str = Field(description="STRICTLY TELUGU SCRIPT (తెలుగు)")
+    back_hi: str = Field(description="STRICTLY HINDI SCRIPT (हिन्दी)")
     explanationPoints: list[str]
-    explanationPoints_te: list[str]
+    explanationPoints_te: list[str] = Field(description="STRICTLY TELUGU SCRIPT (తెలుగు)")
+    explanationPoints_hi: list[str] = Field(description="STRICTLY HINDI SCRIPT (हिन्दी)")
 
 
 class BilingualMCQ(BaseModel):
@@ -86,14 +96,18 @@ class BilingualMCQ(BaseModel):
     region: str
     examTag: str = Field(description="e.g., APPSC Group-II Screening (30M) or APPSC Group-I Prelims")
     newsContext: str
-    newsContext_te: str
+    newsContext_te: str = Field(description="STRICTLY TELUGU SCRIPT (తెలుగు)")
+    newsContext_hi: str = Field(description="STRICTLY HINDI SCRIPT (हिन्दी)")
     question: str = Field(description="Statement-based or high-precision objective MCQ matching APPSC degree standard")
-    question_te: str
+    question_te: str = Field(description="STRICTLY TELUGU SCRIPT (తెలుగు)")
+    question_hi: str = Field(description="STRICTLY HINDI SCRIPT (हिन्दी)")
     options: list[str] = Field(description="Exactly 4 unambiguous options")
-    options_te: list[str] = Field(description="Exactly 4 corresponding Telugu options")
+    options_te: list[str] = Field(description="Exactly 4 corresponding STRICTLY TELUGU (తెలుగు) options")
+    options_hi: list[str] = Field(description="Exactly 4 corresponding STRICTLY HINDI (हिन्दी) options")
     correctIndex: int = Field(description="0-based index (0 to 3) verified to match the explanation")
     explanation: str = Field(description="Step-by-step factual verification explaining why correctIndex is right and others are wrong")
-    explanation_te: str
+    explanation_te: str = Field(description="STRICTLY TELUGU SCRIPT (తెలుగు)")
+    explanation_hi: str = Field(description="STRICTLY HINDI SCRIPT (हिन्दी)")
 
 
 class MagazineBatch(BaseModel):
@@ -107,8 +121,8 @@ SYSTEM_RULES = (
     "CRITICAL ACCURACY RULES:\n"
     "1. NEVER invent statistics, dates, rankings, or superlatives ('first in India', 'only state') unless explicitly confirmed across the provided headlines. If multiple states acted on the same day, list all of them accurately.\n"
     "2. Keep 100% non-partisan institutional tone; never mention political party names or political mudslinging.\n"
-    "3. Ensure numerical and factual 1-to-1 parity between English fields and Telugu (_te) fields. Use standard Telugu Akademi / Eenadu administrative Telugu.\n"
-    "4. Wrap key Prelims facts, articles, schemes, dates, and numbers in ==double equals== in both English and Telugu.\n"
+    "3. STRICT LANGUAGE SEPARATION: Every '_te' field MUST be written in Telugu Unicode script (తెలుగు) using standard Telugu Akademi / Eenadu administrative Telugu—NEVER put Hindi in '_te' fields. Every '_hi' field MUST be written in Hindi Devanagari script (हिन्दी).\n"
+    "4. Wrap key Prelims facts, articles, schemes, dates, and numbers in ==double equals== in English, Telugu, and Hindi.\n"
     "5. Double-check every MCQ so correctIndex (0..3) strictly matches the explanation.\n"
     "6. PROPER-NOUN SPELLING LOCK: Verify exact official spellings of Indian constitutional heads, Chief Ministers, schemes, and institutions (e.g., 'Nara Chandrababu Naidu', 'Amaravati', 'Polavaram', 'Mee Bhoomi–Mee Hakku')—never alter letters in proper names."
 )
@@ -199,17 +213,17 @@ def main():
     batches = [
         (
             "Tier 1: Andhra Pradesh (APPSC Group-I & II State Affairs, Economy & Schemes)",
-            f"Today is {today_str}. Select up to 8 strictly verified ANDHRA PRADESH current events from the headlines below. Set region='Andhra Pradesh'. Generate bilingual (English + Telugu) StudyCards, 5 context-linked Flashcards, and 5 APPSC-standard MCQs.\n\nAP HEADLINES:\n"
+            f"Today is {today_str}. Select up to 8 strictly verified ANDHRA PRADESH current events from the headlines below. Set region='Andhra Pradesh'. Generate trilingual (English + Telugu + Hindi) StudyCards, 5 context-linked Flashcards, and 5 APPSC-standard MCQs.\n\nAP HEADLINES:\n"
             + "\n".join(buckets["Andhra Pradesh"][:55]),
         ),
         (
             "Tier 2: National Affairs (Polity, Economy, Sci-Tech, Defence, Environment & Welfare)",
-            f"Today is {today_str}. Select the 8 most important strictly verified NATIONAL current events (Polity/Amendments/SC, Economy/RBI, Sci-Tech/ISRO/DRDO, Environment, Welfare Schemes) from the headlines below. Set region='National'. Generate bilingual (English + Telugu) StudyCards, 6 Flashcards, and 6 APPSC-standard MCQs.\n\nNATIONAL HEADLINES:\n"
+            f"Today is {today_str}. Select the 8 most important strictly verified NATIONAL current events (Polity/Amendments/SC, Economy/RBI, Sci-Tech/ISRO/DRDO, Environment, Welfare Schemes) from the headlines below. Set region='National'. Generate trilingual (English + Telugu + Hindi) StudyCards, 6 Flashcards, and 6 APPSC-standard MCQs.\n\nNATIONAL HEADLINES:\n"
             + "\n".join(buckets["National"][:75]),
         ),
         (
             "Tier 3: International Affairs (Summits, Global Indices, UN/UNESCO & Bilateral Ties)",
-            f"Today is {today_str}. Select up to 6 most important strictly verified INTERNATIONAL current events (Summits, Global Indices & Ranks, UNESCO/UN decisions, Bilateral agreements) from the headlines below. Set region='International'. Generate bilingual (English + Telugu) StudyCards, 4 Flashcards, and 4 APPSC-standard MCQs.\n\nINTERNATIONAL HEADLINES:\n"
+            f"Today is {today_str}. Select up to 6 most important strictly verified INTERNATIONAL current events (Summits, Global Indices & Ranks, UNESCO/UN decisions, Bilateral agreements) from the headlines below. Set region='International'. Generate trilingual (English + Telugu + Hindi) StudyCards, 4 Flashcards, and 4 APPSC-standard MCQs.\n\nINTERNATIONAL HEADLINES:\n"
             + "\n".join(buckets["International"][:50]),
         ),
     ]
@@ -308,7 +322,7 @@ def main():
     with open("news.json", "w", encoding="utf-8") as f:
         json.dump(news_payload, f, ensure_ascii=False, indent=2)
 
-    print(f"Success! Added {added_count} bilingual verified articles to {month_file} (Total: {len(existing_month['articles'])}).")
+    print(f"Success! Added {added_count} trilingual verified articles to {month_file} (Total: {len(existing_month['articles'])}).")
 
 
 if __name__ == "__main__":
