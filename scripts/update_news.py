@@ -1,247 +1,271 @@
-import json
 import os
-import sys
+import json
 import time
 import urllib.request
+import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
-from typing import List
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from google import genai
 from google.genai import types
 
-api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-if not api_key:
-    print("ERROR: GEMINI_API_KEY secret is missing or empty in GitHub Repository Secrets.")
-    sys.exit(1)
-
-IST = timezone(timedelta(hours=5, minutes=30))
-now_ist = datetime.now(IST)
-today_str = now_ist.strftime("%Y-%m-%d")
-month_str = now_ist.strftime("%Y-%m")
-readable_date = now_ist.strftime("%B %d, %Y")
-
-MODEL_ID = "gemini-3.5-flash-lite"
-
-# Expanded 18-Feed Source List ensuring zero blind spots across Defence, Sci-Tech, APPSC, Economy & World
-RSS_FEEDS = [
-    ("PIB Press Releases", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"),
-    ("PIB Defence Releases", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"),
-    ("The Hindu National", "https://www.thehindu.com/news/national/feeder/default.rss"),
-    ("The Hindu International", "https://www.thehindu.com/news/international/feeder/default.rss"),
-    ("The Hindu Economy", "https://www.thehindu.com/business/Economy/feeder/default.rss"),
-    ("The Hindu Markets & Banking", "https://www.thehindu.com/business/markets/feeder/default.rss"),
-    ("The Hindu Sci-Tech", "https://www.thehindu.com/sci-tech/feeder/default.rss"),
-    ("The Hindu Technology", "https://www.thehindu.com/sci-tech/technology/feeder/default.rss"),
-    ("The Hindu Environment", "https://www.thehindu.com/sci-tech/energy-and-environment/feeder/default.rss"),
-    ("The Hindu Andhra Pradesh", "https://www.thehindu.com/news/national/andhra-pradesh/feeder/default.rss"),
-    ("The Hindu Telangana", "https://www.thehindu.com/news/national/telangana/feeder/default.rss"),
-    ("Indian Express Explained", "https://indianexpress.com/section/explained/feed/"),
-    ("Indian Express India", "https://indianexpress.com/section/india/feed/"),
-    ("Indian Express Technology", "https://indianexpress.com/section/technology/feed/"),
-    ("LiveMint Economy", "https://www.livemint.com/rss/economy"),
-    ("LiveMint Companies & Defence", "https://www.livemint.com/rss/companies"),
-    ("Down To Earth Environment", "https://www.downtoearth.org.in/rss/environment"),
-    ("New Indian Express AP", "https://www.newindianexpress.com/states/andhra-pradesh/rssfeed/?id=174&getXmlFeed=true"),
+# Fallback chain so transient 503 high-demand spikes never abort the 5:00 AM cron job
+MODEL_CANDIDATES = [
+    "gemini-3.5-flash-lite",
+    "gemini-2.5-flash-lite",
+    "gemini-2.5-flash",
 ]
 
-def fetch_rss_headlines(limit_per_feed=12) -> str:
+IST = timezone(timedelta(hours=5, minutes=30))
+
+# Specialized RSS feeds (using browser User-Agent + Google News site feeds where direct RSS blocks cloud IPs)
+RSS_FEEDS = [
+    # National, Polity, Governance & Schemes
+    {"name": "The Hindu National", "url": "https://www.thehindu.com/news/national/feeder/default.rss", "region": "National"},
+    {"name": "PIB Official Releases", "url": "https://news.google.com/rss/search?q=site:pib.gov.in+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "region": "National"},
+    {"name": "Indian Express Explained", "url": "https://news.google.com/rss/search?q=site:indianexpress.com/section/explained+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "region": "National"},
+    {"name": "LiveMint Economy & Policy", "url": "https://www.livemint.com/rss/economy", "region": "National"},
+    {"name": "LiveMint Money & Banking", "url": "https://www.livemint.com/rss/money", "region": "National"},
+
+    # Defence, Modern Warfare, Sci-Tech & Environment
+    {"name": "The Hindu Sci-Tech", "url": "https://www.thehindu.com/sci-tech/feeder/default.rss", "region": "National"},
+    {"name": "PIB Defence & DRDO", "url": "https://news.google.com/rss/search?q=site:pib.gov.in+(DRDO+OR+defence+OR+missile+OR+UAV+OR+ISRO)+when:3d&hl=en-IN&gl=IN&ceid=IN:en", "region": "National"},
+    {"name": "India Defence & Aerospace", "url": "https://news.google.com/rss/search?q=(DRDO+OR+Pokhran+OR+loitering+munition+OR+ISRO+OR+quantum+mission)+India+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "region": "National"},
+    {"name": "Environment & Climate India", "url": "https://news.google.com/rss/search?q=(site:downtoearth.org.in+OR+biodiversity+OR+UNESCO+OR+wetland)+India+when:3d&hl=en-IN&gl=IN&ceid=IN:en", "region": "National"},
+
+    # International Relations
+    {"name": "The Hindu International", "url": "https://www.thehindu.com/news/international/feeder/default.rss", "region": "International"},
+    {"name": "India Bilateral & Global Summits", "url": "https://news.google.com/rss/search?q=(MEA+OR+bilateral+OR+BRICS+OR+QUAD+OR+UN+OR+WTO)+India+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "region": "International"},
+
+    # Andhra Pradesh (APPSC Group 1 & 2 Focus)
+    {"name": "The Hindu Andhra Pradesh", "url": "https://www.thehindu.com/news/national/andhra-pradesh/feeder/default.rss", "region": "Andhra Pradesh"},
+    {"name": "New Indian Express AP", "url": "https://www.newindianexpress.com/states/andhra-pradesh/rssfeed/?id=174&getXmlFeed=true", "region": "Andhra Pradesh"},
+    {"name": "AP Government & APPSC News", "url": "https://news.google.com/rss/search?q=(Andhra+Pradesh+cabinet+OR+Amaravati+OR+Polavaram+OR+APPSC+OR+Tirupati+OR+Visakhapatnam)+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "region": "Andhra Pradesh"},
+]
+
+
+class StudyCard(BaseModel):
+    id: str = Field(description="Unique slug ID, e.g., ca-2026-12-09-01")
+    title: str = Field(description="Formal IAS-institute style headline (non-partisan)")
+    region: str = Field(description="Strictly one of: National, International, Andhra Pradesh")
+    category: str = Field(description="Strictly one of: Economy & Banking, Polity & Governance, Science & Tech, Schemes & Welfare, International Relations, Environment & Geography, Defence & Security, AP State Affairs")
+    gsPaper: str = Field(description="Exact GS paper & syllabus mapping, e.g., 'GS Paper III · Defence Indigenisation & Modern Warfare'")
+    exams: list[str] = Field(description="Relevant exams from: UPSC, SSC, Banking, APPSC")
+    date: str = Field(description="Publication date in YYYY-MM-DD format")
+    whyInNews: str = Field(description="1-2 sentence factual trigger explaining why this is in news right now")
+    summary: str = Field(description="2-3 sentence crisp executive summary with ==yellow highlighted== key facts")
+    detailedPoints: list[str] = Field(description="4 step-by-step analytical bullet points covering Context, Core Provisions/Data, Statutory/Institutional Linkage, and Strategic Significance, using ==double equals== around high-yield Prelims facts")
+    prelimsPointers: list[str] = Field(description="4 crisp, factual Prelims/SSC/Banking bullet points with ==double equals== around numbers, dates, bodies, and articles")
+    mainsAngle: str = Field(description="Analytical perspective for UPSC/APPSC Mains + relevant Act, Article, Committee, or Supreme Court case")
+    mainsQuestion: str = Field(description="150-word Mains practice question on this topic")
+    examTrap: str = Field(description="Common Prelims/MCQ trap or misconception to watch out for")
+    keyTerms: list[str] = Field(description="3 to 5 short revision keyword pills")
+
+
+class FlashcardItem(BaseModel):
+    id: str
+    articleId: str
+    category: str
+    region: str
+    newsContext: str = Field(description="Brief 2026 current affairs trigger for the front of the flashcard")
+    front: str = Field(description="Context-linked active recall question")
+    back: str = Field(description="Direct highlighted answer with ==double equals== around key terms")
+    explanationPoints: list[str] = Field(description="3 step-by-step plain-English explanation bullets")
+
+
+class MCQItem(BaseModel):
+    id: str
+    articleId: str
+    category: str
+    region: str
+    examTag: str = Field(description="e.g., UPSC Prelims Statement MCQ or APPSC / SSC / Banking")
+    newsContext: str = Field(description="Brief current affairs trigger shown above the question")
+    question: str = Field(description="UPSC statement-based MCQ or high-yield objective question")
+    options: list[str] = Field(description="Exactly 4 options")
+    correctIndex: int = Field(description="0-based index of the correct option (0 to 3)")
+    explanation: str = Field(description="Detailed step-by-step explanation of why the correct option is right and why traps are wrong")
+
+
+class MagazineBatch(BaseModel):
+    articles: list[StudyCard]
+    flashcards: list[FlashcardItem]
+    mcqs: list[MCQItem]
+
+
+def fetch_headlines():
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+    }
     collected = []
-    seen = set()
-    headers = {"User-Agent": "Mozilla/5.0 (compatible; DailyCAMagazineBot/3.0)"}
-    for source_name, url in RSS_FEEDS:
+    for feed in RSS_FEEDS:
         try:
-            req = urllib.request.Request(url, headers=headers)
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                xml_data = resp.read()
-            root = ET.fromstring(xml_data)
-            items = root.findall(".//item")[:limit_per_feed]
+            req = urllib.request.Request(feed["url"], headers=headers)
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                xml_bytes = resp.read()
+            root = ET.fromstring(xml_bytes)
+            items = root.findall(".//item")[:14]
             for item in items:
                 title = (item.findtext("title") or "").strip()
-                if not title or title in seen:
-                    continue
-                seen.add(title)
                 desc = (item.findtext("description") or "").strip()
-                if "<" in desc:
-                    try:
-                        desc = ET.tostring(ET.fromstring(f"<d>{desc}</d>"), encoding="unicode", method="text")
-                    except Exception:
-                        pass
-                collected.append(f"[{source_name}] {title} — {desc.strip()[:340]}")
+                if title:
+                    collected.append(f"[{feed['region']} | {feed['name']}] {title} — {desc[:180]}")
         except Exception as e:
-            print(f"Warning: Could not fetch {source_name}: {e}")
-    return "\n".join(collected)
+            print(f"Note: Skipped {feed['name']}: {e}")
+    return collected
 
-class MagazineArticle(BaseModel):
-    id: str
-    date: str
-    region: str
-    category: str
-    gsPaper: str
-    exams: List[str]
-    newsContext: str
-    title: str
-    summary: str
-    detailedPoints: List[str]
-    prelimsPoints: List[str]
-    mainsValueAddition: str
-    mainsQuestion: str
-    examTrap: str
-    keyTerms: List[str]
-    source: str
 
-class Flashcard(BaseModel):
-    id: str
-    region: str
-    category: str
-    newsContext: str
-    front: str
-    back: str
-    explanation: List[str]
+def generate_with_retry(client, prompt: str) -> MagazineBatch | None:
+    for model_name in MODEL_CANDIDATES:
+        for attempt in range(1, 4):
+            try:
+                print(f"  -> Calling {model_name} (attempt {attempt}/3)...")
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                        response_schema=MagazineBatch,
+                        system_instruction=(
+                            "You are a senior academic editor at a premier IAS & APPSC coaching institute. "
+                            "Write 100% non-partisan, constitutional, data-rich study notes. NEVER name political parties "
+                            "or politicians in analytical critiques; frame debates around constitutional articles, statutory "
+                            "provisions, economic indicators, and institutional governance. Wrap key Prelims facts, figures, "
+                            "dates, schemes, and institutions in ==double equals== (e.g., ==Article 368(2)==). "
+                            "Every flashcard and MCQ MUST include its 2026 newsContext trigger."
+                        ),
+                    ),
+                )
+                return MagazineBatch.model_validate_json(response.text)
+            except Exception as err:
+                err_str = str(err)
+                print(f"  !! {model_name} attempt {attempt} error: {err_str[:160]}")
+                if "503" in err_str or "UNAVAILABLE" in err_str or "429" in err_str or "RESOURCE_EXHAUSTED" in err_str:
+                    wait_sec = attempt * 8
+                    print(f"  .. Backing off {wait_sec}s before retry/fallback...")
+                    time.sleep(wait_sec)
+                else:
+                    break
+    return None
 
-class MCQ(BaseModel):
-    id: str
-    region: str
-    category: str
-    examTag: str
-    newsContext: str
-    question: str
-    options: List[str]
-    answerIndex: int
-    explanation: str
 
-class MagazineEditionBatch(BaseModel):
-    articles: List[MagazineArticle]
-    flashcards: List[Flashcard]
-    mcqs: List[MCQ]
+def main():
+    api_key = os.environ.get("GEMINI_API_KEY")
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY environment variable is missing.")
 
-print("Step 1: Fetching 180+ live headlines across 18 National, Defence, Sci-Tech, International & AP feeds...")
-live_headlines = fetch_rss_headlines()
-if not live_headlines:
-    print("ERROR: Could not fetch any RSS headlines.")
-    sys.exit(1)
+    client = genai.Client(api_key=api_key)
+    now_ist = datetime.now(IST)
+    today_str = now_ist.strftime("%Y-%m-%d")
+    month_str = now_ist.strftime("%Y-%m")
 
-client = genai.Client(api_key=api_key)
+    print("Step 1: Fetching live headlines across National, Defence, Sci-Tech, International & AP feeds...")
+    headlines = fetch_headlines()
+    print(f"Collected {len(headlines)} raw headlines.")
+    if not headlines:
+        print("No headlines fetched; exiting gracefully.")
+        return
 
-def generate_batch(batch_label: str, focus_instruction: str, id_prefix: str) -> dict:
-    prompt = f"""
-You are the Academic Director of a premier IAS Coaching Institute (Vision IAS PT365 / Mains 365 & NEXT IAS standard) preparing current affairs for UPSC Civil Services, APPSC Group 1 & 2 (Andhra Pradesh), SSC, and RBI/Banking exams.
-Today is {readable_date} (IST).
+    headline_blob = "\n".join(headlines[:140])
 
-Below are today's raw news feeds:
-{live_headlines}
-
-TASK ({batch_label}):
-{focus_instruction}
-
-STRICT IAS INSTITUTE EDITORIAL STANDARDS:
-1. 100% NON-PARTISAN & INSTITUTIONAL TONE: NEVER mention political party names or acronyms (no BJP, Congress, APCC, TPCC, TDP, YSRCP, BRS, AAP, TMC, etc.). Frame all policy debates strictly through Constitutional Articles, Statutory Sections (e.g., AP Reorganisation Act, 2014), Supreme Court judgments, and Committee recommendations.
-2. INLINE YELLOW HIGHLIGHTS: Wrap high-yield Prelims dates, rupee/dollar amounts, percentages, weapons/UAV names, Constitutional Articles/Sections, and key institutions inside double equals like ==this==.
-3. Use today's date "{today_str}" for all article dates and IDs (e.g., "{id_prefix}-{today_str}-1").
-4. region must be strictly one of: "National", "International", or "Andhra Pradesh".
-5. category must be strictly one of: "Polity & Governance", "Economy & Banking", "Science & Tech", "Environment", "Government Schemes", "Defence & IR".
-6. gsPaper: Explicit UPSC GS Paper & Syllabus tag (e.g., "GS Paper III · Defence Indigenisation & Modern Warfare").
-7. newsContext: 1–2 sentences explaining the exact current affairs trigger (Why in News).
-8. summary: 2 crisp sentences with ==yellow highlights== on core facts.
-9. detailedPoints: Exactly 4 step-by-step numbered analytical points:
-   - "1. Context & Why in News: ..."
-   - "2. Core Provisions & Technical/Data Specifications: ..."
-   - "3. Constitutional / Statutory / Doctrinal Framework: ..."
-   - "4. Way Forward & Governance/Strategic Impact: ..."
-10. prelimsPoints: 3 to 4 crisp factual bullets with ==yellow highlights==.
-11. mainsValueAddition: 2 sentences citing relevant Supreme Court judgments, Committees, or national policies for Mains enrichment.
-12. mainsQuestion: One analytical 150-word UPSC/APPSC Mains practice question ending with "(150 Words)".
-13. examTrap: 1–2 sentences warning about a subtle Prelims/MCQ trap or distinction.
-14. keyTerms: 4 to 6 short revision keywords.
-15. Flashcards & MCQs: Generate 4 context-linked flashcards (with `newsContext` on front and 4-step `explanation` list on back) and 4 UPSC-pattern statement-based MCQs ("How many of the statements given above are correct?" / "Which of the statements given above are correct?").
-"""
-    response = client.models.generate_content(
-        model=MODEL_ID,
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            response_schema=MagazineEditionBatch,
+    batches = [
+        (
+            "Batch 1 (National Polity, Governance, Supreme Court & Welfare Schemes - 8 deep articles)",
+            f"Today is {today_str}. From the headlines below, select the 8 most important NATIONAL Polity, Constitutional, Supreme Court, Social Justice, and Government Scheme developments for UPSC/SSC/Banking. Generate 8 detailed StudyCards, 6 context-linked Flashcards, and 6 UPSC-pattern MCQs.\n\nHEADLINES:\n{headline_blob}",
         ),
-    )
-    return json.loads(response.text)
+        (
+            "Batch 2 (Defence, Modern Warfare/UAVs, Sci-Tech, Economy, Environment & IR - 8 deep articles)",
+            f"Today is {today_str}. From the headlines below, select the 8 most important Economy/Banking, Defence/Modern Warfare/UAV/Missile, Science & Technology, Environment, and International Relations developments. Generate 8 detailed StudyCards, 6 context-linked Flashcards, and 6 UPSC/Banking MCQs.\n\nHEADLINES:\n{headline_blob}",
+        ),
+        (
+            "Batch 3 (Andhra Pradesh APPSC Governance, Infrastructure, Economy & Schemes - 8 deep articles)",
+            f"Today is {today_str}. From the headlines below, select up to 8 most important ANDHRA PRADESH (APPSC Group 1 & 2) governance, economy, infrastructure, agriculture, and state scheme developments (set region='Andhra Pradesh' and include 'APPSC' in exams). Generate StudyCards, Flashcards, and APPSC MCQs.\n\nHEADLINES:\n{headline_blob}",
+        ),
+    ]
 
-try:
-    print("Step 2A: Generating Batch 1 (National Polity, Governance, Supreme Court & Welfare Schemes - 8 deep articles)...")
-    batch_1 = generate_batch(
-        "Batch 1: National Polity, Governance & Schemes",
-        "Select the 8 MOST important National items covering Indian Polity & Governance, Parliament/Supreme Court, Social Justice, and Union Government Schemes.",
-        "mag-b1"
-    )
-    time.sleep(3)
+    new_articles, new_flashcards, new_mcqs = [], [], []
+    for label, prompt in batches:
+        print(f"Step 2: Generating {label}...")
+        result = generate_with_retry(client, prompt)
+        if result:
+            new_articles.extend([a.model_dump() for a in result.articles])
+            new_flashcards.extend([f.model_dump() for f in result.flashcards])
+            new_mcqs.extend([m.model_dump() for m in result.mcqs])
+            print(f"  ++ Added {len(result.articles)} articles from {label}.")
+        else:
+            print(f"  -- Warning: {label} skipped after retries due to API congestion.")
+        time.sleep(3)
 
-    print("Step 2B: Generating Batch 2 (Defence, Modern Warfare/UAVs, Sci-Tech, Economy, Environment & IR - 8 deep articles)...")
-    batch_2 = generate_batch(
-        "Batch 2: Defence, Sci-Tech, Economy, Environment & International Relations",
-        "Select the 8 MOST important items covering Defence Trials & Modern Warfare (UAVs, missiles, naval/air systems), Science & Technology/ISRO, RBI/Economy & Banking, Environment/Biodiversity, and International Relations (at least 2 Defence/Sci-Tech and 2 International items).",
-        "mag-b2"
-    )
-    time.sleep(3)
+    if not new_articles:
+        print("All batches hit temporary API congestion; keeping existing archive intact without failing workflow.")
+        return
 
-    print("Step 2C: Generating Batch 3 (Andhra Pradesh APPSC Governance, Infrastructure, Economy & Schemes - 8 deep articles)...")
-    batch_3 = generate_batch(
-        "Batch 3: Andhra Pradesh (APPSC) & Regional Focus",
-        "Select the 8 MOST important Andhra Pradesh (APPSC Group 1 & 2) items covering AP state policies, Amaravati/Polavaram/port infrastructure, state welfare schemes, coastal economy, and AP-linked national events (set region='Andhra Pradesh' and include 'APPSC' in exams).",
-        "mag-b3"
-    )
-except Exception as e:
-    print(f"Gemini magazine generation failed: {e}")
-    sys.exit(1)
+    os.makedirs("data", exist_ok=True)
+    month_file = f"data/{month_str}.json"
+    existing_month = {"month": month_str, "articles": [], "flashcards": [], "mcqs": []}
+    if os.path.exists(month_file):
+        with open(month_file, "r", encoding="utf-8") as f:
+            existing_month = json.load(f)
 
-combined_articles = batch_1.get("articles", []) + batch_2.get("articles", []) + batch_3.get("articles", [])
-combined_cards = batch_1.get("flashcards", []) + batch_2.get("flashcards", []) + batch_3.get("flashcards", [])
-combined_mcqs = batch_1.get("mcqs", []) + batch_2.get("mcqs", []) + batch_3.get("mcqs", [])
+    seen_titles = {a.get("title", "").strip().lower() for a in existing_month.get("articles", [])}
+    added_count = 0
+    for art in new_articles:
+        key = art.get("title", "").strip().lower()
+        if key and key not in seen_titles:
+            seen_titles.add(key)
+            existing_month["articles"].insert(0, art)
+            added_count += 1
 
-os.makedirs("data", exist_ok=True)
-monthly_file = f"data/{month_str}.json"
-monthly_data = {"month": month_str, "lastUpdated": "", "articles": [], "flashcards": [], "mcqs": []}
+    seen_fc = {fc.get("front", "").strip().lower() for fc in existing_month.get("flashcards", [])}
+    for fc in new_flashcards:
+        key = fc.get("front", "").strip().lower()
+        if key and key not in seen_fc:
+            seen_fc.add(key)
+            existing_month["flashcards"].insert(0, fc)
 
-if os.path.exists(monthly_file):
-    try:
-        with open(monthly_file, "r", encoding="utf-8") as f:
-            monthly_data = json.load(f)
-    except Exception:
-        pass
+    seen_mcq = {q.get("question", "").strip().lower() for q in existing_month.get("mcqs", [])}
+    for q in new_mcqs:
+        key = q.get("question", "").strip().lower()
+        if key and key not in seen_mcq:
+            seen_mcq.add(key)
+            existing_month["mcqs"].insert(0, q)
 
-def merge_unique(new_items, old_items, key_fn):
-    seen = {key_fn(x) for x in old_items if key_fn(x)}
-    fresh = [x for x in new_items if key_fn(x) and key_fn(x) not in seen]
-    return fresh + old_items, len(fresh)
+    existing_month["updatedAt"] = now_ist.isoformat()
+    with open(month_file, "w", encoding="utf-8") as f:
+        json.dump(existing_month, f, ensure_ascii=False, indent=2)
 
-monthly_data["lastUpdated"] = now_ist.strftime("%Y-%m-%d %I:%M %p IST")
-monthly_data["articles"], added_art = merge_unique(combined_articles, monthly_data.get("articles", []), lambda x: x.get("title"))
-monthly_data["flashcards"], added_fc = merge_unique(combined_cards, monthly_data.get("flashcards", []), lambda x: x.get("front"))
-monthly_data["mcqs"], added_mcq = merge_unique(combined_mcqs, monthly_data.get("mcqs", []), lambda x: x.get("question"))
+    # Update manifest.json
+    manifest_file = "data/manifest.json"
+    manifest = {"months": []}
+    if os.path.exists(manifest_file):
+        with open(manifest_file, "r", encoding="utf-8") as f:
+            manifest = json.load(f)
 
-with open(monthly_file, "w", encoding="utf-8") as f:
-    json.dump(monthly_data, f, indent=2, ensure_ascii=False)
+    months_list = [m for m in manifest.get("months", []) if m.get("month") != month_str]
+    months_list.append({
+        "month": month_str,
+        "file": month_file,
+        "articleCount": len(existing_month["articles"]),
+        "updatedAt": now_ist.isoformat(),
+    })
+    months_list.sort(key=lambda x: x["month"], reverse=True)
+    manifest["months"] = months_list
+    manifest["lastUpdated"] = now_ist.isoformat()
+    with open(manifest_file, "w", encoding="utf-8") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=2)
 
-available_months = sorted([fn.replace(".json", "") for fn in os.listdir("data") if fn.endswith(".json") and fn != "manifest.json"], reverse=True)
-with open("data/manifest.json", "w", encoding="utf-8") as f:
-    json.dump({"months": available_months, "lastUpdated": monthly_data["lastUpdated"]}, f, indent=2)
+    # Also update news.json with the latest 60 items for fast initial load
+    news_payload = {
+        "lastUpdated": now_ist.isoformat(),
+        "articles": existing_month["articles"][:60],
+        "flashcards": existing_month["flashcards"][:45],
+        "mcqs": existing_month["mcqs"][:45],
+    }
+    with open("news.json", "w", encoding="utf-8") as f:
+        json.dump(news_payload, f, ensure_ascii=False, indent=2)
 
-existing_root = {"lastUpdated": "", "articles": [], "flashcards": [], "mcqs": []}
-if os.path.exists("news.json"):
-    try:
-        with open("news.json", "r", encoding="utf-8") as f:
-            existing_root = json.load(f)
-    except Exception:
-        pass
+    print(f"Success! Added {added_count} new unique articles to {month_file} (Total this month: {len(existing_month['articles'])}).")
 
-root_articles, _ = merge_unique(combined_articles, existing_root.get("articles", []), lambda x: x.get("title"))
-root_cards, _ = merge_unique(combined_cards, existing_root.get("flashcards", []), lambda x: x.get("front"))
-root_mcqs, _ = merge_unique(combined_mcqs, existing_root.get("mcqs", []), lambda x: x.get("question"))
 
-with open("news.json", "w", encoding="utf-8") as f:
-    json.dump({
-        "lastUpdated": monthly_data["lastUpdated"],
-        "articles": root_articles[:300],
-        "flashcards": root_cards[:240],
-        "mcqs": root_mcqs[:180],
-    }, f, indent=2, ensure_ascii=False)
-
-print(f"Magazine Edition Updated ({month_str}): +{added_art} deep articles (Total this month: {len(monthly_data['articles'])} articles)")
+if __name__ == "__main__":
+    main()
