@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field
 from google import genai
 from google.genai import types
 
+# RaviCA — Automated Bilingual APPSC Group-I & Group-II Current Affairs Engine
 MODEL_CANDIDATES = [
     "gemini-3.5-flash-lite",
     "gemini-2.5-flash-lite",
@@ -16,14 +17,14 @@ MODEL_CANDIDATES = [
 
 IST = timezone(timedelta(hours=5, minutes=30))
 
-# Authoritative RSS feeds across National, Andhra Pradesh & International tiers
+# Authoritative RSS feeds across Andhra Pradesh, National & International tiers
 RSS_FEEDS = [
-    # 1. ANDHRA PRADESH (APPSC Screening & Mains Priority)
+    # 1. ANDHRA PRADESH (APPSC Screening 30M & Mains Priority)
     {"name": "The Hindu Andhra Pradesh", "url": "https://www.thehindu.com/news/national/andhra-pradesh/feeder/default.rss", "region": "Andhra Pradesh"},
     {"name": "New Indian Express AP", "url": "https://www.newindianexpress.com/states/andhra-pradesh/rssfeed/?id=174&getXmlFeed=true", "region": "Andhra Pradesh"},
     {"name": "AP Governance & Schemes", "url": "https://news.google.com/rss/search?q=(Andhra+Pradesh+government+OR+Amaravati+OR+Polavaram+OR+Visakhapatnam+OR+Tirupati+OR+APPSC)+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "region": "Andhra Pradesh"},
 
-    # 2. NATIONAL (Official PIB, DD News, Akashvani, Polity, Economy, Sci-Tech & Defence)
+    # 2. NATIONAL (Official PIB, Akashvani, DD News, Polity, Economy, Sci-Tech & Defence)
     {"name": "PIB Official Releases", "url": "https://news.google.com/rss/search?q=site:pib.gov.in+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "region": "National"},
     {"name": "Akashvani & DD News National", "url": "https://news.google.com/rss/search?q=(site:newsonair.gov.in+OR+site:ddnews.gov.in)+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "region": "National"},
     {"name": "The Hindu National", "url": "https://www.thehindu.com/news/national/feeder/default.rss", "region": "National"},
@@ -102,14 +103,28 @@ class MagazineBatch(BaseModel):
 
 
 SYSTEM_RULES = (
-    "You are a senior academic editor and fact-checker for APPSC Group-I and Group-II (English & Telugu mediums). "
+    "You are a senior academic editor and fact-checker for RaviCA (APPSC Group-I and Group-II English & Telugu portal). "
     "CRITICAL ACCURACY RULES:\n"
     "1. NEVER invent statistics, dates, rankings, or superlatives ('first in India', 'only state') unless explicitly confirmed across the provided headlines. If multiple states acted on the same day, list all of them accurately.\n"
     "2. Keep 100% non-partisan institutional tone; never mention political party names or political mudslinging.\n"
     "3. Ensure numerical and factual 1-to-1 parity between English fields and Telugu (_te) fields. Use standard Telugu Akademi / Eenadu administrative Telugu.\n"
     "4. Wrap key Prelims facts, articles, schemes, dates, and numbers in ==double equals== in both English and Telugu.\n"
-    "5. Double-check every MCQ so correctIndex (0..3) strictly matches the explanation."
+    "5. Double-check every MCQ so correctIndex (0..3) strictly matches the explanation.\n"
+    "6. PROPER-NOUN SPELLING LOCK: Verify exact official spellings of Indian constitutional heads, Chief Ministers, schemes, and institutions (e.g., 'Nara Chandrababu Naidu', 'Amaravati', 'Polavaram', 'Mee Bhoomi–Mee Hakku')—never alter letters in proper names."
 )
+
+
+def sanitize_proper_nouns(obj):
+    if isinstance(obj, str):
+        return (
+            obj.replace("Naba Chandrababu Naidu", "Nara Chandrababu Naidu")
+            .replace("AP became the first state to ratify", "Five states (Bihar, Assam, Andhra Pradesh, Madhya Pradesh, and Manipur) ratified on Dec 7, 2026, with Bihar being the first bicameral legislature to ratify")
+        )
+    if isinstance(obj, list):
+        return [sanitize_proper_nouns(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: sanitize_proper_nouns(v) for k, v in obj.items()}
+    return obj
 
 
 def fetch_headlines_by_region():
@@ -204,13 +219,12 @@ def main():
         print(f"Step 2: Generating {label}...")
         result = call_gemini_with_retry(client, prompt)
         if result:
-            # Verify MCQ index bounds before accepting
             valid_mcqs = [
-                m.model_dump() for m in result.mcqs
+                sanitize_proper_nouns(m.model_dump()) for m in result.mcqs
                 if 0 <= m.correctIndex < len(m.options) and len(m.options) == 4
             ]
-            new_articles.extend([a.model_dump() for a in result.articles])
-            new_flashcards.extend([f.model_dump() for f in result.flashcards])
+            new_articles.extend([sanitize_proper_nouns(a.model_dump()) for a in result.articles])
+            new_flashcards.extend([sanitize_proper_nouns(f.model_dump()) for f in result.flashcards])
             new_mcqs.extend(valid_mcqs)
             print(f"  ++ Verified & added {len(result.articles)} articles, {len(valid_mcqs)} MCQs.")
         else:
@@ -226,7 +240,7 @@ def main():
     existing_month = {"month": month_str, "articles": [], "flashcards": [], "mcqs": []}
     if os.path.exists(month_file):
         with open(month_file, "r", encoding="utf-8") as f:
-            existing_month = json.load(f)
+            existing_month = sanitize_proper_nouns(json.load(f))
 
     seen_titles = {a.get("title", "").strip().lower() for a in existing_month.get("articles", [])}
     added_count = 0
@@ -255,7 +269,6 @@ def main():
     with open(month_file, "w", encoding="utf-8") as f:
         json.dump(existing_month, f, ensure_ascii=False, indent=2)
 
-    # Backward-compatible manifest.json update (supports both ["2026-12"] and [{"month": "2026-12"}])
     manifest_file = "data/manifest.json"
     manifest = {"months": []}
     if os.path.exists(manifest_file):
