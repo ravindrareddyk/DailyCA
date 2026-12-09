@@ -21,7 +21,7 @@ RSS_FEEDS = [
     # 1. ANDHRA PRADESH (APPSC Screening 30M & Mains Priority)
     {"name": "The Hindu Andhra Pradesh", "url": "https://www.thehindu.com/news/national/andhra-pradesh/feeder/default.rss", "region": "Andhra Pradesh"},
     {"name": "New Indian Express AP", "url": "https://www.newindianexpress.com/states/andhra-pradesh/rssfeed/?id=174&getXmlFeed=true", "region": "Andhra Pradesh"},
-    {"name": "AP Governance & Schemes", "url": "https://news.google.com/rss/search?q=(Andhra+Pradesh+government+OR+Amaravati+OR+Polavaram+OR+Visakhapatnam+OR+Tirupati+OR+APPSC)+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "region": "Andhra Pradesh"},
+    {"name": "AP Governance & Schemes (Google News)", "url": "https://news.google.com/rss/search?q=(Andhra+Pradesh+government+OR+Amaravati+OR+Polavaram+OR+Visakhapatnam+OR+Tirupati+OR+APPSC)+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "region": "Andhra Pradesh"},
 
     # 2. NATIONAL (Official PIB, Akashvani, DD News, Polity, Economy, Sci-Tech & Defence)
     {"name": "PIB Official Releases", "url": "https://news.google.com/rss/search?q=site:pib.gov.in+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "region": "National"},
@@ -42,12 +42,14 @@ class BilingualStudyCard(BaseModel):
     id: str = Field(description="Unique slug ID, e.g., ca-2026-12-09-01")
     title: str = Field(description="Factually verified, non-partisan English headline")
     title_te: str = Field(description="STRICTLY TELUGU SCRIPT (తెలుగు) translation using standard Telugu Akademi / APPSC terminology")
-    title_hi: str = Field(description="STRICTLY HINDI DEVANAGARI SCRIPT (हिन्दी) translation for UPSC/National aspirants")
+    title_hi: str = Field(description="STRICTLY HINDI DEVANAGARI SCRIPT (हिन्दी) translation")
     region: str = Field(description="Strictly one of: Andhra Pradesh, National, International")
     category: str = Field(description="Strictly one of: AP State Affairs, Polity & Governance, Economy & Banking, Science & Tech, Defence & Security, Environment & Geography, Schemes & Welfare, International Relations")
     gsPaper: str = Field(description="APPSC Prelims & Mains mapping, e.g., 'Prelims CA (30M) · Mains Paper-I (Polity)'")
     exams: list[str] = Field(description="Relevant exams from: APPSC Group-I, APPSC Group-II, UPSC")
     date: str = Field(description="Verified publication date in YYYY-MM-DD format")
+    sourceName: str = Field(description="Exact primary news/official source name from the input headline (e.g., 'PIB Delhi', 'The Hindu', 'New Indian Express')")
+    sourceUrl: str = Field(description="Exact verbatim URL from the matching input headline; NEVER invent or modify URLs")
     whyInNews: str = Field(description="1-2 sentence strictly verified factual trigger")
     whyInNews_te: str = Field(description="STRICTLY TELUGU SCRIPT (తెలుగు) translation of whyInNews")
     whyInNews_hi: str = Field(description="STRICTLY HINDI SCRIPT (हिन्दी) translation of whyInNews")
@@ -64,7 +66,7 @@ class BilingualStudyCard(BaseModel):
     mainsAngle_te: str = Field(description="STRICTLY TELUGU (తెలుగు) translation of mainsAngle")
     mainsAngle_hi: str = Field(description="STRICTLY HINDI (हिन्दी) translation of mainsAngle")
     mainsQuestion: str = Field(description="150-word Group-I Mains practice question")
-    examTrap: str = Field(description="Specific 1/3rd negative-marking trap (e.g., wrong date, wrong ministry, or 'first state' exaggeration)")
+    examTrap: str = Field(description="Specific 1/3rd negative-marking trap")
     examTrap_te: str = Field(description="STRICTLY TELUGU (తెలుగు) translation of examTrap")
     examTrap_hi: str = Field(description="STRICTLY HINDI (हिन्दी) translation of examTrap")
     keyTerms: list[str] = Field(description="3 to 5 short revision keyword pills")
@@ -75,6 +77,8 @@ class BilingualFlashcard(BaseModel):
     articleId: str
     category: str
     region: str
+    sourceName: str = Field(description="Exact primary source name from the input headline")
+    sourceUrl: str = Field(description="Exact verbatim URL from the input headline")
     newsContext: str
     newsContext_te: str = Field(description="STRICTLY TELUGU SCRIPT (తెలుగు)")
     newsContext_hi: str = Field(description="STRICTLY HINDI SCRIPT (हिन्दी)")
@@ -95,6 +99,8 @@ class BilingualMCQ(BaseModel):
     category: str
     region: str
     examTag: str = Field(description="e.g., APPSC Group-II Screening (30M) or APPSC Group-I Prelims")
+    sourceName: str = Field(description="Exact primary source name from the input headline")
+    sourceUrl: str = Field(description="Exact verbatim URL from the input headline")
     newsContext: str
     newsContext_te: str = Field(description="STRICTLY TELUGU SCRIPT (తెలుగు)")
     newsContext_hi: str = Field(description="STRICTLY HINDI SCRIPT (हिन्दी)")
@@ -117,14 +123,14 @@ class MagazineBatch(BaseModel):
 
 
 SYSTEM_RULES = (
-    "You are a senior academic editor and fact-checker for RaviCA (APPSC Group-I and Group-II English & Telugu portal). "
-    "CRITICAL ACCURACY RULES:\n"
-    "1. NEVER invent statistics, dates, rankings, or superlatives ('first in India', 'only state') unless explicitly confirmed across the provided headlines. If multiple states acted on the same day, list all of them accurately.\n"
-    "2. Keep 100% non-partisan institutional tone; never mention political party names or political mudslinging.\n"
-    "3. STRICT LANGUAGE SEPARATION: Every '_te' field MUST be written in Telugu Unicode script (తెలుగు) using standard Telugu Akademi / Eenadu administrative Telugu—NEVER put Hindi in '_te' fields. Every '_hi' field MUST be written in Hindi Devanagari script (हिन्दी).\n"
-    "4. Wrap key Prelims facts, articles, schemes, dates, and numbers in ==double equals== in English, Telugu, and Hindi.\n"
-    "5. Double-check every MCQ so correctIndex (0..3) strictly matches the explanation.\n"
-    "6. PROPER-NOUN SPELLING LOCK: Verify exact official spellings of Indian constitutional heads, Chief Ministers, schemes, and institutions (e.g., 'Nara Chandrababu Naidu', 'Amaravati', 'Polavaram', 'Mee Bhoomi–Mee Hakku')—never alter letters in proper names."
+    "You are a senior academic editor and fact-checker for RaviCA (APPSC Group-I and Group-II English, Telugu & Hindi portal). "
+    "CRITICAL ACCURACY & AUTHENTICATION RULES:\n"
+    "1. MANDATORY SOURCE ATTRIBUTION: Every StudyCard, Flashcard, and MCQ MUST copy the exact 'sourceName' and verbatim 'sourceUrl' from the input headline it is derived from. NEVER fabricate or guess URLs.\n"
+    "2. ZERO UNVERIFIED CLAIMS: Never invent statistics, dates, rankings, or superlatives ('first in India', 'only state') unless explicitly confirmed across the provided headlines.\n"
+    "3. Keep 100% non-partisan institutional tone; never mention political party names.\n"
+    "4. STRICT LANGUAGE SEPARATION: Every '_te' field MUST be in Telugu Unicode script (తెలుగు)—NEVER put Hindi in '_te'. Every '_hi' field MUST be in Hindi Devanagari script (हिन्दी).\n"
+    "5. Wrap key Prelims facts, articles, schemes, dates, and numbers in ==double equals== in English, Telugu, and Hindi.\n"
+    "6. PROPER-NOUN SPELLING LOCK: Verify exact official spellings of Indian constitutional heads, Chief Ministers, schemes, and institutions (e.g., 'Nara Chandrababu Naidu', 'Amaravati', 'Polavaram', 'Mee Bhoomi–Mee Hakku')."
 )
 
 
@@ -157,8 +163,13 @@ def fetch_headlines_by_region():
                 title = (item.findtext("title") or "").strip()
                 desc = (item.findtext("description") or "").strip()
                 pub = (item.findtext("pubDate") or "").strip()
+                link = (item.findtext("link") or "").strip()
+                source_el = item.find("source")
+                publisher = (source_el.text.strip() if source_el is not None and source_el.text else feed["name"])
                 if title:
-                    buckets[feed["region"]].append(f"[{feed['name']} | {pub}] {title} — {desc[:200]}")
+                    buckets[feed["region"]].append(
+                        f"[SOURCE: {publisher} | URL: {link} | DATE: {pub}] {title} — {desc[:200]}"
+                    )
         except Exception as e:
             print(f"Note: Skipped {feed['name']}: {e}")
     return buckets
@@ -202,7 +213,7 @@ def main():
     today_str = now_ist.strftime("%Y-%m-%d")
     month_str = now_ist.strftime("%Y-%m")
 
-    print("Step 1: Fetching verified headlines across Andhra Pradesh, National & International tiers...")
+    print("Step 1: Fetching verified headlines with source URLs across Andhra Pradesh, National & International tiers...")
     buckets = fetch_headlines_by_region()
     print(
         f"Fetched -> AP: {len(buckets['Andhra Pradesh'])}, "
@@ -213,17 +224,17 @@ def main():
     batches = [
         (
             "Tier 1: Andhra Pradesh (APPSC Group-I & II State Affairs, Economy & Schemes)",
-            f"Today is {today_str}. Select up to 8 strictly verified ANDHRA PRADESH current events from the headlines below. Set region='Andhra Pradesh'. Generate trilingual (English + Telugu + Hindi) StudyCards, 5 context-linked Flashcards, and 5 APPSC-standard MCQs.\n\nAP HEADLINES:\n"
+            f"Today is {today_str}. Select up to 8 strictly verified ANDHRA PRADESH current events from the headlines below. Set region='Andhra Pradesh'. Copy exact sourceName and sourceUrl for every item. Generate trilingual (English + Telugu + Hindi) StudyCards, 5 context-linked Flashcards, and 5 APPSC-standard MCQs.\n\nAP HEADLINES:\n"
             + "\n".join(buckets["Andhra Pradesh"][:55]),
         ),
         (
             "Tier 2: National Affairs (Polity, Economy, Sci-Tech, Defence, Environment & Welfare)",
-            f"Today is {today_str}. Select the 8 most important strictly verified NATIONAL current events (Polity/Amendments/SC, Economy/RBI, Sci-Tech/ISRO/DRDO, Environment, Welfare Schemes) from the headlines below. Set region='National'. Generate trilingual (English + Telugu + Hindi) StudyCards, 6 Flashcards, and 6 APPSC-standard MCQs.\n\nNATIONAL HEADLINES:\n"
+            f"Today is {today_str}. Select the 8 most important strictly verified NATIONAL current events from the headlines below. Set region='National'. Copy exact sourceName and sourceUrl for every item. Generate trilingual (English + Telugu + Hindi) StudyCards, 6 Flashcards, and 6 APPSC-standard MCQs.\n\nNATIONAL HEADLINES:\n"
             + "\n".join(buckets["National"][:75]),
         ),
         (
             "Tier 3: International Affairs (Summits, Global Indices, UN/UNESCO & Bilateral Ties)",
-            f"Today is {today_str}. Select up to 6 most important strictly verified INTERNATIONAL current events (Summits, Global Indices & Ranks, UNESCO/UN decisions, Bilateral agreements) from the headlines below. Set region='International'. Generate trilingual (English + Telugu + Hindi) StudyCards, 4 Flashcards, and 4 APPSC-standard MCQs.\n\nINTERNATIONAL HEADLINES:\n"
+            f"Today is {today_str}. Select up to 6 most important strictly verified INTERNATIONAL current events from the headlines below. Set region='International'. Copy exact sourceName and sourceUrl for every item. Generate trilingual (English + Telugu + Hindi) StudyCards, 4 Flashcards, and 4 APPSC-standard MCQs.\n\nINTERNATIONAL HEADLINES:\n"
             + "\n".join(buckets["International"][:50]),
         ),
     ]
@@ -322,7 +333,7 @@ def main():
     with open("news.json", "w", encoding="utf-8") as f:
         json.dump(news_payload, f, ensure_ascii=False, indent=2)
 
-    print(f"Success! Added {added_count} trilingual verified articles to {month_file} (Total: {len(existing_month['articles'])}).")
+    print(f"Success! Added {added_count} source-authenticated articles to {month_file} (Total: {len(existing_month['articles'])}).")
 
 
 if __name__ == "__main__":
