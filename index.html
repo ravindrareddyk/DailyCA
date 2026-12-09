@@ -6,7 +6,7 @@
   <title>RaviCA — APPSC Group-I & II Bilingual IAS-Institute Current Affairs</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #f1f5f9;
@@ -33,7 +33,7 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Inter', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
@@ -549,7 +549,8 @@
       <div class="lang-switch" role="group" aria-label="Language Switcher">
         <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
         <button class="lang-btn" data-lang="te" onclick="setLang('te')">తెలుగు</button>
-        <button class="lang-btn" data-lang="dual" onclick="setLang('dual')">Dual (EN+తె)</button>
+        <button class="lang-btn" data-lang="hi" onclick="setLang('hi')">हिन्दी</button>
+        <button class="lang-btn" data-lang="dual" onclick="setLang('dual')">EN + తె + हि</button>
       </div>
       <span class="count-pill" id="totalCountPill">📚 Total Current Affairs: <strong id="totalCountVal">4</strong></span>
       <button class="sync-btn" id="syncNowBtn" onclick="manualSyncNow()">
@@ -1031,14 +1032,42 @@ function formatHL(text) {
   return clean.replace(/==(.+?)==/g, '<mark class="hl">$1</mark>');
 }
 
-function renderBilingual(enText, teText, inline = false) {
+function hasTeluguScript(str) {
+  return /[\u0C00-\u0C7F]/.test(str || '');
+}
+function hasHindiScript(str) {
+  return /[\u0900-\u097F]/.test(str || '');
+}
+
+function renderBilingual(enText, teText, inline = false, hiText = '') {
   const enHtml = formatHL(enText || '');
-  const teHtml = formatHL(teText || '');
-  if (state.lang === 'en' || !teHtml) return enHtml;
-  if (state.lang === 'te') return teHtml;
-  return inline
-    ? `${enHtml} <span style="color:#1e3a8a;font-weight:600;">(${teHtml})</span>`
-    : `${enHtml}<span class="te-sub">${teHtml}</span>`;
+  const rawTe = teText || '';
+  const rawHi = hiText || (hasHindiScript(rawTe) && !hasTeluguScript(rawTe) ? rawTe : '');
+  const validTe = hasTeluguScript(rawTe) ? formatHL(rawTe) : '';
+  const validHi = hasHindiScript(rawHi) ? formatHL(rawHi) : '';
+
+  if (state.lang === 'en') return enHtml;
+  if (state.lang === 'te') {
+    if (validTe) return validTe;
+    return `${enHtml} <span style="display:inline-block;font-size:0.75rem;background:#fef3c7;color:#92400e;padding:1px 6px;border-radius:4px;">తెలుగు అనువాదం అందుబాటులో లేదు</span>`;
+  }
+  if (state.lang === 'hi') {
+    if (validHi) return validHi;
+    return `${enHtml} <span style="display:inline-block;font-size:0.75rem;background:#fef3c7;color:#92400e;padding:1px 6px;border-radius:4px;">हिन्दी अनुवाद उपलब्ध नहीं</span>`;
+  }
+  // Dual / Trilingual mode: EN + తెలుగు + हिन्दी (if present)
+  let extras = '';
+  if (validTe) {
+    extras += inline
+      ? ` <span style="color:#1e3a8a;font-weight:600;">[${validTe}]</span>`
+      : `<span class="te-sub"><strong style="font-size:0.75rem;color:#1e3a8a;">తెలుగు:</strong> ${validTe}</span>`;
+  }
+  if (validHi) {
+    extras += inline
+      ? ` <span style="color:#0f766e;font-weight:600;">[${validHi}]</span>`
+      : `<span class="te-sub" style="color:#0f766e;"><strong style="font-size:0.75rem;">हिन्दी:</strong> ${validHi}</span>`;
+  }
+  return enHtml + extras;
 }
 
 function updateCountsUI(syncLabel) {
@@ -1166,12 +1195,12 @@ function buildArticleCardHTML(a) {
 
   const stepsHtml = (a.detailedPoints || a.points || []).map((pt, i) => {
     const ptTe = (a.detailedPoints_te || [])[i] || '';
-    return `<li><span class="step-num">${i + 1}</span>${renderBilingual(pt.replace(/^\d+\.\s*/, ''), ptTe.replace(/^\d+\.\s*/, ''))}</li>`;
+    return `<li><span class="step-num">${i + 1}</span>${renderBilingual(pt.replace(/^\d+\.\s*/, ''), ptTe.replace(/^\d+\.\s*/, ''), false, ((a.detailedPoints_hi || [])[i] || '').replace(/^\d+\.\s*/, ''))}</li>`;
   }).join('');
 
   const prelimsHtml = (a.prelimsPointers || []).map((pt, i) => {
     const ptTe = (a.prelimsPointers_te || [])[i] || '';
-    return `<div style="margin-bottom:4px;">• ${renderBilingual(pt, ptTe, true)}</div>`;
+    return `<div style="margin-bottom:4px;">• ${renderBilingual(pt, ptTe, true, (a.prelimsPointers_hi || [])[i] || '')}</div>`;
   }).join('');
 
   return `
@@ -1188,10 +1217,17 @@ function buildArticleCardHTML(a) {
       </div>
 
       <h2 class="card-title">${sanitizeVerifiedFacts(a.title)}</h2>
-      ${(state.lang === 'te' || state.lang === 'dual') && a.title_te ? `<div class="card-title-te">${sanitizeVerifiedFacts(a.title_te)}</div>` : ''}
+      ${(() => {
+        const tTe = hasTeluguScript(a.title_te) ? sanitizeVerifiedFacts(a.title_te) : '';
+        const tHi = hasHindiScript(a.title_hi) ? sanitizeVerifiedFacts(a.title_hi) : (hasHindiScript(a.title_te) && !hasTeluguScript(a.title_te) ? sanitizeVerifiedFacts(a.title_te) : '');
+        let out = '';
+        if ((state.lang === 'te' || state.lang === 'dual') && tTe) out += `<div class="card-title-te">${tTe}</div>`;
+        if ((state.lang === 'hi' || state.lang === 'dual') && tHi) out += `<div class="card-title-te" style="color:#0f766e;">${tHi}</div>`;
+        return out;
+      })()}
 
       <div class="why-box">
-        <strong>Why in News / వార్తల్లో ఎందుకు:</strong> ${renderBilingual(a.whyInNews || a.summary || '', a.whyInNews_te || a.summary_te || '')}
+        <strong>Why in News / వార్తల్లో ఎందుకు:</strong> ${renderBilingual(a.whyInNews || a.summary || '', a.whyInNews_te || a.summary_te || '', false, a.whyInNews_hi || a.summary_hi || '')}
       </div>
 
       <div class="section-label">4-Step IAS / APPSC Analytical Breakdown</div>
@@ -1204,11 +1240,11 @@ function buildArticleCardHTML(a) {
         </div>
         <div class="callout callout-blue">
           <h4>🏛️ Group-I Mains &amp; Statutory Linkage</h4>
-          ${renderBilingual(a.mainsAngle, a.mainsAngle_te)}
+          ${renderBilingual(a.mainsAngle, a.mainsAngle_te, false, a.mainsAngle_hi || '')}
         </div>
         <div class="callout callout-red">
           <h4>⚠️ 1/3rd Negative Marking Exam Trap</h4>
-          ${renderBilingual(a.examTrap, a.examTrap_te)}
+          ${renderBilingual(a.examTrap, a.examTrap_te, false, a.examTrap_hi || '')}
         </div>
         <div class="callout callout-purple">
           <h4>✍️ Mains Practice Prompt (150 Words)</h4>
@@ -1256,7 +1292,8 @@ function renderFlashcard() {
   const fc = state.flashcards[state.fcIndex % state.flashcards.length];
   const pointsHtml = (fc.explanationPoints || []).map((pt, i) => {
     const ptTe = (fc.explanationPoints_te || [])[i] || '';
-    return `<li style="margin-bottom:5px;">${renderBilingual(pt, ptTe)}</li>`;
+    const ptHi = (fc.explanationPoints_hi || [])[i] || '';
+    return `<li style="margin-bottom:5px;">${renderBilingual(pt, ptTe, false, ptHi)}</li>`;
   }).join('');
 
   box.innerHTML = `
@@ -1264,14 +1301,14 @@ function renderFlashcard() {
       <span class="badge badge-gs">${fc.region} · ${fc.category}</span>
       <strong>Card ${(state.fcIndex % state.flashcards.length) + 1} / ${state.flashcards.length}</strong>
     </div>
-    <div class="fc-context">📰 ${renderBilingual(fc.newsContext, fc.newsContext_te)}</div>
-    <div class="fc-front">${renderBilingual(fc.front, fc.front_te)}</div>
+    <div class="fc-context">📰 ${renderBilingual(fc.newsContext, fc.newsContext_te, false, fc.newsContext_hi || '')}</div>
+    <div class="fc-front">${renderBilingual(fc.front, fc.front_te, false, fc.front_hi || '')}</div>
     <button class="tab-btn active" onclick="state.fcFlipped = !state.fcFlipped; renderFlashcard();">
       ${state.fcFlipped ? 'Hide Answer' : 'Reveal Verified Answer'}
     </button>
     ${state.fcFlipped ? `
       <div class="fc-back">
-        <div style="font-size:1.05rem;font-weight:700;margin-bottom:10px;">${renderBilingual(fc.back, fc.back_te)}</div>
+        <div style="font-size:1.05rem;font-weight:700;margin-bottom:10px;">${renderBilingual(fc.back, fc.back_te, false, fc.back_hi || '')}</div>
         <ul style="padding-left:18px;font-size:0.9rem;">${pointsHtml}</ul>
       </div>
     ` : ''}
@@ -1297,9 +1334,9 @@ function renderQuiz() {
       <span class="badge badge-gs">${q.examTag || q.region}</span>
       <strong>Question ${(state.quizIndex % state.mcqs.length) + 1} / ${state.mcqs.length} · Score: ${state.quizScore}</strong>
     </div>
-    <div class="fc-context">📰 ${renderBilingual(q.newsContext, q.newsContext_te)}</div>
+    <div class="fc-context">📰 ${renderBilingual(q.newsContext, q.newsContext_te, false, q.newsContext_hi || '')}</div>
     <div style="white-space:pre-line;font-weight:700;font-size:1.03rem;margin-bottom:16px;">
-      ${renderBilingual(q.question, q.question_te)}
+      ${renderBilingual(q.question, q.question_te, false, q.question_hi || '')}
     </div>
     <div>
       ${opts.map((opt, idx) => {
@@ -1309,14 +1346,14 @@ function renderQuiz() {
           else if (idx === state.quizAnswered) cls += ' wrong';
         }
         return `<button class="${cls}" ${state.quizAnswered !== null ? 'disabled' : ''} onclick="answerQuiz(${idx})">
-          <strong>${String.fromCharCode(65 + idx)}.</strong> ${renderBilingual(opt, optsTe[idx] || '', true)}
+          <strong>${String.fromCharCode(65 + idx)}.</strong> ${renderBilingual(opt, optsTe[idx] || '', true, (q.options_hi || [])[idx] || '')}
         </button>`;
       }).join('')}
     </div>
     ${state.quizAnswered !== null ? `
       <div class="callout callout-blue" style="margin-top:14px;">
         <h4>✅ Verified Explanation</h4>
-        ${renderBilingual(q.explanation, q.explanation_te)}
+        ${renderBilingual(q.explanation, q.explanation_te, false, q.explanation_hi || '')}
       </div>
     ` : ''}
     <div style="display:flex;justify-content:space-between;margin-top:18px;">
@@ -1399,7 +1436,6 @@ async function syncArchives() {
     if (newsRes.ok) mergePayload(await newsRes.json());
   } catch (e) {}
 
-  // Sort newest first by date
   state.articles.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
 
   const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
