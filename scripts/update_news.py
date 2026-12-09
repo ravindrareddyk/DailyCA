@@ -2,14 +2,12 @@ import os
 import json
 import time
 import urllib.request
-import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from pydantic import BaseModel, Field
 from google import genai
 from google.genai import types
 
-# Fallback chain so transient 503 high-demand spikes never abort the 5:00 AM cron job
 MODEL_CANDIDATES = [
     "gemini-3.5-flash-lite",
     "gemini-2.5-flash-lite",
@@ -18,78 +16,92 @@ MODEL_CANDIDATES = [
 
 IST = timezone(timedelta(hours=5, minutes=30))
 
-# Specialized RSS feeds (using browser User-Agent + Google News site feeds where direct RSS blocks cloud IPs)
 RSS_FEEDS = [
-    # National, Polity, Governance & Schemes
+    # Andhra Pradesh (APPSC Group 1 & 2 Primary Focus)
+    {"name": "The Hindu Andhra Pradesh", "url": "https://www.thehindu.com/news/national/andhra-pradesh/feeder/default.rss", "region": "Andhra Pradesh"},
+    {"name": "New Indian Express AP", "url": "https://www.newindianexpress.com/states/andhra-pradesh/rssfeed/?id=174&getXmlFeed=true", "region": "Andhra Pradesh"},
+    {"name": "AP Governance & APPSC News", "url": "https://news.google.com/rss/search?q=(Andhra+Pradesh+cabinet+OR+Amaravati+OR+Polavaram+OR+APPSC+OR+Tirupati+OR+Visakhapatnam)+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "region": "Andhra Pradesh"},
+
+    # National Polity, Economy & Schemes
     {"name": "The Hindu National", "url": "https://www.thehindu.com/news/national/feeder/default.rss", "region": "National"},
     {"name": "PIB Official Releases", "url": "https://news.google.com/rss/search?q=site:pib.gov.in+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "region": "National"},
     {"name": "Indian Express Explained", "url": "https://news.google.com/rss/search?q=site:indianexpress.com/section/explained+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "region": "National"},
     {"name": "LiveMint Economy & Policy", "url": "https://www.livemint.com/rss/economy", "region": "National"},
-    {"name": "LiveMint Money & Banking", "url": "https://www.livemint.com/rss/money", "region": "National"},
 
-    # Defence, Modern Warfare, Sci-Tech & Environment
+    # Science & Tech, Defence & Environment
     {"name": "The Hindu Sci-Tech", "url": "https://www.thehindu.com/sci-tech/feeder/default.rss", "region": "National"},
-    {"name": "PIB Defence & DRDO", "url": "https://news.google.com/rss/search?q=site:pib.gov.in+(DRDO+OR+defence+OR+missile+OR+UAV+OR+ISRO)+when:3d&hl=en-IN&gl=IN&ceid=IN:en", "region": "National"},
-    {"name": "India Defence & Aerospace", "url": "https://news.google.com/rss/search?q=(DRDO+OR+Pokhran+OR+loitering+munition+OR+ISRO+OR+quantum+mission)+India+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "region": "National"},
-    {"name": "Environment & Climate India", "url": "https://news.google.com/rss/search?q=(site:downtoearth.org.in+OR+biodiversity+OR+UNESCO+OR+wetland)+India+when:3d&hl=en-IN&gl=IN&ceid=IN:en", "region": "National"},
+    {"name": "India Defence & Space", "url": "https://news.google.com/rss/search?q=(DRDO+OR+Pokhran+OR+defence+OR+missile+OR+UAV+OR+ISRO+OR+quantum)+India+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "region": "National"},
+    {"name": "Environment & Heritage India", "url": "https://news.google.com/rss/search?q=(site:downtoearth.org.in+OR+biodiversity+OR+UNESCO+OR+wetland)+India+when:3d&hl=en-IN&gl=IN&ceid=IN:en", "region": "National"},
 
     # International Relations
     {"name": "The Hindu International", "url": "https://www.thehindu.com/news/international/feeder/default.rss", "region": "International"},
-    {"name": "India Bilateral & Global Summits", "url": "https://news.google.com/rss/search?q=(MEA+OR+bilateral+OR+BRICS+OR+QUAD+OR+UN+OR+WTO)+India+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "region": "International"},
-
-    # Andhra Pradesh (APPSC Group 1 & 2 Focus)
-    {"name": "The Hindu Andhra Pradesh", "url": "https://www.thehindu.com/news/national/andhra-pradesh/feeder/default.rss", "region": "Andhra Pradesh"},
-    {"name": "New Indian Express AP", "url": "https://www.newindianexpress.com/states/andhra-pradesh/rssfeed/?id=174&getXmlFeed=true", "region": "Andhra Pradesh"},
-    {"name": "AP Government & APPSC News", "url": "https://news.google.com/rss/search?q=(Andhra+Pradesh+cabinet+OR+Amaravati+OR+Polavaram+OR+APPSC+OR+Tirupati+OR+Visakhapatnam)+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "region": "Andhra Pradesh"},
+    {"name": "India Bilateral & Summits", "url": "https://news.google.com/rss/search?q=(MEA+OR+bilateral+OR+BRICS+OR+QUAD+OR+UN+OR+WTO)+India+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "region": "International"},
 ]
 
 
-class StudyCard(BaseModel):
-    id: str = Field(description="Unique slug ID, e.g., ca-2026-12-09-01")
-    title: str = Field(description="Formal IAS-institute style headline (non-partisan)")
-    region: str = Field(description="Strictly one of: National, International, Andhra Pradesh")
-    category: str = Field(description="Strictly one of: Economy & Banking, Polity & Governance, Science & Tech, Schemes & Welfare, International Relations, Environment & Geography, Defence & Security, AP State Affairs")
-    gsPaper: str = Field(description="Exact GS paper & syllabus mapping, e.g., 'GS Paper III · Defence Indigenisation & Modern Warfare'")
-    exams: list[str] = Field(description="Relevant exams from: UPSC, SSC, Banking, APPSC")
-    date: str = Field(description="Publication date in YYYY-MM-DD format")
-    whyInNews: str = Field(description="1-2 sentence factual trigger explaining why this is in news right now")
-    summary: str = Field(description="2-3 sentence crisp executive summary with ==yellow highlighted== key facts")
-    detailedPoints: list[str] = Field(description="4 step-by-step analytical bullet points covering Context, Core Provisions/Data, Statutory/Institutional Linkage, and Strategic Significance, using ==double equals== around high-yield Prelims facts")
-    prelimsPointers: list[str] = Field(description="4 crisp, factual Prelims/SSC/Banking bullet points with ==double equals== around numbers, dates, bodies, and articles")
-    mainsAngle: str = Field(description="Analytical perspective for UPSC/APPSC Mains + relevant Act, Article, Committee, or Supreme Court case")
-    mainsQuestion: str = Field(description="150-word Mains practice question on this topic")
-    examTrap: str = Field(description="Common Prelims/MCQ trap or misconception to watch out for")
-    keyTerms: list[str] = Field(description="3 to 5 short revision keyword pills")
+class BilingualStudyCard(BaseModel):
+    id: str = Field(description="Unique slug ID, e.g., appsc-2026-12-09-01")
+    title: str = Field(description="Formal non-partisan English headline")
+    title_te: str = Field(description="Accurate Telugu translation of headline in Telugu Akademi / Eenadu Pratibha style")
+    region: str = Field(description="Strictly one of: Andhra Pradesh, National, International")
+    category: str = Field(description="Strictly one of: AP State Affairs, Polity & Governance, Economy & Banking, Science & Tech, Environment & Geography, Schemes & Welfare, Defence & Security, International Relations")
+    gsPaper: str = Field(description="Exact APPSC Group 1/2 & GS syllabus mapping")
+    exams: list[str] = Field(description="Relevant tags from: APPSC, Group 1, Group 2, UPSC")
+    date: str = Field(description="YYYY-MM-DD")
+    whyInNews: str = Field(description="1-2 sentence English factual trigger")
+    whyInNews_te: str = Field(description="1-2 sentence Telugu factual trigger")
+    summary: str = Field(description="2-3 sentence English summary with ==double equals== around key facts")
+    summary_te: str = Field(description="2-3 sentence Telugu summary with ==double equals== around key facts")
+    detailedPoints: list[str] = Field(description="4 step-by-step English points with ==highlights==")
+    detailedPoints_te: list[str] = Field(description="4 corresponding step-by-step Telugu points with ==highlights==")
+    prelimsPointers: list[str] = Field(description="3-4 crisp English Prelims/Screening bullets with ==highlights==")
+    prelimsPointers_te: list[str] = Field(description="3-4 crisp Telugu Prelims/Screening bullets with ==highlights==")
+    mainsAngle: str = Field(description="English Group 1 Mains value addition (Acts, Articles, Committees, SC cases)")
+    mainsAngle_te: str = Field(description="Telugu Group 1 Mains value addition")
+    mainsQuestion: str = Field(description="150-word English Mains practice question")
+    mainsQuestion_te: str = Field(description="150-word Telugu Mains practice question")
+    examTrap: str = Field(description="English statement-question trap alert")
+    examTrap_te: str = Field(description="Telugu statement-question trap alert")
+    keyTerms: list[str] = Field(description="3-5 short English revision terms")
+    keyTerms_te: list[str] = Field(description="3-5 short Telugu revision terms")
 
 
-class FlashcardItem(BaseModel):
+class BilingualFlashcard(BaseModel):
     id: str
     articleId: str
     category: str
     region: str
-    newsContext: str = Field(description="Brief 2026 current affairs trigger for the front of the flashcard")
-    front: str = Field(description="Context-linked active recall question")
-    back: str = Field(description="Direct highlighted answer with ==double equals== around key terms")
-    explanationPoints: list[str] = Field(description="3 step-by-step plain-English explanation bullets")
+    newsContext: str
+    newsContext_te: str
+    front: str
+    front_te: str
+    back: str
+    back_te: str
+    explanationPoints: list[str]
+    explanationPoints_te: list[str]
 
 
-class MCQItem(BaseModel):
+class BilingualMCQ(BaseModel):
     id: str
     articleId: str
     category: str
     region: str
-    examTag: str = Field(description="e.g., UPSC Prelims Statement MCQ or APPSC / SSC / Banking")
-    newsContext: str = Field(description="Brief current affairs trigger shown above the question")
-    question: str = Field(description="UPSC statement-based MCQ or high-yield objective question")
-    options: list[str] = Field(description="Exactly 4 options")
-    correctIndex: int = Field(description="0-based index of the correct option (0 to 3)")
-    explanation: str = Field(description="Detailed step-by-step explanation of why the correct option is right and why traps are wrong")
+    examTag: str
+    newsContext: str
+    newsContext_te: str
+    question: str
+    question_te: str
+    options: list[str]
+    options_te: list[str]
+    correctIndex: int
+    explanation: str
+    explanation_te: str
 
 
-class MagazineBatch(BaseModel):
-    articles: list[StudyCard]
-    flashcards: list[FlashcardItem]
-    mcqs: list[MCQItem]
+class BilingualMagazineBatch(BaseModel):
+    articles: list[BilingualStudyCard]
+    flashcards: list[BilingualFlashcard]
+    mcqs: list[BilingualMCQ]
 
 
 def fetch_headlines():
@@ -115,7 +127,7 @@ def fetch_headlines():
     return collected
 
 
-def generate_with_retry(client, prompt: str) -> MagazineBatch | None:
+def generate_with_retry(client, prompt: str) -> BilingualMagazineBatch | None:
     for model_name in MODEL_CANDIDATES:
         for attempt in range(1, 4):
             try:
@@ -125,22 +137,22 @@ def generate_with_retry(client, prompt: str) -> MagazineBatch | None:
                     contents=prompt,
                     config=types.GenerateContentConfig(
                         response_mime_type="application/json",
-                        response_schema=MagazineBatch,
+                        response_schema=BilingualMagazineBatch,
                         system_instruction=(
-                            "You are a senior academic editor at a premier IAS & APPSC coaching institute. "
-                            "Write 100% non-partisan, constitutional, data-rich study notes. NEVER name political parties "
-                            "or politicians in analytical critiques; frame debates around constitutional articles, statutory "
-                            "provisions, economic indicators, and institutional governance. Wrap key Prelims facts, figures, "
-                            "dates, schemes, and institutions in ==double equals== (e.g., ==Article 368(2)==). "
-                            "Every flashcard and MCQ MUST include its 2026 newsContext trigger."
+                            "You are the Chief Academic Editor for APPSC Group 1 and Group 2 (English & Telugu Medium). "
+                            "Generate 100% non-partisan, constitutional, syllabus-aligned current affairs in BOTH English and "
+                            "standard Telugu (Telugu Akademi / Eenadu Pratibha administrative terminology). NEVER mention political "
+                            "party names or acronyms in critiques; frame debates around Constitutional Articles, the AP Reorganisation "
+                            "Act 2014, Supreme Court judgments, and Socio-Economic Survey data. Wrap high-yield facts in ==double equals== "
+                            "in both English and Telugu fields."
                         ),
                     ),
                 )
-                return MagazineBatch.model_validate_json(response.text)
+                return BilingualMagazineBatch.model_validate_json(response.text)
             except Exception as err:
                 err_str = str(err)
                 print(f"  !! {model_name} attempt {attempt} error: {err_str[:160]}")
-                if "503" in err_str or "UNAVAILABLE" in err_str or "429" in err_str or "RESOURCE_EXHAUSTED" in err_str:
+                if any(k in err_str for k in ("503", "UNAVAILABLE", "429", "RESOURCE_EXHAUSTED")):
                     wait_sec = attempt * 8
                     print(f"  .. Backing off {wait_sec}s before retry/fallback...")
                     time.sleep(wait_sec)
@@ -159,27 +171,26 @@ def main():
     today_str = now_ist.strftime("%Y-%m-%d")
     month_str = now_ist.strftime("%Y-%m")
 
-    print("Step 1: Fetching live headlines across National, Defence, Sci-Tech, International & AP feeds...")
+    print("Step 1: Fetching live headlines across APPSC, National, Sci-Tech/Defence & International feeds...")
     headlines = fetch_headlines()
     print(f"Collected {len(headlines)} raw headlines.")
     if not headlines:
-        print("No headlines fetched; exiting gracefully.")
         return
 
-    headline_blob = "\n".join(headlines[:140])
+    headline_blob = "\n".join(headlines[:130])
 
     batches = [
         (
-            "Batch 1 (National Polity, Governance, Supreme Court & Welfare Schemes - 8 deep articles)",
-            f"Today is {today_str}. From the headlines below, select the 8 most important NATIONAL Polity, Constitutional, Supreme Court, Social Justice, and Government Scheme developments for UPSC/SSC/Banking. Generate 8 detailed StudyCards, 6 context-linked Flashcards, and 6 UPSC-pattern MCQs.\n\nHEADLINES:\n{headline_blob}",
+            "Batch 1 (Andhra Pradesh APPSC Group 1 & 2 Core - 6 Bilingual Study Cards)",
+            f"Today is {today_str}. Select the 6 most important ANDHRA PRADESH (APPSC Group 1 & 2) developments covering AP state policies, economy, Amaravati/Polavaram/port infrastructure, agriculture, welfare schemes, and AP Reorganisation Act 2014 linkages (set region='Andhra Pradesh'). Generate 6 BilingualStudyCards, 4 BilingualFlashcards, and 4 APPSC-pattern BilingualMCQs.\n\nHEADLINES:\n{headline_blob}",
         ),
         (
-            "Batch 2 (Defence, Modern Warfare/UAVs, Sci-Tech, Economy, Environment & IR - 8 deep articles)",
-            f"Today is {today_str}. From the headlines below, select the 8 most important Economy/Banking, Defence/Modern Warfare/UAV/Missile, Science & Technology, Environment, and International Relations developments. Generate 8 detailed StudyCards, 6 context-linked Flashcards, and 6 UPSC/Banking MCQs.\n\nHEADLINES:\n{headline_blob}",
+            "Batch 2 (National Polity, Constitution, Economy & Welfare Schemes - 6 Bilingual Study Cards)",
+            f"Today is {today_str}. Select the 6 most important NATIONAL Polity, Constitutional Amendments, Supreme Court judgments, Union Economy/RBI policy, and Central Schemes relevant for APPSC Group 1 & 2 and UPSC. Generate 6 BilingualStudyCards, 4 BilingualFlashcards, and 4 statement-based BilingualMCQs.\n\nHEADLINES:\n{headline_blob}",
         ),
         (
-            "Batch 3 (Andhra Pradesh APPSC Governance, Infrastructure, Economy & Schemes - 8 deep articles)",
-            f"Today is {today_str}. From the headlines below, select up to 8 most important ANDHRA PRADESH (APPSC Group 1 & 2) governance, economy, infrastructure, agriculture, and state scheme developments (set region='Andhra Pradesh' and include 'APPSC' in exams). Generate StudyCards, Flashcards, and APPSC MCQs.\n\nHEADLINES:\n{headline_blob}",
+            "Batch 3 (Science & Tech, Defence/Modern Warfare, Environment & IR - 6 Bilingual Study Cards)",
+            f"Today is {today_str}. Select the 6 most important Science & Technology, ISRO/SHAR, Defence trials/UAVs, Environment/UNESCO heritage, and International Relations developments relevant for APPSC Group 1 Paper V & Group 2 Paper II. Generate 6 BilingualStudyCards, 4 BilingualFlashcards, and 4 BilingualMCQs.\n\nHEADLINES:\n{headline_blob}",
         ),
     ]
 
@@ -191,13 +202,13 @@ def main():
             new_articles.extend([a.model_dump() for a in result.articles])
             new_flashcards.extend([f.model_dump() for f in result.flashcards])
             new_mcqs.extend([m.model_dump() for m in result.mcqs])
-            print(f"  ++ Added {len(result.articles)} articles from {label}.")
+            print(f"  ++ Added {len(result.articles)} bilingual articles from {label}.")
         else:
-            print(f"  -- Warning: {label} skipped after retries due to API congestion.")
+            print(f"  -- Warning: {label} skipped due to temporary API congestion.")
         time.sleep(3)
 
     if not new_articles:
-        print("All batches hit temporary API congestion; keeping existing archive intact without failing workflow.")
+        print("All batches hit temporary API congestion; keeping existing archive intact.")
         return
 
     os.makedirs("data", exist_ok=True)
@@ -234,7 +245,7 @@ def main():
     with open(month_file, "w", encoding="utf-8") as f:
         json.dump(existing_month, f, ensure_ascii=False, indent=2)
 
-    # Update manifest.json (supports both ["2026-12"] string format and [{"month": "2026-12"}] object format)
+    # Backward-compatible manifest.json updater
     manifest_file = "data/manifest.json"
     manifest = {"months": []}
     if os.path.exists(manifest_file):
@@ -243,16 +254,12 @@ def main():
 
     raw_months = manifest.get("months", [])
     uses_strings = bool(raw_months and isinstance(raw_months[0], str))
-
     if uses_strings:
         months_list = [m for m in raw_months if m != month_str]
         months_list.append(month_str)
         months_list.sort(reverse=True)
     else:
-        months_list = [
-            m for m in raw_months
-            if (m.get("month") if isinstance(m, dict) else m) != month_str
-        ]
+        months_list = [m for m in raw_months if (m.get("month") if isinstance(m, dict) else m) != month_str]
         months_list.append({
             "month": month_str,
             "file": month_file,
@@ -265,18 +272,16 @@ def main():
     manifest["lastUpdated"] = now_ist.isoformat()
     with open(manifest_file, "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
-        
-    # Also update news.json with the latest 60 items for fast initial load
-    news_payload = {
-        "lastUpdated": now_ist.isoformat(),
-        "articles": existing_month["articles"][:60],
-        "flashcards": existing_month["flashcards"][:45],
-        "mcqs": existing_month["mcqs"][:45],
-    }
-    with open("news.json", "w", encoding="utf-8") as f:
-        json.dump(news_payload, f, ensure_ascii=False, indent=2)
 
-    print(f"Success! Added {added_count} new unique articles to {month_file} (Total this month: {len(existing_month['articles'])}).")
+    with open("news.json", "w", encoding="utf-8") as f:
+        json.dump({
+            "lastUpdated": now_ist.isoformat(),
+            "articles": existing_month["articles"][:60],
+            "flashcards": existing_month["flashcards"][:45],
+            "mcqs": existing_month["mcqs"][:45],
+        }, f, ensure_ascii=False, indent=2)
+
+    print(f"Success! Added {added_count} new bilingual APPSC articles to {month_file} (Total: {len(existing_month['articles'])}).")
 
 
 if __name__ == "__main__":
