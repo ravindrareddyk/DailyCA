@@ -234,26 +234,38 @@ def main():
     with open(month_file, "w", encoding="utf-8") as f:
         json.dump(existing_month, f, ensure_ascii=False, indent=2)
 
-    # Update manifest.json
+    # Update manifest.json (supports both ["2026-12"] string format and [{"month": "2026-12"}] object format)
     manifest_file = "data/manifest.json"
     manifest = {"months": []}
     if os.path.exists(manifest_file):
         with open(manifest_file, "r", encoding="utf-8") as f:
             manifest = json.load(f)
 
-    months_list = [m for m in manifest.get("months", []) if m.get("month") != month_str]
-    months_list.append({
-        "month": month_str,
-        "file": month_file,
-        "articleCount": len(existing_month["articles"]),
-        "updatedAt": now_ist.isoformat(),
-    })
-    months_list.sort(key=lambda x: x["month"], reverse=True)
+    raw_months = manifest.get("months", [])
+    uses_strings = bool(raw_months and isinstance(raw_months[0], str))
+
+    if uses_strings:
+        months_list = [m for m in raw_months if m != month_str]
+        months_list.append(month_str)
+        months_list.sort(reverse=True)
+    else:
+        months_list = [
+            m for m in raw_months
+            if (m.get("month") if isinstance(m, dict) else m) != month_str
+        ]
+        months_list.append({
+            "month": month_str,
+            "file": month_file,
+            "articleCount": len(existing_month["articles"]),
+            "updatedAt": now_ist.isoformat(),
+        })
+        months_list.sort(key=lambda x: x["month"] if isinstance(x, dict) else x, reverse=True)
+
     manifest["months"] = months_list
     manifest["lastUpdated"] = now_ist.isoformat()
     with open(manifest_file, "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
-
+        
     # Also update news.json with the latest 60 items for fast initial load
     news_payload = {
         "lastUpdated": now_ist.isoformat(),
