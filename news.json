@@ -1,6 +1,655 @@
 {
-  "lastUpdated": "2026-12-08 01:58 PM IST",
+  "lastUpdated": "2026-12-09T11:43:43.680795+05:30",
   "articles": [
+    {
+      "id": "ca-2026-12-09-03",
+      "title": "Krishnapatnam Port Handles LNG-Powered Capesize Vessel for First Time",
+      "region": "Andhra Pradesh",
+      "category": "Economy & Banking",
+      "gsPaper": "GS Paper III · Infrastructure: Ports, Shipping & Green Logistics",
+      "exams": [
+        "UPSC",
+        "SSC",
+        "Banking",
+        "APPSC"
+      ],
+      "date": "2026-12-09",
+      "whyInNews": "==Krishnapatnam Port== achieved a major maritime milestone by successfully handling an ==LNG-powered Capesize vessel== for the first time, signaling a major push towards green maritime logistics in Andhra Pradesh.",
+      "summary": "==Krishnapatnam Port== in Andhra Pradesh set a new operational benchmark by docking an ==LNG-powered Capesize vessel==. This milestone highlights the port's technical capability to handle massive bulk carriers while advancing sustainable, low-emission maritime operations.",
+      "detailedPoints": [
+        "Context: Global shipping lines are rapidly adopting Liquefied Natural Gas (LNG) propulsion to comply with stringent International Maritime Organization (IMO) decarbonization targets.",
+        "Core Provisions & Data: The handling of the ultra-large ==Capesize vessel== demonstrates Krishnapatnam’s deep-draft capabilities, capable of accommodating bulk carriers exceeding ==1,00,000 deadweight tonnage (DWT)==.",
+        "Institutional Linkage: Governed under the ==Major Port Authorities Act== or state maritime board regulations, the port integrates cutting-edge marine engineering and bunkering preparedness.",
+        "Strategic Significance: Transitioning towards green shipping infrastructure reinforces India’s maritime vision of reducing carbon intensity across coastal logistics hubs."
+      ],
+      "prelimsPointers": [
+        "==Krishnapatnam Port== is located on the east coast of ==Andhra Pradesh==.",
+        "A ==Capesize vessel== refers to merchant ships too large to pass through the Suez or Panama canals, typically exceeding ==1,00,000 DWT==.",
+        "LNG propulsion helps shipping operators comply with ==International Maritime Organization (IMO)== carbon reduction norms.",
+        "The milestone enhances the port's status as a premier hub for ==bulk cargo and green logistics==."
+      ],
+      "mainsAngle": "Discuss the importance of upgrading port infrastructure to support green fuels like LNG in India's quest for sustainable maritime logistics.",
+      "mainsQuestion": "Analyze the strategic significance of Krishnapatnam Port handling LNG-powered Capesize vessels for the first time. How does this development align with India's green shipping goals?",
+      "examTrap": "Assuming Capesize vessels can navigate through standard canal locks like Panama or Suez without detouring around capes.",
+      "keyTerms": [
+        "Krishnapatnam Port",
+        "LNG-Powered Capesize",
+        "Green Logistics",
+        "Maritime Infrastructure"
+      ]
+    },
+    {
+      "id": "ca-2026-12-09-02",
+      "title": "Polavaram Left Main Canal to Supply 25 TMC of Water to Visakhapatnam",
+      "region": "Andhra Pradesh",
+      "category": "AP State Affairs",
+      "gsPaper": "GS Paper I & III · Infrastructure, Irrigation Systems & Water Resource Management in AP",
+      "exams": [
+        "APPSC"
+      ],
+      "date": "2026-12-09",
+      "whyInNews": "Chief Minister directed officials to ensure that the ==Polavaram Left Main Canal== supplies ==25 TMC== of water to Visakhapatnam for drinking and industrial needs while exploring integration with the ==Uttarandhra Sujala Sravanthi== project.",
+      "summary": "In a high-level review, the Andhra Pradesh government fast-tracked water resource infrastructure by directing officials to operationalize the ==Polavaram Left Main Canal== to channel ==25 TMC== of water to Visakhapatnam. The project also entails linking canal networks with the ==Uttarandhra Sujala Sravanthi== scheme to irrigate drought-prone uplands.",
+      "detailedPoints": [
+        "Context: Rapid industrialization and expanding urban sprawl in Visakhapatnam and surrounding districts have spiked municipal and industrial water demands, necessitating robust inter-basin transfer systems.",
+        "Core Provisions & Data: The ==Polavaram Left Main Canal== is engineered to divert ==25 TMC== of Godavari river water to meet the acute drinking water shortages and heavy industrial requirements of Uttarandhra.",
+        "Institutional Linkage: The integration of the canal with the ==Uttarandhra Sujala Sravanthi== project is managed through the ==Godavari Water Disputes Tribunal (GWDT)== allocations and state irrigation engineering frameworks.",
+        "Strategic Significance: This initiative ensures water security for the Visakhapatnam-Kakinada industrial corridor and provides reliable irrigation to chronically dry uplands in north coastal Andhra."
+      ],
+      "prelimsPointers": [
+        "The Polavaram Left Main Canal aims to deliver ==25 TMC== of water.",
+        "The primary urban beneficiary of this canal water network is ==Visakhapatnam==.",
+        "The project is planned for integration with the ==Uttarandhra Sujala Sravanthi== scheme.",
+        "Water resource sharing is governed under the overall purview of the ==Godavari Water Disputes Tribunal (GWDT)== awards."
+      ],
+      "mainsAngle": "Examine the role of inter-basin water transfer projects in addressing regional imbalances in water availability and supporting industrial corridors in coastal states.",
+      "mainsQuestion": "Evaluate the significance of the Polavaram Left Main Canal project in meeting the developmental and drinking water needs of Uttarandhra. What are the key ecological and engineering challenges involved?",
+      "examTrap": "Assuming the canal supplies the Rayalaseema region instead of Uttarandhra (Left Main Canal serves north, Right Main Canal serves south/west).",
+      "keyTerms": [
+        "Polavaram Left Main Canal",
+        "Uttarandhra Sujala Sravanthi",
+        "Godavari River Water",
+        "Visakhapatnam Water Security"
+      ]
+    },
+    {
+      "id": "ca-2026-12-09-01",
+      "title": "Andhra Pradesh to Launch Quantum Valley with IBM Computer in 2027",
+      "region": "Andhra Pradesh",
+      "category": "Science & Tech",
+      "gsPaper": "GS Paper III · Science and Technology - Developments and their Applications",
+      "exams": [
+        "UPSC",
+        "APPSC"
+      ],
+      "date": "2026-12-09",
+      "whyInNews": "Andhra Pradesh is setting up a state-of-the-art Quantum Valley featuring an advanced ==IBM Quantum Computer== by ==2027== to spearhead deep-tech research and enterprise innovation.",
+      "summary": "The Andhra Pradesh government has announced plans to establish the ==Quantum Valley== in the state, anchored by an ==IBM computer== installation scheduled for ==2027==. This initiative aims to position the region as a premier national hub for quantum computing, cryptography, and artificial intelligence applications.",
+      "detailedPoints": [
+        "Context: Driven by the imperative to transition from traditional IT services to deep-tech and advanced hardware manufacturing, the state is creating dedicated technology clusters.",
+        "Core Provisions & Data: The proposed Quantum Valley will house high-end ==IBM computing infrastructure== by ==2027==, supported by specialized incubation centers and fiscal incentives for deep-tech startups.",
+        "Institutional Linkage: Collaborations with global technology giants like ==IBM== align with national frameworks like the ==National Quantum Mission (NQM)==, which aims to scale up scientific and industrial R&D in quantum technologies.",
+        "Strategic Significance: This move will bolster indigenous capabilities in secure communications, advanced drug discovery, material science, and high-speed financial modeling, directly feeding into the broader vision of Viksit Bharat."
+      ],
+      "prelimsPointers": [
+        "Andhra Pradesh's Quantum Valley project is slated for rollout by ==2027==.",
+        "The technological anchor for the project is a high-performance ==IBM computer== system.",
+        "The National Quantum Mission (NQM) aims to develop quantum computing capabilities across ==scalar dimensions of national security and economic growth==.",
+        "Deep-tech incubators will be established to foster startups in ==cryptography and AI==."
+      ],
+      "mainsAngle": "Analyze how state-level technological infrastructure initiatives can complement national deep-tech missions like the National Quantum Mission to bridge regional disparities in R&D.",
+      "mainsQuestion": "Discuss the significance of establishing regional deep-tech hubs such as the proposed Quantum Valley in Andhra Pradesh. How do they contribute to India's ambition of emerging as a global quantum technology leader?",
+      "examTrap": "Confusing the Quantum Valley timeline (2027) with earlier semiconductor policies or assuming it is fully funded entirely by central allocations without private-public technological partnerships.",
+      "keyTerms": [
+        "Quantum Valley",
+        "IBM Quantum Computer",
+        "Deep-Tech Innovation",
+        "National Quantum Mission"
+      ]
+    },
+    {
+      "id": "ca-2026-12-09-08",
+      "title": "Andhra Pradesh Prepares to Launch Quantum Valley With IBM Computer Initiative in 2027",
+      "region": "Andhra Pradesh",
+      "category": "AP State Affairs",
+      "gsPaper": "GS Paper III · Science & Technology, AP Economy & Industrial Development",
+      "exams": [
+        "APPSC",
+        "UPSC"
+      ],
+      "date": "2026-12-09",
+      "whyInNews": "Andhra Pradesh is advancing preparations to launch its flagship ==Quantum Valley== initiative featuring an advanced ==IBM quantum computer setup by 2027==.",
+      "summary": "Positioning itself as a premier destination for deep-tech research, the Andhra Pradesh government is collaborating with global technology leaders to establish the Quantum Valley, anchoring state-of-the-art quantum computing infrastructure by 2027.",
+      "detailedPoints": [
+        "Context: The initiative aligns with state-level industrial policies aimed at capturing high-value technological investments in artificial intelligence, semiconductor manufacturing, and quantum computing.",
+        "Core Provisions and Data: The Quantum Valley will host enterprise-grade quantum hardware, including a dedicated IBM computing system, offering research institutions and start-ups access to quantum algorithms by ==2027==.",
+        "Statutory and Institutional Linkage: Facilitated through partnerships between the ==Government of Andhra Pradesh==, global tech corporations, and national scientific advisory bodies.",
+        "Strategic Significance: Positions Andhra Pradesh at the forefront of India's ==National Quantum Mission==, fostering high-tech employment, advanced academic research, and deep-tech incubation in southern India."
+      ],
+      "prelimsPointers": [
+        "Andhra Pradesh's Quantum Valley project is scheduled for launch in ==2027==.",
+        "The infrastructure will feature an ==IBM computer== system.",
+        "The initiative targets leadership in ==deep-tech and quantum research==.",
+        "It supports the broader goals of the ==National Quantum Mission==."
+      ],
+      "mainsAngle": "Evaluate the role of state-level technology hubs in decentralizing high-tech research and driving knowledge-based economic growth in India.",
+      "mainsQuestion": "Discuss the significance of Andhra Pradesh's Quantum Valley initiative in strengthening India's deep-tech ecosystem and quantum computing capabilities. (150 words)",
+      "examTrap": "Confusing the Quantum Valley timeline with immediate deployment, as the full institutional setup and IBM system integration is slated for ==2027==.",
+      "keyTerms": [
+        "Quantum Valley AP",
+        "IBM Quantum Computer",
+        "Deep-Tech Incubation",
+        "AP State Technology",
+        "National Quantum Mission"
+      ]
+    },
+    {
+      "id": "ca-2026-12-09-07",
+      "title": "IRDAI Considers Expanding Insurer Investment Norms to Include Gold ETFs and Commodity Derivatives",
+      "region": "National",
+      "category": "Economy & Banking",
+      "gsPaper": "GS Paper III · Indian Economy - Financial Sector Reforms",
+      "exams": [
+        "UPSC",
+        "Banking",
+        "SSC"
+      ],
+      "date": "2026-12-09",
+      "whyInNews": "The Insurance Regulatory and Development Authority of India (==IRDAI==) is establishing a review committee to consider permitting insurers to invest in ==gold ETFs and commodity derivatives==.",
+      "summary": "To diversify investment portfolios, hedge against macroeconomic volatility, and improve policyholder returns, the IRDAI is reviewing legacy investment guidelines to incorporate alternative asset classes such as gold exchange-traded funds.",
+      "detailedPoints": [
+        "Context: Traditional insurance investment portfolios have historically been restricted primarily to government securities and corporate debt, limiting return optimization during inflationary cycles.",
+        "Core Provisions and Data: The proposed committee will draft risk-management guardrails allowing insurance companies to allocate a capped percentage of funds into ==gold ETFs== and regulated ==commodity derivatives==.",
+        "Statutory and Institutional Linkage: Governed by the ==IRDAI Act, 1999== and corresponding ==IRDAI (Investment) Regulations==, which dictate solvency margins and permissible asset classes.",
+        "Strategic Significance: This reform modernizes India's insurance sector regulations, deepens domestic bullion and commodity markets, and enhances capital yields for long-term policyholders."
+      ],
+      "prelimsPointers": [
+        "The regulatory body reviewing these norms is ==IRDAI==.",
+        "Proposed new asset classes include ==gold ETFs== and ==commodity derivatives==.",
+        "The primary objective is to hedge inflation and improve ==investment returns== for insurers.",
+        "IRDAI was established under the ==IRDAI Act, 1999==."
+      ],
+      "mainsAngle": "Examine how regulatory modernization of institutional investment guidelines can balance yield enhancement with risk prudence in the Indian insurance sector.",
+      "mainsQuestion": "Analyze the potential benefits and risk management challenges of permitting insurance companies to invest in gold ETFs and commodity derivatives. (150 words)",
+      "examTrap": "Assuming insurance companies will be permitted to trade directly in physical bullion rather than regulated financial instruments like Gold ETFs.",
+      "keyTerms": [
+        "IRDAI Investment Norms",
+        "Gold ETFs",
+        "Commodity Derivatives",
+        "Insurance Sector Reform",
+        "Portfolio Diversification"
+      ]
+    },
+    {
+      "id": "ca-2026-12-09-06",
+      "title": "India Joins UN Group on Freedom of Navigation as Core Member Alongside Bahrain and Greece",
+      "region": "International",
+      "category": "International Relations",
+      "gsPaper": "GS Paper II · Bilateral, Regional and Global Groupings",
+      "exams": [
+        "UPSC",
+        "APPSC",
+        "Banking"
+      ],
+      "date": "2026-12-09",
+      "whyInNews": "India has officially joined a ==Bahrain and Greece-led UN group== as a core member dedicated to upholding ==freedom of navigation== in international maritime commons.",
+      "summary": "Strengthening its Indo-Pacific maritime security architecture, India has partnered with Bahrain, Greece, and other maritime nations within a United Nations framework to safeguard global shipping lanes and counter maritime disruptions.",
+      "detailedPoints": [
+        "Context: Growing threats to commercial maritime chokepoints and undersea infrastructure have necessitated coordinated multilateral security responses under international law.",
+        "Core Provisions and Data: The UN-backed group focuses on intelligence sharing, coordinated naval patrols, and reinforcing compliance with the ==United Nations Convention on the Law of the Sea (UNCLOS)==.",
+        "Statutory and Institutional Linkage: Aligns with India's Indo-Pacific Oceans Initiative (IPOI) and SAGAR (Security and Growth for All in the Region) doctrine, operating under ==UN maritime governance== frameworks.",
+        "Strategic Significance: Solidifies India's role as a net security provider in the Indian Ocean Region and secures vital energy and trade corridors vital to national economic interests."
+      ],
+      "prelimsPointers": [
+        "India joined a UN group on freedom of navigation led by ==Bahrain and Greece==.",
+        "The core legal benchmark for the group is ==UNCLOS==.",
+        "The coalition addresses security in critical ==international maritime shipping lanes==.",
+        "India's participation reinforces its ==SAGAR== and IPOI strategic doctrines."
+      ],
+      "mainsAngle": "Evaluate India's strategic imperatives in joining multilateral maritime coalitions to maintain open sea lines of communication in the Indo-Pacific.",
+      "mainsQuestion": "Discuss the strategic significance of India joining the UN-backed freedom of navigation group in countering contemporary maritime security challenges. (150 words)",
+      "examTrap": "Assuming the maritime group operates outside the UN system rather than as a specialized UN-aligned coalition.",
+      "keyTerms": [
+        "Freedom of Navigation",
+        "UNCLOS",
+        "Maritime Security",
+        "Indo-Pacific Oceans Initiative",
+        "SAGAR Doctrine"
+      ]
+    },
+    {
+      "id": "ca-2026-12-09-05",
+      "title": "Supreme Court Rules on Cheque Dating and Ancestral Property Rights Under Hindu Law",
+      "region": "National",
+      "category": "Polity & Governance",
+      "gsPaper": "GS Paper II · Judiciary, Statutory and Legal Frameworks",
+      "exams": [
+        "UPSC",
+        "SSC",
+        "Banking"
+      ],
+      "date": "2026-12-09",
+      "whyInNews": "The Supreme Court delivered critical rulings establishing that ==a cheque holder cannot alter an expired cheque's date without consent== and clarifying individual rights over inherited property.",
+      "summary": "In two significant bench decisions, the Supreme Court protected drawer rights under ==Section 138 of the Negotiable Instruments Act== by barring unilateral date alterations on expired cheques, while also clarifying conditions under which Hindu ancestral land becomes absolute individual property.",
+      "detailedPoints": [
+        "Context: These rulings resolve recurring civil and criminal disputes regarding financial instruments and traditional property succession under personal laws.",
+        "Core Provisions and Data: The Court held that altering the date on a time-barred cheque without explicit drawer consent invalidates the instrument for prosecution under ==Section 138==. Separately, it clarified that a Hindu man without male descendants can alienate inherited property as absolute personal property.",
+        "Statutory and Institutional Linkage: The judgments interpret ==Section 138 of the Negotiable Instruments Act, 1881== and traditional jurisprudence under the ==Hindu Succession Act, 1956==.",
+        "Strategic Significance: These precedents reduce frivolous litigation in commercial courts, enforce contractual sanctity in financial transactions, and provide legal certainty in family property settlements."
+      ],
+      "prelimsPointers": [
+        "Altering an expired cheque date without consent invalidates ==Section 138== prosecution.",
+        "The rulings were delivered by the ==Supreme Court of India==.",
+        "Key statutes involved include the ==Negotiable Instruments Act, 1881== and ==Hindu Succession Act, 1956==.",
+        "The case reinforced the necessity of drawer ==consent== in financial instrument modifications."
+      ],
+      "mainsAngle": "Analyze how judicial pronouncements on commercial instruments and personal law property rights impact ease of doing business and judicial backlog in India.",
+      "mainsQuestion": "Examine the legal implications of the Supreme Court's ruling on cheque date modifications under the Negotiable Instruments Act and its impact on financial jurisprudence. (150 words)",
+      "examTrap": "Assuming a payee has unilateral authority to re-validate an expired cheque by updating its date without the drawer's written consent.",
+      "keyTerms": [
+        "Section 138 NI Act",
+        "Cheque Bounce Case",
+        "Supreme Court Ruling",
+        "Hindu Succession Act",
+        "Ancestral Property"
+      ]
+    },
+    {
+      "id": "ca-2026-12-09-04",
+      "title": "Nipah Virus Surveillance Intensified in Telangana Following Confirmed Cases",
+      "region": "National",
+      "category": "Science & Tech",
+      "gsPaper": "GS Paper III · Health, Science & Technology - Biotechnology",
+      "exams": [
+        "UPSC",
+        "APPSC",
+        "Banking"
+      ],
+      "date": "2026-12-09",
+      "whyInNews": "Health authorities have stepped up epidemiological surveillance and established a ==24×7 State-level Control Room (Helpline: 7330733166)== in Telangana following confirmed ==Nipah virus== fatalities.",
+      "summary": "Following multiple confirmed Nipah virus cases and fatalities in Telangana's ==Jagtial district==, the state government and Union Health Ministry have activated emergency containment protocols, contact tracing, and dedicated health control rooms.",
+      "detailedPoints": [
+        "Context: Nipah virus is a high-consequence zoonotic pathogen with a high case-fatality rate, necessitating immediate multi-agency containment to prevent regional outbreaks.",
+        "Core Provisions and Data: The state administration established a round-the-clock control room, while central teams assist local health officers in isolating suspected cases, testing biological samples, and tracking bat reservoir vectors.",
+        "Statutory and Institutional Linkage: Response protocols are coordinated through the ==National Centre for Disease Control (NCDC)== and the ==Epidemiology Act== provisions, backed by the ==Ministry of Health and Family Welfare==.",
+        "Strategic Significance: Rapid containment underscores India's evolving One Health preparedness framework, combining state-level operational agility with national diagnostic support to manage emerging zoonotic threats."
+      ],
+      "prelimsPointers": [
+        "Nipah virus surveillance was intensified in ==Telangana's Jagtial district==.",
+        "Nipah is a ==zoonotic virus== naturally hosted primarily by fruit bats (Pteropus species).",
+        "A dedicated ==24×7 State Control Room== has been established with helpline number ==7330733166==.",
+        "Central medical coordination is managed via the ==Union Ministry of Health and Family Welfare==."
+      ],
+      "mainsAngle": "Examine the challenges posed by zoonotic spillover events in public health and the necessity of institutionalizing a robust 'One Health' approach across Indian states.",
+      "mainsQuestion": "Discuss the epidemiological characteristics of the Nipah virus and evaluate India's public health preparedness in containing zoonotic outbreaks. (150 words)",
+      "examTrap": "Mistaking Nipah virus as a water-borne or vector-borne disease instead of a zoonotic infection transmitted via direct contact, infected animals, or contaminated food.",
+      "keyTerms": [
+        "Nipah Virus",
+        "Zoonotic Pathogen",
+        "Jagtial Surveillance",
+        "One Health Framework",
+        "NCDC Containment"
+      ]
+    },
+    {
+      "id": "ca-2026-12-09-02",
+      "title": "RBI Proposes General-Purpose Domestic Bonds and Enhanced Loan Transparency Norms",
+      "region": "National",
+      "category": "Economy & Banking",
+      "gsPaper": "GS Paper III · Indian Economy & Resource Mobilization, Banking",
+      "exams": [
+        "UPSC",
+        "Banking",
+        "SSC"
+      ],
+      "date": "2026-12-09",
+      "whyInNews": "RBI Governor ==Sanjay Malhotra== announced key proposals allowing commercial banks to issue ==general-purpose bonds== domestically alongside new transparency regulations set for ==2027==.",
+      "summary": "The Reserve Bank of India has unveiled major structural updates, proposing that banks raise domestic capital through general-purpose bonds and mandating comprehensive, standardized ==interest rate disclosures== across lenders to protect retail borrowers.",
+      "detailedPoints": [
+        "Context: The policy measures aim to deepen domestic debt capital markets while addressing information asymmetries and hidden fees in retail and corporate credit markets.",
+        "Core Provisions and Data: Commercial banks will be permitted to issue general-purpose bonds under regulated guidelines. Concurrently, draft norms require lenders, including NBFCs, to provide granular disclosures on effective annual interest rates starting in ==2027==.",
+        "Statutory and Institutional Linkage: These regulatory frameworks derive authority from the ==Reserve Bank of India Act, 1934== and the ==Banking Regulation Act, 1949==, empowering the central bank to maintain systemic liquidity and consumer protection.",
+        "Strategic Significance: These reforms enhance the transmission monetary policy, diversify bank liability structures, and foster greater financial inclusion and transparency in India's expanding credit ecosystem."
+      ],
+      "prelimsPointers": [
+        "RBI announced that banks can raise capital via ==general-purpose bonds==.",
+        "New detailed loan interest rate disclosure rules are slated for enforcement in ==2027==.",
+        "The announcements were led by RBI Governor ==Sanjay Malhotra==.",
+        "The measures encompass commercial banks as well as ==NBFCs==."
+      ],
+      "mainsAngle": "Examine how structural reforms in banking liabilities and stringent transparency norms improve credit discipline, protect retail borrowers, and deepen India's corporate bond market.",
+      "mainsQuestion": "Discuss the potential impact of the RBI's proposed general-purpose bank bonds and transparent interest rate disclosures on India's financial stability and credit growth. (150 words)",
+      "examTrap": "Assuming general-purpose bonds are meant exclusively for infrastructure financing rather than general banking capital augmentation.",
+      "keyTerms": [
+        "General-Purpose Bonds",
+        "RBI Monetary Policy",
+        "Interest Rate Disclosure",
+        "Banking Regulation",
+        "Financial Transparency"
+      ]
+    },
+    {
+      "id": "ca-2026-12-09-01",
+      "title": "Indigenous Long-Range Loitering Munition 'KAL' Undergoes Flight Testing in Pokhran",
+      "region": "National",
+      "category": "Defence & Security",
+      "gsPaper": "GS Paper III · Defence Indigenisation & Modern Warfare",
+      "exams": [
+        "UPSC",
+        "SSC",
+        "APPSC"
+      ],
+      "date": "2026-12-09",
+      "whyInNews": "IG Defence has successfully advanced flight testing of the indigenous ==KAL long-range loitering munition== in Pokhran, accompanied by confirmed export interest from Oman.",
+      "summary": "The newly tested ==KAL strike drone== boasts a remarkable range of ==1,000 km== and features advanced ==GPS-free, AI-powered autonomous navigation==. Its successful trials mark a watershed moment for Indian defence manufacturing and autonomous warfare capabilities.",
+      "detailedPoints": [
+        "Context: The flight testing at Pokhran demonstrates India's growing self-reliance in advanced tactical munitions, reducing import dependencies for high-precision loitering systems.",
+        "Core Provisions and Data: The KAL munition is engineered with a ==1,000 km operational range== and incorporates ==AI-driven navigation algorithms== designed to bypass electronic jamming by operating entirely independently of GPS infrastructure.",
+        "Statutory and Institutional Linkage: Developed under private-public defence ecosystems, the project aligns directly with the ==Ministry of Defence's== indigenization lists and export-promotion frameworks managed via ==iDEX== (Innovations for Defence Excellence).",
+        "Strategic Significance: Beyond bolstering India's northern and western strategic deterrence, the confirmed export order from ==Oman== establishes India as a credible, competitive global exporter of cutting-edge aerospace and missile technology."
+      ],
+      "prelimsPointers": [
+        "The KAL strike drone has a maximum designated range of ==1,000 km==.",
+        "The testing was conducted at the ==Pokhran== test range in Rajasthan.",
+        "A standout feature of the drone is its ==GPS-free autonomous navigation== system.",
+        "The system has secured an international export agreement with ==Oman==."
+      ],
+      "mainsAngle": "Analyze how indigenous development of long-range loitering munitions enhances asymmetric warfare capabilities and shifts India's status from a defence importer to a net security provider and exporter in the Indo-Pacific region.",
+      "mainsQuestion": "Evaluate the strategic implications of autonomous loitering munitions like the KAL strike drone on modern warfare and India's defence export ambitions. (150 words)",
+      "examTrap": "Confusing the KAL long-range loitering munition with surface-to-air missile systems or mistaking its guidance system as dependent on standard GPS constellations.",
+      "keyTerms": [
+        "KAL Strike Drone",
+        "Loitering Munition",
+        "GPS-free Navigation",
+        "Pokhran Test Range",
+        "Defence Indigenization"
+      ]
+    },
+    {
+      "id": "ca-2026-12-09-08",
+      "title": "Andhra Pradesh Prepares to Launch Quantum Valley with IBM Collaboration",
+      "region": "Andhra Pradesh",
+      "category": "AP State Affairs",
+      "gsPaper": "GS Paper III · Science & Tech / AP Economy",
+      "exams": [
+        "APPSC",
+        "UPSC"
+      ],
+      "date": "2026-12-09",
+      "whyInNews": "The Andhra Pradesh government announced plans on December 9, 2026, to launch the 'Quantum Valley' initiative featuring an advanced IBM quantum computer setup by ==2027==.",
+      "summary": "The Quantum Valley initiative aims to position Andhra Pradesh as a premier deep-tech hub in India, fostering research in quantum computing, cryptography, and artificial intelligence through strategic industry partnerships.",
+      "detailedPoints": [
+        "Context: State-level technology missions are increasingly focusing on frontier technologies like quantum computing to attract global GCCs (Global Capability Centres) and high-value investments.",
+        "Core Provisions: The partnership with IBM will deploy quantum computing infrastructure for academic research, industrial applications, and next-generation cybersecurity solutions.",
+        "Statutory Linkage: Aligned with the ==National Quantum Mission (NQM)==, which promotes domestic quantum technology R&D.",
+        "Strategic Significance: Bridges regional tech ecosystems with global quantum computing pioneers, creating high-end technical jobs and fostering deep-tech innovation in Andhra Pradesh."
+      ],
+      "prelimsPointers": [
+        "Andhra Pradesh's Quantum Valley initiative is scheduled to launch with an IBM computer in ==2027==.",
+        "The initiative supports the broader objectives of India's ==National Quantum Mission==.",
+        "Focus areas include quantum cryptography, high-performance computing, and AI integration.",
+        "The project aims to make Andhra Pradesh a leading destination for deep-tech Global Capability Centres."
+      ],
+      "mainsAngle": "Analyze the role of state-level technology initiatives in promoting frontier research and aligning with national strategic tech missions.",
+      "mainsQuestion": "Examine the significance of Andhra Pradesh's Quantum Valley initiative in advancing India's quantum computing capabilities and regional innovation ecosystems. (150 words)",
+      "examTrap": "Quantum computing relies on qubits obeying principles of superposition and entanglement, distinct from binary classical computing architecture.",
+      "keyTerms": [
+        "Quantum Valley",
+        "Andhra Pradesh Tech",
+        "IBM Quantum",
+        "National Quantum Mission"
+      ]
+    },
+    {
+      "id": "ca-2026-12-09-07",
+      "title": "Telangana Health Authorities Step Up Surveillance Amid Nipah Virus Outbreak",
+      "region": "National",
+      "category": "Science & Tech",
+      "gsPaper": "GS Paper III · Public Health & Disease Surveillance",
+      "exams": [
+        "UPSC",
+        "SSC",
+        "Banking"
+      ],
+      "date": "2026-12-09",
+      "whyInNews": "Following confirmed Nipah virus cases and four reported fatalities in Telangana's Jagtial district, health authorities established a ==24x7 state-level control room== on December 9, 2026.",
+      "summary": "The Union Health Ministry and state administration have deployed emergency response teams, intensified contact tracing, and set up dedicated isolation wards to contain the zoonotic Nipah outbreak.",
+      "detailedPoints": [
+        "Context: Nipah virus is a high-consequence zoonotic pathogen with a high case fatality rate, primarily transmitted by fruit bats (Pteropus species) and contaminated date palm sap.",
+        "Core Provisions: The state control room (accessible via ==7330733166==) coordinates rapid diagnostic sampling, quarantine protocols, and clinical management.",
+        "Statutory Linkage: Managed under the ==Epidemic Diseases Act== and guidelines issued by the ==National Centre for Disease Control (NCDC)==.",
+        "Strategic Significance: Highlights the critical need for One Health surveillance frameworks to detect zoonotic spillovers before they escalate into epidemics."
+      ],
+      "prelimsPointers": [
+        "Four Nipah virus deaths were confirmed in ==Telangana==, prompting emergency health protocols.",
+        "A State-level 24x7 Control Room was established with helpline number ==7330733166==.",
+        "Nipah virus is a zoonotic infection naturally carried by fruit bats of the ==Pteropus== genus.",
+        "The case fatality rate for Nipah virus typically ranges between ==40% and 75%==."
+      ],
+      "mainsAngle": "Examine the effectiveness of India's public health surveillance infrastructure in managing emerging zoonotic outbreaks under the 'One Health' approach.",
+      "mainsQuestion": "Discuss the public health challenges posed by zoonotic outbreaks like the Nipah virus and the necessity of robust epidemiological surveillance. (150 words)",
+      "examTrap": "Nipah is a viral zoonosis, not bacterial or vector-borne; treatment is strictly supportive as no specific antiviral cure is universally licensed.",
+      "keyTerms": [
+        "Nipah Virus",
+        "Telangana Health",
+        "Zoonotic Spillover",
+        "One Health"
+      ]
+    },
+    {
+      "id": "ca-2026-12-09-06",
+      "title": "Assam Reclaims 18,000 Hectares of Encroached Forestland",
+      "region": "National",
+      "category": "Environment & Geography",
+      "gsPaper": "GS Paper III · Environmental Conservation & Land Governance",
+      "exams": [
+        "UPSC",
+        "SSC"
+      ],
+      "date": "2026-12-09",
+      "whyInNews": "The Assam government announced on December 9, 2026, that notices have been issued to clear over ==6,000 hectares== of remaining forestland encroachments, having already reclaimed ==18,000 hectares==.",
+      "summary": "State forest authorities are rigorously executing eviction drives across ecologically sensitive reserve forests where over ==40,000 hectares== had historically been encroached upon, aiming to restore wildlife corridors and biodiversity.",
+      "detailedPoints": [
+        "Context: Forest encroachment in Northeast India threatens critical wildlife habitats, including one-horned rhinoceros and elephant migration corridors.",
+        "Core Provisions: Eviction notices are backed by state revenue and forest statutes, ensuring legal compliance while rehabilitation surveys are conducted for genuine landless citizens.",
+        "Statutory Linkage: Enforced under the ==Indian Forest Act, 1927== and the ==Forest (Conservation) Amendment Act==.",
+        "Strategic Significance: Reclaiming green cover strengthens carbon sink commitments under India's Nationally Determined Contributions (NDCs)."
+      ],
+      "prelimsPointers": [
+        "Assam has reclaimed over ==18,000 hectares== of encroached forestland across districts.",
+        "Notices have been issued to vacate an additional ==6,000 hectares==.",
+        "Over ==40,000 hectares== of forestland have historically faced illegal encroachment in the state.",
+        "Conservation measures directly protect habitats for endangered species like the greater one-horned rhinoceros."
+      ],
+      "mainsAngle": "Discuss the socio-ecological challenges involved in reclaiming forestland from illegal encroachments in biodiversity hotspots.",
+      "mainsQuestion": "Examine the ecological imperatives and administrative challenges associated with anti-encroachment drives in India's reserved forest areas. (150 words)",
+      "examTrap": "Forestland eviction is governed by state executive action backed by central and state forest conservation acts, not arbitrary administrative orders.",
+      "keyTerms": [
+        "Forest Encroachment",
+        "Assam Forests",
+        "Biodiversity Conservation",
+        "Indian Forest Act"
+      ]
+    },
+    {
+      "id": "ca-2026-12-09-05",
+      "title": "Union Cabinet Discusses Sagarmala 2.0 with ₹9,000 Crore Outlay",
+      "region": "National",
+      "category": "Economy & Banking",
+      "gsPaper": "GS Paper III · Infrastructure & Logistics",
+      "exams": [
+        "UPSC",
+        "SSC",
+        "Banking"
+      ],
+      "date": "2026-12-09",
+      "whyInNews": "The Union Cabinet reviewed the implementation roadmap for Sagarmala 2.0 on December 9, 2026, proposing an estimated outlay of ==₹9,000 crore==.",
+      "summary": "==Sagarmala 2.0== focuses on modernizing existing ports, constructing new greenfield facilities, and strengthening multi-modal logistics network connectivity to reduce national logistics costs.",
+      "detailedPoints": [
+        "Context: Building upon the foundational success of the original Sagarmala project, the second phase targets advanced technological integration and coastal community development.",
+        "Core Provisions: The ==₹9,000 crore== financial allocation will fund port-led industrialization, coastal shipping corridors, and automated cargo handling systems.",
+        "Statutory Linkage: Implemented by the ==Ministry of Ports, Shipping and Waterways== under the framework of the National Logistics Policy.",
+        "Strategic Significance: Enhances India's maritime export competitiveness, promotes green shipping, and optimizes supply chain efficiencies."
+      ],
+      "prelimsPointers": [
+        "Sagarmala 2.0 features an estimated financial outlay of ==₹9,000 crore==.",
+        "The primary objective is modernizing ports and improving multi-modal network connectivity.",
+        "Krishnapatnam Port recently handled its first LNG-powered Capesize vessel.",
+        "The program is spearheaded by the ==Ministry of Ports, Shipping and Waterways==."
+      ],
+      "mainsAngle": "Analyze how coastal economic zones and port modernization under Sagarmala 2.0 can lower logistics costs and boost manufacturing.",
+      "mainsQuestion": "Examine the strategic significance of Sagarmala 2.0 in transforming India's maritime logistics and boosting coastal economic development. (150 words)",
+      "examTrap": "Sagarmala 2.0 is not restricted to port construction alone; it places equal emphasis on hinterland connectivity and coastal multi-modal transport.",
+      "keyTerms": [
+        "Sagarmala 2.0",
+        "Port Modernisation",
+        "Logistics Cost",
+        "Maritime Infrastructure"
+      ]
+    },
+    {
+      "id": "ca-2026-12-09-04",
+      "title": "Raksha Mantri Inaugurates Missile Technology Start-up Village 'SRIJAN' in Hyderabad",
+      "region": "National",
+      "category": "Defence & Security",
+      "gsPaper": "GS Paper III · Defence Indigenisation & Tech",
+      "exams": [
+        "UPSC",
+        "APPSC",
+        "SSC"
+      ],
+      "date": "2026-12-09",
+      "whyInNews": "Raksha Mantri Rajnath Singh inaugurated the Missile Technology Start-up Village 'SRIJAN' in Hyderabad on December 9, 2026, to bolster indigenous defence R&D and manufacturing.",
+      "summary": "The ==SRIJAN== start-up village in Hyderabad aims to nurture private sector innovation, co-development, and deep-tech manufacturing in missile systems, supporting India's goal of defense self-reliance.",
+      "detailedPoints": [
+        "Context: India is scaling up defence exports and domestic manufacturing hubs through initiatives like the Invest Telangana Global Summit and maiden Raksha Expo.",
+        "Core Provisions: SRIJAN provides plug-and-play infrastructure, testing facilities, and capital mentoring for MSMEs and start-ups in aerospace and missile technology.",
+        "Statutory Linkage: Operates under the aegis of the ==Ministry of Defence== and aligns with ==Aatmanirbhar Bharat== procurement policies.",
+        "Strategic Significance: Integrates regional innovation clusters (such as the upcoming ==Quantum Valley== in Andhra Pradesh) into the national military-industrial complex."
+      ],
+      "prelimsPointers": [
+        "The Missile Technology Start-up Village ==SRIJAN== was inaugurated in ==Hyderabad==.",
+        "The initiative promotes indigenous defence R&D, co-creation, and co-development.",
+        "Indian Navy recently commissioned ==DSC A21==, its second indigenous Diving Support Craft.",
+        "Indigenous long-range loitering munition ==KAL== has a range of ==1,000 km==."
+      ],
+      "mainsAngle": "Discuss the strategic importance of nurturing private sector participation and start-up ecosystems in achieving defence indigenisation.",
+      "mainsQuestion": "Evaluate the role of defence start-up incubators like SRIJAN in transforming India into a global defence manufacturing and export hub. (150 words)",
+      "examTrap": "SRIJAN is a dedicated missile technology start-up village in Hyderabad, not to be confused with the portal for ordnance indigenisation of the same name.",
+      "keyTerms": [
+        "SRIJAN Village",
+        "Defence Indigenisation",
+        "Missile Technology",
+        "Aatmanirbhar Bharat"
+      ]
+    },
+    {
+      "id": "ca-2026-12-09-03",
+      "title": "Union Health Ministry Launches 'Swasthya Sangam' Digital Registration System",
+      "region": "National",
+      "category": "Schemes & Welfare",
+      "gsPaper": "GS Paper II · Social Sector & Health Governance",
+      "exams": [
+        "UPSC",
+        "SSC"
+      ],
+      "date": "2026-12-09",
+      "whyInNews": "Union Health Minister ==Jagat Prakash Nadda== launched the 'Swasthya Sangam' digital portal on December 9, 2026, to streamline the registration of allied and healthcare professionals.",
+      "summary": "The ==Swasthya Sangam== platform creates a unified national database for allied and healthcare professionals, improving workforce tracking, regulatory compliance, and service delivery across the public health infrastructure.",
+      "detailedPoints": [
+        "Context: India's healthcare sector requires robust digital integration to track professional qualifications and bridge regional medical deficits.",
+        "Core Provisions: The portal automates professional licensing, verification, and accreditation under the ==National Commission for Allied and Healthcare Professions Act, 2021==.",
+        "Statutory Linkage: Aligns with the ==National Health Policy== and leverages Digital Public Infrastructure (DPI) principles.",
+        "Strategic Significance: Enhances transparency, curbs quackery, and facilitates seamless interstate mobility for qualified healthcare personnel."
+      ],
+      "prelimsPointers": [
+        "The ==Swasthya Sangam== digital system was launched by Health Minister ==Jagat Prakash Nadda==.",
+        "It regulates professionals under the ==National Commission for Allied and Healthcare Professions Act, 2021==.",
+        "The portal serves as a unified national registry for healthcare and allied workers.",
+        "It aims to eliminate bureaucratic delays in professional licensing and credential verification."
+      ],
+      "mainsAngle": "Examine how digital public infrastructure in healthcare can formalize the medical workforce and improve rural healthcare delivery in India.",
+      "mainsQuestion": "Analyze the potential of the 'Swasthya Sangam' digital portal in reforming healthcare workforce governance and professional regulation in India. (150 words)",
+      "examTrap": "Swasthya Sangam is exclusively for allied and healthcare professionals, not a general public health insurance scheme like Ayushman Bharat.",
+      "keyTerms": [
+        "Swasthya Sangam",
+        "Healthcare Professionals",
+        "Digital Public Infrastructure",
+        "Ministry of Health"
+      ]
+    },
+    {
+      "id": "ca-2026-12-09-02",
+      "title": "RBI Proposes General-Purpose Bonds and Enhanced Loan Transparency Norms",
+      "region": "National",
+      "category": "Economy & Banking",
+      "gsPaper": "GS Paper III · Indian Economy & Banking Sector",
+      "exams": [
+        "UPSC",
+        "Banking",
+        "SSC"
+      ],
+      "date": "2026-12-09",
+      "whyInNews": "The Reserve Bank of India announced sweeping regulatory proposals on December 9, 2026, allowing banks to issue general-purpose bonds and mandating detailed interest rate disclosures.",
+      "summary": "Governor ==Sanjay Malhotra== announced that banks can raise domestic capital through general-purpose bonds. Additionally, the ==Reserve Bank of India== proposed comprehensive loan interest rate disclosure rules to take effect in ==2027== to protect retail borrowers.",
+      "detailedPoints": [
+        "Context: Amid evolving liquidity and credit dynamics, the central bank aims to deepen domestic debt markets and enhance financial consumer protection.",
+        "Core Provisions: Lenders, including banks and NBFCs, will be subjected to rigorous transparency norms regarding all hidden charges and interest computation methods.",
+        "Statutory Linkage: The regulatory framework derives authority from the ==Reserve Bank of India Act, 1934== and the ==Banking Regulation Act, 1949==.",
+        "Strategic Significance: These measures empower retail borrowers with transparent disclosures while offering institutions flexible capital-raising instruments."
+      ],
+      "prelimsPointers": [
+        "RBI Governor ==Sanjay Malhotra== announced proposals for banks to issue general-purpose bonds domestically.",
+        "New loan disclosure norms are scheduled to take effect in ==2027==.",
+        "The repo rate stands at ==6%== following a ==50 basis point== hike by the Monetary Policy Committee.",
+        "The next RBI policy review minutes are slated for publication on ==December 18, 2026==."
+      ],
+      "mainsAngle": "Evaluate how enhanced transparency in lending rates and innovative bond instruments impact monetary transmission and financial inclusion in India.",
+      "mainsQuestion": "Discuss the significance of the RBI's proposed interest rate disclosure norms and general-purpose bonds for India's banking sector stability. (150 words)",
+      "examTrap": "Do not confuse general-purpose bonds with infrastructure bonds; general-purpose bonds offer broader balance sheet funding flexibility to banks.",
+      "keyTerms": [
+        "RBI MPC",
+        "General-Purpose Bonds",
+        "Loan Transparency",
+        "Repo Rate"
+      ]
+    },
+    {
+      "id": "ca-2026-12-09-01",
+      "title": "Supreme Court Rules on Cheque Date Alteration and Ancestral Property Rights",
+      "region": "National",
+      "category": "Polity & Governance",
+      "gsPaper": "GS Paper II · Indian Constitution & Judiciary",
+      "exams": [
+        "UPSC",
+        "SSC",
+        "Banking"
+      ],
+      "date": "2026-12-09",
+      "whyInNews": "The Supreme Court delivered two landmark judgments on December 9, 2026, clarifying the statutory limits of altering expired negotiable instruments and defining absolute property rights under Hindu law.",
+      "summary": "In recent pronouncements, the Apex Court held that a cheque holder cannot alter the date on an ==expired cheque== without explicit drawer consent under the ==Negotiable Instruments Act, 1881==. Concurrently, it clarified that a Hindu man without male descendants can deal with inherited ancestral land as absolute property.",
+      "detailedPoints": [
+        "Context: The Supreme Court restored an acquittal in a ==₹16.26 lakh== cheque bounce case, emphasizing that unilateral modifications of statutory dates invalidate penal liability under ==Section 138==.",
+        "Core Provisions: Altering a date after the validity period expires without fresh endorsement violates the foundational sanctity of commercial instruments.",
+        "Statutory Linkage: The rulings reinforce strict construction of fiscal and criminal statutes, including the ==Negotiable Instruments Act, 1881== and traditional Hindu succession principles.",
+        "Strategic Significance: These clarifications provide legal certainty to commercial transactions and personal property inheritance, reducing protracted civil and criminal litigation."
+      ],
+      "prelimsPointers": [
+        "Under ==Section 138== of the ==Negotiable Instruments Act, 1881==, altering an expired cheque date without consent invalidates prosecution.",
+        "Inherited property under Hindu law can be dealt with as individual absolute property by a male without male descendants.",
+        "The Supreme Court restored an acquittal in a ==₹16.26 lakh== cheque dispute on ==December 9, 2026==.",
+        "Negotiable instruments require strict adherence to validity periods and drawer consent for any material alteration."
+      ],
+      "mainsAngle": "Examine the role of the Supreme Court in balancing commercial discipline with personal property rights under Indian civil and criminal jurisprudence, citing relevant statutory provisions.",
+      "mainsQuestion": "Analyze the legal implications of the Supreme Court's recent rulings regarding negotiable instrument alterations and ancestral property alienation under Hindu law. (150 words)",
+      "examTrap": "Aspirants often assume a cheque holder has implied authority to update expired dates; the Supreme Court strictly mandates explicit drawer consent.",
+      "keyTerms": [
+        "Cheque Bounce",
+        "Section 138 NI Act",
+        "Ancestral Property",
+        "Supreme Court"
+      ]
+    },
     {
       "id": "mag-b1-2026-12-08-1",
       "date": "2026-12-08",
@@ -672,6 +1321,28 @@
       "source": "The Hindu National"
     },
     {
+      "id": "mag-b1-2026-12-07-7",
+      "date": "2026-12-07",
+      "region": "National",
+      "category": "Government Schemes",
+      "exams": [
+        "UPSC",
+        "Banking",
+        "SSC"
+      ],
+      "title": "PM-Ujjwala Scheme Empowers 10.7 Crore Households with Clean Cooking Fuel",
+      "summary": "Union Petroleum Ministry data highlights that the Pradhan Mantri Ujjwala Yojana (PMUY) has successfully empowered over 10.7 crore vulnerable households, facilitating a monumental national transition to cleaner LPG cooking fuels.",
+      "detailedAnalysis": "The Ministry of Petroleum and Natural Gas released comprehensive updates on the Pradhan Mantri Ujjwala Yojana (PMUY), showcasing its profound socio-environmental impact on rural and marginalized households. India's total active LPG connections have reached approximately 33.4 crore households, of which 10.7 crore beneficiaries belong directly to underprivileged families supported by the Ujjwala scheme. Launched to safeguard women and children from the debilitating health hazards of indoor air pollution caused by traditional biomass, firewood, and dung cakes, PMUY provides subsidized deposit-free LPG connections alongside periodic refill assistance. Economic studies indicate that the scheme has drastically reduced household carbon emissions, saved millions of women from chronic respiratory illnesses, and liberated productive hours previously spent gathering firewood. Government agencies continue to augment distribution logistics, safety awareness campaigns, and targeted subsidy delivery via Direct Benefit Transfer (DBT) to ensure sustained utilization and prevent reversion to polluting solid fuels.",
+      "prelimsPoints": [
+        "PM-Ujjwala Yojana has empowered over 10.7 crore vulnerable households with LPG connections.",
+        "Total LPG connections in India stand at approximately 33.4 crore households.",
+        "The scheme tackles indoor air pollution and safeguards women's health from biomass smoke.",
+        "Subsidies are delivered directly via Direct Benefit Transfer (DBT) mechanisms."
+      ],
+      "mainsPerspective": "The Pradhan Mantri Ujjwala Yojana represents a transformative convergence of public health, environmental sustainability, and women empowerment. By replacing traditional biomass with clean LPG, the scheme addresses multidimensional poverty and gender inequity. Ensuring long-term affordability through calibrated subsidies and expanding rural refill infrastructure remain critical for sustaining behavioural change.",
+      "source": "The Hindu Economy"
+    },
+    {
       "id": "mag-b1-2026-12-07-8",
       "date": "2026-12-07",
       "region": "National",
@@ -869,120 +1540,219 @@
       ],
       "mainsPerspective": "The persistent impasse at global climate summits highlights the geopolitical reluctance of industrialized nations to honor historical emission responsibilities. For developing nations like India, ensuring climate justice, equitable carbon space, and unconditional green technology transfers must remain non-negotiable pillars in multilateral climate negotiations.",
       "source": "The Hindu International & Environment"
-    },
-    {
-      "id": "ca-2026-12-07-1",
-      "date": "2026-12-07",
-      "category": "Economy & Banking",
-      "exams": [
-        "UPSC CSE",
-        "RBI Grade B",
-        "IBPS PO"
-      ],
-      "title": "RBI Hikes Repo Rate by 50 Basis Points to 6% to Tame Inflation",
-      "summary": "The Reserve Bank of India's Monetary Policy Committee raised the repo rate by 50 basis points to 6% during its December 2026 review to counter retail inflation exceeding the 6% tolerance limit. Governor Sanjay Malhotra announced a brighter GDP growth forecast at 7.5% for FY27, citing strong private consumption and economic resilience amid global uncertainty.",
-      "prelimsPoints": [
-        "RBI raised the repo rate to 6% by a 5-member majority vote.",
-        "FY27 GDP growth forecast was revised upward to 7.5%.",
-        "Retail inflation remains above the RBI's 6% upper tolerance limit."
-      ],
-      "mainsPerspective": "The monetary tightening reflects the central bank's unwavering commitment to price stability over immediate growth stimulus. Balancing inflation targeting with sustaining post-pandemic recovery momentum remains a critical macroeconomic challenge for policymakers.",
-      "source": "The Hindu Economy"
-    },
-    {
-      "id": "ca-2026-12-07-2",
-      "date": "2026-12-07",
-      "category": "Economy & Banking",
-      "exams": [
-        "RBI Grade B",
-        "IBPS Clerk",
-        "SSC CGL"
-      ],
-      "title": "RBI Proposes Permitting Banks to Issue General-Purpose Bonds Domestically",
-      "summary": "During the December 2026 monetary policy announcement, RBI Governor Sanjay Malhotra unveiled a proposal enabling commercial banks to raise capital domestically through the issuance of general-purpose bonds. This move aims to deepen domestic debt markets and provide alternative long-term liquidity options for financial institutions.",
-      "prelimsPoints": [
-        "RBI announced a proposal allowing domestic banks to issue general-purpose bonds.",
-        "Specific conditions and operational guidelines will be issued separately by the central bank.",
-        "The measure aims to strengthen the long-term funding architecture of commercial banks."
-      ],
-      "mainsPerspective": "Diversifying liability structures through general-purpose bonds enhances bank resilience against liquidity shocks. It fosters a deeper, more robust corporate bond market in India, reducing systemic reliance on short-term deposits.",
-      "source": "LiveMint Economy"
-    },
-    {
-      "id": "ca-2026-12-07-3",
-      "date": "2026-12-07",
-      "category": "Government Schemes",
-      "exams": [
-        "UPSC CSE",
-        "SSC CGL"
-      ],
-      "title": "PM-Ujjwala Scheme Empowers 10.7 Crore Households with Clean Cooking Fuel",
-      "summary": "Union Petroleum Minister highlighted that the Pradhan Mantri Ujjwala Yojana (PMUY) has successfully empowered Indian women by facilitating a transition to cleaner cooking fuels. India currently records nearly 33.4 crore total LPG connections nationwide, out of which 10.7 crore are direct beneficiaries of the PM-Ujjwala welfare initiative.",
-      "prelimsPoints": [
-        "Total LPG connections in India stand at approximately 33.4 crore households.",
-        "PM-Ujjwala scheme accounts for 10.7 crore beneficiary households.",
-        "The scheme addresses indoor air pollution and promotes gender equality."
-      ],
-      "mainsPerspective": "The PM-Ujjwala scheme transcends energy access, acting as a transformative instrument for women’s health, environmental conservation, and social equity in rural India. Continued saturation and refill affordability remain vital for its long-term success.",
-      "source": "The Hindu Economy"
-    },
-    {
-      "id": "ca-2026-12-07-4",
-      "date": "2026-12-07",
-      "category": "Environment",
-      "exams": [
-        "UPSC CSE",
-        "State PCS"
-      ],
-      "title": "Meghalaya Pioneers Pay-for-Preservation Model to Keep Native Trees Standing",
-      "summary": "Meghalaya has emerged as an innovative laboratory for environmental conservation by implementing a pay-for-preservation scheme where farmers receive financial incentives to keep native trees standing. Addressing soil degradation caused by deforestation, the program seeks to reconcile agricultural productivity with ecological sustainability.",
-      "prelimsPoints": [
-        "Meghalaya is compensating farmers financially for retaining mature standing trees.",
-        "The initiative aims to counter soil degradation and declining agricultural yields.",
-        "It serves as a novel grassroots template for climate adaptation and carbon sink preservation."
-      ],
-      "mainsPerspective": "Incentive-based conservation models are essential for aligning local economic survival with ecological imperatives in ecologically fragile regions like Northeast India. Scaling up payments for ecosystem services can empower indigenous communities as prime environmental stewards.",
-      "source": "The Hindu Sci-Tech"
-    },
-    {
-      "id": "ca-2026-12-07-5",
-      "date": "2026-12-07",
-      "category": "Science & Tech",
-      "exams": [
-        "UPSC CSE",
-        "CDS"
-      ],
-      "title": "Scientists Modify Tobacco Plants to Synthesize Cancer Chemotherapy Drug Paclitaxel",
-      "summary": "Researchers have successfully engineered tobacco plants to produce paclitaxel, a critical cancer-fighting chemotherapy drug traditionally isolated from the bark of rare Pacific yew trees. Given the extremely low natural yield of yew bark and complex chemical synthesis hurdles, this plant bio-farming breakthrough promises scalable pharmaceutical production.",
-      "prelimsPoints": [
-        "Paclitaxel is a chemotherapy drug originally isolated from Pacific yew tree bark.",
-        "Tobacco plants were genetically modified to synthesize the complex molecular structure.",
-        "The innovation overcomes supply-chain bottlenecks in pharmaceutical manufacturing."
-      ],
-      "mainsPerspective": "Molecular pharming using resilient host plants like tobacco illustrates the immense potential of synthetic biology in solving critical healthcare supply constraints. Regulatory frameworks must carefully govern biosafety while accelerating life-saving drug innovations.",
-      "source": "The Hindu Sci-Tech"
-    },
-    {
-      "id": "ca-2026-12-07-6",
-      "date": "2026-12-07",
-      "category": "Economy & Banking",
-      "exams": [
-        "UPSC CSE",
-        "IBPS PO",
-        "SSC CGL"
-      ],
-      "title": "India's Service Sector Growth Accelerates to Five-Month High in November",
-      "summary": "Driven by robust new orders and rebounding export demand, India's service sector growth surged to a five-month high in November, according to the latest PMI survey data. Although input cost inflation remained subdued, hiring activity plateaued following 10 months of continuous job creation across service industries.",
-      "prelimsPoints": [
-        "India's service sector PMI touched a five-month high in November.",
-        "Growth was primarily powered by stronger new business orders and export demand.",
-        "Hiring stalled after 10 consecutive months of job creation."
-      ],
-      "mainsPerspective": "The services sector remains a primary engine of India's macroeconomic resilience, though employment generation trends warrant close monitoring. Sustaining export dynamism is vital to insulate the domestic economy from global headwinds.",
-      "source": "LiveMint Economy"
     }
   ],
   "flashcards": [
+    {
+      "id": "fc-2026-12-09-03",
+      "articleId": "ca-2026-12-09-03",
+      "category": "Economy & Banking",
+      "region": "Andhra Pradesh",
+      "newsContext": "Krishnapatnam Port handles LNG-powered Capesize vessel for the first time.",
+      "front": "What type of eco-friendly propulsion vessel was handled at Krishnapatnam Port for the first time?",
+      "back": "An ==LNG-powered Capesize vessel==",
+      "explanationPoints": [
+        "Capesize vessels are ultra-large bulk carriers exceeding 1,00,000 DWT.",
+        "The use of LNG propulsion aligns with IMO carbon reduction targets.",
+        "The milestone underscores Krishnapatnam's deep-draft capabilities."
+      ]
+    },
+    {
+      "id": "fc-2026-12-09-02",
+      "articleId": "ca-2026-12-09-02",
+      "category": "AP State Affairs",
+      "region": "Andhra Pradesh",
+      "newsContext": "Polavaram Left Main Canal targeted to supply 25 TMC of water to Visakhapatnam.",
+      "front": "How many TMC of Godavari river water is the Polavaram Left Main Canal tasked to supply to Visakhapatnam?",
+      "back": "==25 TMC== of water",
+      "explanationPoints": [
+        "The Left Main Canal project addresses Visakhapatnam's drinking and industrial needs.",
+        "It will be integrated with the Uttarandhra Sujala Sravanthi scheme.",
+        "It ensures sustainable regional water resource management."
+      ]
+    },
+    {
+      "id": "fc-2026-12-09-01",
+      "articleId": "ca-2026-12-09-01",
+      "category": "Science & Tech",
+      "region": "Andhra Pradesh",
+      "newsContext": "Andhra Pradesh announces Quantum Valley with IBM computer deployment slated for 2027.",
+      "front": "Which global technology giant is partnering with Andhra Pradesh to establish its Quantum Valley infrastructure by 2027?",
+      "back": "==IBM== (International Business Machines Corporation)",
+      "explanationPoints": [
+        "The state government is building a specialized Quantum Valley.",
+        "An advanced IBM quantum computing system will be deployed by 2027.",
+        "The initiative supports deep-tech research and enterprise applications."
+      ]
+    },
+    {
+      "id": "fc-2026-12-09-06",
+      "articleId": "ca-2026-12-09-06",
+      "category": "International Relations",
+      "region": "National",
+      "newsContext": "India joined a UN maritime security group as a core member alongside Bahrain and Greece.",
+      "front": "Which nations led the UN group on freedom of navigation that India recently joined as a core member?",
+      "back": "The group was led by ==Bahrain and Greece==.",
+      "explanationPoints": [
+        "Focuses on maintaining open shipping lanes in international waters.",
+        "Operates under United Nations maritime governance and UNCLOS frameworks.",
+        "Reinforces India's Indo-Pacific security doctrine."
+      ]
+    },
+    {
+      "id": "fc-2026-12-09-05",
+      "articleId": "ca-2026-12-09-05",
+      "category": "Polity & Governance",
+      "region": "National",
+      "newsContext": "Supreme Court delivered a landmark ruling regarding cheque expiration dates and Section 138 prosecutions.",
+      "front": "Can a cheque holder unilaterally alter the date on an expired cheque without the drawer's consent under Section 138?",
+      "back": "No. The Supreme Court ruled that a holder ==cannot change an expired cheque date without drawer consent==.",
+      "explanationPoints": [
+        "Unilateral date alterations invalidate the instrument for criminal prosecution.",
+        "Protects drawers under Section 138 of the Negotiable Instruments Act, 1881.",
+        "Reinforces legal sanctity in commercial transactions."
+      ]
+    },
+    {
+      "id": "fc-2026-12-09-04",
+      "articleId": "ca-2026-12-09-04",
+      "category": "Science & Tech",
+      "region": "National",
+      "newsContext": "Telangana health authorities stepped up surveillance following confirmed Nipah virus fatalities.",
+      "front": "Which district in Telangana became the focus of intensified Nipah virus surveillance, and what type of pathogen is Nipah?",
+      "back": "Surveillance was intensified in ==Jagtial district==; Nipah is a ==zoonotic virus== naturally hosted by fruit bats.",
+      "explanationPoints": [
+        "Outbreak vigilance triggered in Jagtial district following confirmed cases.",
+        "Nipah is a high-consequence zoonotic pathogen with bat reservoirs.",
+        "State established a 24x7 control room with helpline 7330733166."
+      ]
+    },
+    {
+      "id": "fc-2026-12-09-03",
+      "articleId": "ca-2026-12-09-03",
+      "category": "Defence & Security",
+      "region": "National",
+      "newsContext": "The Raksha Mantri inaugurated the SRIJAN start-up village during the Invest Telangana Global Summit 2026.",
+      "front": "Where was the Missile Technology Start-up Village 'SRIJAN' inaugurated, and what is its primary objective?",
+      "back": "SRIJAN was inaugurated in ==Hyderabad== to promote ==indigenous innovation== and private industry participation in missile research.",
+      "explanationPoints": [
+        "Established in Hyderabad, India's key missile research hub.",
+        "Aims to incubate start-ups building critical defense sub-systems.",
+        "Operates under the Ministry of Defence to support self-reliance."
+      ]
+    },
+    {
+      "id": "fc-2026-12-09-02",
+      "articleId": "ca-2026-12-09-02",
+      "category": "Economy & Banking",
+      "region": "National",
+      "newsContext": "RBI announced new banking bond rules and loan disclosure guidelines under Governor Sanjay Malhotra.",
+      "front": "What new fundraising instrument did the RBI propose for commercial banks, and when do new loan disclosure norms take effect?",
+      "back": "RBI proposed ==general-purpose bonds== for banks, with new loan interest rate disclosure rules taking effect in ==2027==.",
+      "explanationPoints": [
+        "Commercial banks are permitted to issue domestic general-purpose bonds to raise capital.",
+        "Detailed borrower disclosure rules aim to eliminate hidden charges by 2027.",
+        "Announced by RBI Governor Sanjay Malhotra during the monetary policy review."
+      ]
+    },
+    {
+      "id": "fc-2026-12-09-01",
+      "articleId": "ca-2026-12-09-01",
+      "category": "Defence & Security",
+      "region": "National",
+      "newsContext": "IG Defence recently completed flight trials of its indigenous strike drone in Pokhran with an Oman export order secured.",
+      "front": "What is the operational range and key navigational feature of India's newly tested KAL loitering munition?",
+      "back": "The KAL munition has a range of ==1,000 km== and features ==GPS-free, AI-powered autonomous navigation==.",
+      "explanationPoints": [
+        "Designed for long-range precision strikes with a 1,000 km operational reach.",
+        "Equipped with advanced GPS-independent navigation to resist electronic jamming.",
+        "Successfully flight-tested in Pokhran with confirmed export interest from Oman."
+      ]
+    },
+    {
+      "id": "fc-2026-12-09-06",
+      "articleId": "ca-2026-12-09-08",
+      "category": "AP State Affairs",
+      "region": "Andhra Pradesh",
+      "newsContext": "AP Quantum Valley Initiative (December 2026)",
+      "front": "Which technology giant is partnering with Andhra Pradesh for its Quantum Valley in 2027?",
+      "back": "==IBM==, providing advanced quantum computing infrastructure.",
+      "explanationPoints": [
+        "Scheduled to launch in ==2027==.",
+        "Aims to position AP as a leader in deep-tech and quantum research.",
+        "Supports the broader goals of India's ==National Quantum Mission==."
+      ]
+    },
+    {
+      "id": "fc-2026-12-09-05",
+      "articleId": "ca-2026-12-09-07",
+      "category": "Science & Tech",
+      "region": "National",
+      "newsContext": "Telangana Nipah Outbreak Alert (December 2026)",
+      "front": "What is the natural animal reservoir for the Nipah virus causing concern in Telangana?",
+      "back": "Fruit bats belonging to the genus ==Pteropus==.",
+      "explanationPoints": [
+        "Telangana health authorities set up a 24x7 control room (==7330733166==).",
+        "Nipah is a zoonotic pathogen with a high case fatality rate.",
+        "Transmission occurs via infected bats, pigs, or contaminated food."
+      ]
+    },
+    {
+      "id": "fc-2026-12-09-04",
+      "articleId": "ca-2026-12-09-04",
+      "category": "Defence & Security",
+      "region": "National",
+      "newsContext": "SRIJAN Missile Technology Village (December 2026)",
+      "front": "Where was the Missile Technology Start-up Village 'SRIJAN' inaugurated?",
+      "back": "In ==Hyderabad==, to promote indigenous defence R&D and manufacturing.",
+      "explanationPoints": [
+        "Inaugurated by Raksha Mantri Rajnath Singh.",
+        "Focuses on start-up participation in missile and aerospace technologies.",
+        "Aligns with ==Aatmanirbhar Bharat== defence indigenisation goals."
+      ]
+    },
+    {
+      "id": "fc-2026-12-09-03",
+      "articleId": "ca-2026-12-09-03",
+      "category": "Schemes & Welfare",
+      "region": "National",
+      "newsContext": "Swasthya Sangam Portal Launch (December 2026)",
+      "front": "What is the primary purpose of the 'Swasthya Sangam' digital system?",
+      "back": "It serves as a unified digital system for the registration of ==Allied and Healthcare Professionals==.",
+      "explanationPoints": [
+        "Launched by Union Health Minister ==Jagat Prakash Nadda==.",
+        "Regulates professionals under the ==National Commission for Allied and Healthcare Professions Act, 2021==.",
+        "Improves transparency and workforce tracking in public health."
+      ]
+    },
+    {
+      "id": "fc-2026-12-09-02",
+      "articleId": "ca-2026-12-09-02",
+      "category": "Economy & Banking",
+      "region": "National",
+      "newsContext": "RBI Policy Announcements (December 2026)",
+      "front": "What new fundraising instrument did RBI propose for banks in December 2026?",
+      "back": "RBI proposed allowing banks to issue ==general-purpose bonds== domestically.",
+      "explanationPoints": [
+        "Aims to provide banks with greater balance sheet flexibility.",
+        "Complements existing infrastructure and capital bonds.",
+        "Announced alongside draft loan interest rate disclosure norms for ==2027==."
+      ]
+    },
+    {
+      "id": "fc-2026-12-09-01",
+      "articleId": "ca-2026-12-09-01",
+      "category": "Polity & Governance",
+      "region": "National",
+      "newsContext": "Supreme Court Cheque Date Judgment (December 2026)",
+      "front": "Can a cheque holder alter the date on an expired cheque without the drawer's consent?",
+      "back": "No, a holder cannot change an expired cheque date without ==drawer consent==; doing so invalidates ==Section 138== prosecution.",
+      "explanationPoints": [
+        "Unilateral date alteration violates Negotiable Instruments Act provisions.",
+        "Criminal liability under Section 138 requires a validly presented instrument.",
+        "The Supreme Court explicitly restored an acquittal in a ==₹16.26 lakh== dispute."
+      ]
+    },
     {
       "id": "fc-b1-2026-12-08-1",
       "region": "Andhra Pradesh",
@@ -1122,45 +1892,264 @@
       "category": "Defence & IR",
       "front": "What new official military term did the US Pentagon introduce to replace 'friendly fire'?",
       "back": "Incorrect Targeting."
-    },
-    {
-      "id": "fc-2026-12-07-1",
-      "category": "Economy & Banking",
-      "front": "What was the repo rate set at by the RBI Monetary Policy Committee in December 2026?",
-      "back": "6% (after a 50 basis point hike)."
-    },
-    {
-      "id": "fc-2026-12-07-2",
-      "category": "Economy & Banking",
-      "front": "What is the revised FY27 GDP growth forecast announced by the RBI?",
-      "back": "7.5%."
-    },
-    {
-      "id": "fc-2026-12-07-3",
-      "category": "Government Schemes",
-      "front": "How many total LPG connections and PM-Ujjwala beneficiaries exist in India as of late 2026?",
-      "back": "Roughly 33.4 crore total connections, with 10.7 crore under PM-Ujjwala."
-    },
-    {
-      "id": "fc-2026-12-07-4",
-      "category": "Environment",
-      "front": "Which Indian state is paying farmers to keep trees standing to prevent soil degradation?",
-      "back": "Meghalaya."
-    },
-    {
-      "id": "fc-2026-12-07-5",
-      "category": "Science & Tech",
-      "front": "Which plant was genetically modified by researchers to produce the chemotherapy drug paclitaxel?",
-      "back": "Tobacco plant."
-    },
-    {
-      "id": "fc-2026-12-07-6",
-      "category": "Economy & Banking",
-      "front": "What new bond issuance instrument did the RBI propose for domestic commercial banks?",
-      "back": "General-purpose bonds."
     }
   ],
   "mcqs": [
+    {
+      "id": "mcq-2026-12-09-03",
+      "articleId": "ca-2026-12-09-03",
+      "category": "Economy & Banking",
+      "region": "Andhra Pradesh",
+      "examTag": "APPSC / Banking Current Affairs MCQ",
+      "newsContext": "Krishnapatnam Port recently handled an LNG-powered Capesize vessel for the first time.",
+      "question": "Which port in Andhra Pradesh recently achieved the milestone of handling an LNG-powered Capesize vessel for the first time?",
+      "options": [
+        "Visakhapatnam Port",
+        "Gangavaram Port",
+        "Krishnapatnam Port",
+        "Kakinada Port"
+      ],
+      "correctIndex": 2,
+      "explanation": "Krishnapatnam Port docked an LNG-powered Capesize vessel for the first time, highlighting its deep-draft capability and adherence to green maritime logistics and lower emission standards."
+    },
+    {
+      "id": "mcq-2026-12-09-02",
+      "articleId": "ca-2026-12-09-02",
+      "category": "AP State Affairs",
+      "region": "Andhra Pradesh",
+      "examTag": "APPSC Group 2 Factual MCQ",
+      "newsContext": "Polavaram Left Main Canal will supply 25 TMC of water to Visakhapatnam as directed by the Chief Minister.",
+      "question": "The Polavaram Left Main Canal is designed to channel how much water to Visakhapatnam for drinking and industrial purposes?",
+      "options": [
+        "10 TMC",
+        "15 TMC",
+        "25 TMC",
+        "50 TMC"
+      ],
+      "correctIndex": 2,
+      "explanation": "The correct quantum is 25 TMC. The Polavaram Left Main Canal is engineered to divert 25 TMC of water from the Godavari river system to cater to Visakhapatnam's growing municipal and industrial demands, while also integrating with the Uttarandhra Sujala Sravanthi project."
+    },
+    {
+      "id": "mcq-2026-12-09-01",
+      "articleId": "ca-2026-12-09-01",
+      "category": "Science & Tech",
+      "region": "Andhra Pradesh",
+      "examTag": "APPSC Group 1 / UPSC Prelims Statement MCQ",
+      "newsContext": "Andhra Pradesh is establishing a Quantum Valley with an IBM computer installation planned for 2027.",
+      "question": "Consider the following statements regarding the Quantum Valley initiative in Andhra Pradesh: 1. The initiative features the deployment of an IBM quantum computing system by 2027. 2. Its primary objective is to restrict technological development strictly to traditional IT outsourcing. Which of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "correctIndex": 0,
+      "explanation": "Statement 1 is correct because the Andhra Pradesh government is setting up a Quantum Valley anchored by an IBM computer by 2027. Statement 2 is incorrect because the initiative focuses on deep-tech research, advanced hardware, cryptography, and artificial intelligence, moving beyond traditional IT services."
+    },
+    {
+      "id": "mcq-2026-12-09-08",
+      "articleId": "ca-2026-12-09-08",
+      "category": "AP State Affairs",
+      "region": "Andhra Pradesh",
+      "examTag": "APPSC Group 1 / 2 Prelims",
+      "newsContext": "Andhra Pradesh is preparing to launch its Quantum Valley featuring an IBM computer setup by 2027.",
+      "question": "The 'Quantum Valley' initiative, featuring an advanced IBM computer setup scheduled for 2027, is being established in which Indian state?",
+      "options": [
+        "Karnataka",
+        "Telangana",
+        "Andhra Pradesh",
+        "Tamil Nadu"
+      ],
+      "correctIndex": 2,
+      "explanation": "Andhra Pradesh is launching its Quantum Valley initiative, which includes setting up an IBM quantum computer system by 2027 to spearhead deep-tech research and tech incubation."
+    },
+    {
+      "id": "mcq-2026-12-09-05",
+      "articleId": "ca-2026-12-09-05",
+      "category": "Polity & Governance",
+      "region": "National",
+      "examTag": "UPSC Prelims Legal Framework MCQ",
+      "newsContext": "Supreme Court ruled that cheque holders cannot alter expired cheque dates without drawer consent.",
+      "question": "Under Section 138 of the Negotiable Instruments Act, 1881, what is the legal position regarding a payee altering the date on an expired cheque without the drawer's consent?",
+      "options": [
+        "The payee has statutory authority to update the date once within six months of expiry.",
+        "The alteration is permissible if notified to the bank beforehand.",
+        "The holder cannot change the date without the drawer's explicit consent, rendering unauthorized changes invalid for prosecution.",
+        "Section 138 does not apply to date modifications on cheques."
+      ],
+      "correctIndex": 2,
+      "explanation": "The Supreme Court ruled that a cheque holder cannot unilaterally change the date on an expired cheque without the drawer's consent, and doing so invalidates the instrument for criminal prosecution under Section 138."
+    },
+    {
+      "id": "mcq-2026-12-09-04",
+      "articleId": "ca-2026-12-09-04",
+      "category": "Science & Tech",
+      "region": "National",
+      "examTag": "UPSC Prelims Objective MCQ",
+      "newsContext": "Telangana health officials stepped up surveillance in Jagtial district following Nipah virus cases.",
+      "question": "Consider the following statements regarding the Nipah virus:\n1. It is a zoonotic virus primarily hosted by fruit bats.\n2. Transmission can occur through direct contact with infected animals or contaminated food.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "correctIndex": 2,
+      "explanation": "Both statements are correct. Nipah virus is a zoonotic pathogen naturally carried by fruit bats of the Pteropus genus, and transmission occurs via direct contact with infected animals, bodily fluids, or contaminated food items."
+    },
+    {
+      "id": "mcq-2026-12-09-03",
+      "articleId": "ca-2026-12-09-03",
+      "category": "Defence & Security",
+      "region": "National",
+      "examTag": "APPSC / UPSC Prelims MCQ",
+      "newsContext": "The Missile Technology Start-up Village 'SRIJAN' was inaugurated during the Raksha Expo 2026.",
+      "question": "The Missile Technology Start-up Village 'SRIJAN', recently inaugurated to promote indigenous innovation in defence research, is located in which of the following cities?",
+      "options": [
+        "Bengaluru, Karnataka",
+        "Hyderabad, Telangana",
+        "Visakhapatnam, Andhra Pradesh",
+        "Pune, Maharashtra"
+      ],
+      "correctIndex": 1,
+      "explanation": "The SRIJAN Missile Technology Start-up Village was inaugurated in Hyderabad during the Invest Telangana Global Summit and Raksha Expo 2026 to foster indigenous innovation in missile tech."
+    },
+    {
+      "id": "mcq-2026-12-09-02",
+      "articleId": "ca-2026-12-09-02",
+      "category": "Economy & Banking",
+      "region": "National",
+      "examTag": "Banking / RBI Grade B Objective",
+      "newsContext": "RBI announced structural bond issuance proposals for commercial banks and new transparency norms for 2027.",
+      "question": "With reference to recent announcements by the Reserve Bank of India (RBI), consider the following:\n1. Commercial banks are proposed to be allowed to issue general-purpose bonds domestically.\n2. Draft loan interest rate disclosure norms for lenders are slated to take effect in 2027.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "correctIndex": 2,
+      "explanation": "Both statements are correct. RBI Governor announced proposals allowing banks to issue general-purpose bonds domestically, and new granular loan interest rate disclosure norms for banks and NBFCs are set to take effect in 2027."
+    },
+    {
+      "id": "mcq-2026-12-09-01",
+      "articleId": "ca-2026-12-09-01",
+      "category": "Defence & Security",
+      "region": "National",
+      "examTag": "UPSC Prelims Statement MCQ",
+      "newsContext": "IG Defence successfully tested the KAL long-range loitering munition in Pokhran with GPS-independent navigation.",
+      "question": "Consider the following statements regarding the KAL long-range loitering munition:\n1. It features an operational range of approximately 1,000 km.\n2. It relies entirely on standard GPS satellite constellations for targeting.\n3. It has secured international export interest from Oman.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "1 and 3 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "correctIndex": 1,
+      "explanation": "Statement 1 is correct: The KAL loitering munition has a 1,000 km range. Statement 2 is incorrect because the drone utilizes GPS-free, AI-powered autonomous navigation to resist electronic jamming. Statement 3 is correct: It has confirmed export agreements with Oman. Hence, options 1 and 3 are correct."
+    },
+    {
+      "id": "mcq-2026-12-09-06",
+      "articleId": "ca-2026-12-09-08",
+      "category": "AP State Affairs",
+      "region": "Andhra Pradesh",
+      "examTag": "APPSC Group 1 / UPSC MCQ",
+      "newsContext": "Andhra Pradesh Quantum Valley Initiative (December 2026)",
+      "question": "The 'Quantum Valley' initiative, scheduled to launch with an IBM computer in 2027 to boost deep-tech research, is associated with which state?",
+      "options": [
+        "Karnataka",
+        "Telangana",
+        "Andhra Pradesh",
+        "Tamil Nadu"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Quantum Valley initiative is being launched by Andhra Pradesh in collaboration with IBM, set for 2027 to establish the state as a major deep-tech and quantum research hub."
+    },
+    {
+      "id": "mcq-2026-12-09-05",
+      "articleId": "ca-2026-12-09-07",
+      "category": "Science & Tech",
+      "region": "National",
+      "examTag": "UPSC Prelims Science MCQ",
+      "newsContext": "Telangana Nipah Virus Alert (December 2026)",
+      "question": "Consider the following statements regarding the Nipah virus: 1. It is a bacterial infection primarily transmitted through contaminated municipal water supplies. 2. Fruit bats of the genus Pteropus serve as the natural reservoir host for the virus. Which of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "correctIndex": 1,
+      "explanation": "Statement 1 is incorrect because Nipah is a viral zoonosis, not a bacterial infection. Statement 2 is correct; fruit bats of the genus Pteropus are the primary natural reservoir host for the Nipah virus."
+    },
+    {
+      "id": "mcq-2026-12-09-04",
+      "articleId": "ca-2026-12-09-04",
+      "category": "Defence & Security",
+      "region": "National",
+      "examTag": "UPSC Prelims Defence MCQ",
+      "newsContext": "Inauguration of SRIJAN Missile Technology Start-up Village (December 2026)",
+      "question": "The Missile Technology Start-up Village 'SRIJAN', inaugurated by the Raksha Mantri to promote indigenous defence R&D, is located in which city?",
+      "options": [
+        "Bengaluru",
+        "Hyderabad",
+        "Visakhapatnam",
+        "Pune"
+      ],
+      "correctIndex": 1,
+      "explanation": "SRIJAN, the Missile Technology Start-up Village, was inaugurated in Hyderabad to foster private sector participation, indigenous innovation, and manufacturing in missile technology."
+    },
+    {
+      "id": "mcq-2026-12-09-03",
+      "articleId": "ca-2026-12-09-03",
+      "category": "Schemes & Welfare",
+      "region": "National",
+      "examTag": "UPSC Prelims Objective",
+      "newsContext": "Launch of 'Swasthya Sangam' Portal (December 2026)",
+      "question": "The 'Swasthya Sangam' digital system recently launched by the Union Health Ministry is designed for which of the following?",
+      "options": [
+        "Registration and regulation of Allied and Healthcare Professionals",
+        "Universal vaccination tracking for newborn infants",
+        "Real-time tracking of hospital bed availability during pandemics",
+        "Direct benefit transfer of pharmaceutical subsidies to senior citizens"
+      ],
+      "correctIndex": 0,
+      "explanation": "Swasthya Sangam is a digital system launched by Union Health Minister J.P. Nadda specifically for the registration and regulation of Allied and Healthcare Professionals under the National Commission for Allied and Healthcare Professions Act, 2021."
+    },
+    {
+      "id": "mcq-2026-12-09-02",
+      "articleId": "ca-2026-12-09-02",
+      "category": "Economy & Banking",
+      "region": "National",
+      "examTag": "Banking / UPSC Objective",
+      "newsContext": "RBI Monetary Policy and Regulatory Proposals (December 2026)",
+      "question": "With reference to recent RBI announcements in December 2026, consider the following: 1. Banks have been permitted to issue general-purpose bonds domestically. 2. The repo rate was adjusted following decisions by the Monetary Policy Committee (MPC). Which of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "correctIndex": 2,
+      "explanation": "Both statements are correct. RBI Governor Sanjay Malhotra proposed that banks issue general-purpose bonds domestically, and the MPC recently conducted a policy review adjusting the repo rate."
+    },
+    {
+      "id": "mcq-2026-12-09-01",
+      "articleId": "ca-2026-12-09-01",
+      "category": "Polity & Governance",
+      "region": "National",
+      "examTag": "UPSC Prelims Statement MCQ",
+      "newsContext": "Supreme Court Cheque Date Alteration Ruling (December 2026)",
+      "question": "Consider the following statements regarding negotiable instruments and property rights under Indian law: 1. A cheque holder has the implied statutory authority to alter the date on an expired cheque without drawer consent. 2. Under traditional Hindu law as clarified by the Supreme Court, a Hindu man without male descendants can deal with inherited ancestral property as his absolute property. Which of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "correctIndex": 1,
+      "explanation": "Statement 1 is incorrect because the Supreme Court recently ruled that a cheque holder cannot unilaterally change the date on an expired cheque without the drawer's consent. Statement 2 is correct; the Apex Court clarified that inherited property can become absolute property under specific conditions when no male descendants exist."
+    },
     {
       "id": "mcq-b1-2026-12-08-1",
       "region": "Andhra Pradesh",
@@ -1460,76 +2449,6 @@
       ],
       "answerIndex": 1,
       "explanation": "The Pentagon announced that it will permanently use the term 'Incorrect Targeting' instead of 'friendly fire' when allied or U.S. forces are mistakenly engaged by friendly units."
-    },
-    {
-      "id": "mcq-2026-12-07-1",
-      "category": "Economy & Banking",
-      "examTag": "RBI Grade B",
-      "question": "By how many basis points did the RBI raise the repo rate during its December 2026 MPC meeting?",
-      "options": [
-        "25 basis points",
-        "50 basis points",
-        "75 basis points",
-        "100 basis points"
-      ],
-      "answerIndex": 1,
-      "explanation": "The RBI Monetary Policy Committee hiked the repo rate by 50 basis points to 6% in December 2026 to combat retail inflation exceeding the upper tolerance limit."
-    },
-    {
-      "id": "mcq-2026-12-07-2",
-      "category": "Economy & Banking",
-      "examTag": "IBPS PO",
-      "question": "What is the revised FY27 GDP growth forecast for India announced by the RBI Governor?",
-      "options": [
-        "6.5%",
-        "7.1%",
-        "7.5%",
-        "7.9%"
-      ],
-      "answerIndex": 2,
-      "explanation": "The RBI raised its FY27 GDP growth forecast to 7.5% from 7.1%, supported by resilient private consumption and ongoing private sector capex recovery."
-    },
-    {
-      "id": "mcq-2026-12-07-3",
-      "category": "Government Schemes",
-      "examTag": "UPSC CSE",
-      "question": "Consider the following regarding the Pradhan Mantri Ujjwala Yojana (PMUY): 1. It provides clean cooking fuel transitions to households. 2. Beneficiaries represent nearly one-third of total LPG connections in India. Which of the statements is/are correct?",
-      "options": [
-        "1 only",
-        "2 only",
-        "Both 1 and 2",
-        "Neither 1 nor 2"
-      ],
-      "answerIndex": 2,
-      "explanation": "Both statements are correct. India has about 33.4 crore total LPG connections, out of which approximately 10.7 crore (roughly 32%) are beneficiaries of the PM-Ujjwala scheme."
-    },
-    {
-      "id": "mcq-2026-12-07-4",
-      "category": "Environment",
-      "examTag": "State PCS",
-      "question": "Which Indian state has introduced a financial incentive model paying farmers to keep native trees standing?",
-      "options": [
-        "Kerala",
-        "Meghalaya",
-        "Sikkim",
-        "Himachal Pradesh"
-      ],
-      "answerIndex": 1,
-      "explanation": "Meghalaya has implemented an innovative conservation scheme paying farmers to retain standing trees to combat soil degradation and boost soil health."
-    },
-    {
-      "id": "mcq-2026-12-07-5",
-      "category": "Science & Tech",
-      "examTag": "SSC CGL",
-      "question": "Paclitaxel, a complex chemotherapy drug originally sourced from Pacific yew tree bark, has recently been successfully synthesized using modified:",
-      "options": [
-        "Tobacco plants",
-        "Neem trees",
-        "Soybean crops",
-        "Mustard plants"
-      ],
-      "answerIndex": 0,
-      "explanation": "Researchers modified tobacco plants to synthesize paclitaxel, bypassing the severe supply limitations associated with extracting the drug from slow-growing Pacific yew trees."
     }
   ]
 }
