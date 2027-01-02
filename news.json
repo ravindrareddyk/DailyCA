@@ -1,6 +1,1228 @@
 {
-  "lastUpdated": "2027-01-01T09:26:32.511092+05:30",
+  "lastUpdated": "2027-01-02T09:07:28.176220+05:30",
   "articles": [
+    {
+      "id": "ca-2027-01-02-04",
+      "title": "U.S. Allies Urge Restraint Amid Escalating West Asia Conflict",
+      "title_te": "పశ్చిమాసియా ఘర్షణల నేపథ్యంలో సంయమనం పాటించాలని అమెరికా మిత్రదేశాల విజ్ఞప్తి",
+      "title_hi": "पश्चिम एशिया संघर्ष के बीच अमेरिका के सहयोगियों ने संयम बरतने की अपील की",
+      "region": "International",
+      "category": "International Relations",
+      "gsPaper": "Prelims CA (30M) · Mains Paper-II (International Relations)",
+      "exams": [
+        "APPSC Group-I",
+        "APPSC Group-II",
+        "UPSC"
+      ],
+      "date": "2027-01-02",
+      "sourceName": "The Hindu International",
+      "sourceUrl": "https://www.thehindu.com/news/international/us-allies-urged-restraint-before-strikes-on-iran/article71882521.ece",
+      "whyInNews": "Key U.S. allies, including Saudi Arabia and British Prime Minister Andy Burnham, urged restraint and discussed West Asia conflict management ahead of renewed strikes on Iran.",
+      "whyInNews_te": "ఇరాన్‌పై దాడులకు ముందు సౌదీ అరేబియా మరియు బ్రిటన్ ప్రధాన మంత్రి ఆండీ బర్హామ్ వంటి కీలక అమెరికా మిత్రదేశాలు సంయమనం పాటించాలని విజ్ఞప్తి చేశాయి.",
+      "whyInNews_hi": "सउदी अरब और ब्रिटिश प्रधानमंत्री आंदी बर्नहम सहित प्रमुख अमेरिकी सहयोगियों ने ईरान पर हमलों से पहले संयम बरतने का आग्रह किया।",
+      "summary": "Following diplomatic engagements, international leaders including British Prime Minister Andy Burnham and representatives from Saudi Arabia urged restraint to prevent a wider regional conflagration in West Asia.",
+      "summary_te": "పశ్చిమాసియాలో ప్రాంతీయ యుద్ధాన్ని నివారించడానికి బ్రిటిష్ ప్రధాని ఆండీ బర్హామ్ మరియు సౌదీ అరేబియా సహా పలు దేశాలు సంయమనం పాటించాలని కోరాయి.",
+      "summary_hi": "पश्चिम एशिया में व्यापक संघर्ष को रोकने के लिए ब्रिटिश प्रधानमंत्री आंदी बर्नहम और सउदी अरब सहित कई अंतरराष्ट्रीय नेताओं ने संयम बरतने का आग्रह किया।",
+      "detailedPoints": [
+        "British Prime Minister Andy Burnham spoke with U.S. President Donald Trump to discuss West Asia tensions.",
+        "Regional partners such as ==Saudi Arabia== urged restraint to prevent a full-scale regional war.",
+        "International diplomatic efforts sought to de-escalate hostilities before military actions commenced.",
+        "The appeals highlight deep global concerns regarding energy supply disruptions and geopolitical instability."
+      ],
+      "detailedPoints_te": [
+        "బ్రిటన్ ప్రధాని ఆండీ బర్హామ్ అమెరికా అధ్యక్షుడు డొనాల్డ్ ట్రంప్‌తో మాట్లాడి పశ్చిమాసియా ఉద్రిక్తతలపై చర్చించారు.",
+        "ప్రాంతీయ యుద్ధాన్ని నివారించడానికి ==సౌదీ అరేబియా== వంటి దేశాలు సంయమనం పాటించాలని కోరాయి.",
+        "సైనిక చర్యలు ప్రారంభం కాకముందే దౌత్యపరమైన ప్రయత్నాలు జరిగాయి.",
+        "ఈ విజ్ఞప్తులు ఇంధన సరఫరా అంతరాయాలు మరియు ప్రాంతీయ అస్థిరతపై ప్రపంచ ఆందోళనలను ప్రతిబింబిస్తాయి."
+      ],
+      "detailedPoints_hi": [
+        "ब्रिटिश प्रधानमंत्री आंदी बर्नहम ने अमेरिकी राष्ट्रपति डोनाल्ड ट्रम्प से बात कर पश्चिम एशिया के तनाव पर चर्चा की।",
+        "==सउदी अरब== सहित क्षेत्रीय साझेदारों ने पूर्ण क्षेत्रीय युद्ध को रोकने के लिए संयम बरतने का आग्रह किया।",
+        "सैन्य कार्रवाई शुरू होने से पहले कूटनीतिक स्तर पर तनाव कम करने के प्रयास किए गए।",
+        "यह अपीलें ऊर्जा आपूर्ति में व्यवधान और भू-राजनीतिक अस्थिरता पर वैश्विक चिंताओं को उजागर करती हैं।"
+      ],
+      "prelimsPointers": [
+        "Key British leader urging restraint: ==Prime Minister Andy Burnham==",
+        "Regional ally advocating diplomatic caution: ==Saudi Arabia==",
+        "Primary geographical theatre of concern: ==West Asia==",
+        "Core objective of international appeals: ==Preventing broader regional conflagration=="
+      ],
+      "prelimsPointers_te": [
+        "సంయమనం పాటించాలని కోరిన బ్రిటన్ నేత: ==ప్రధాని ఆండీ బర్హామ్==",
+        "దౌత్యపరమైన జాగ్రత్తను కోరిన ప్రాంతీయ మిత్రదేశం: ==సౌదీ అరేబియా==",
+        "ఆందోళనకు గురి చేస్తున్న ప్రధాన భౌగోళిక ప్రాంతం: ==పశ్చిమాసియా==",
+        "అంతర్జాతీయ విజ్ఞప్తుల ప్రధాన లక్ష్యం: ==ప్రాంతీయ యుద్ధాన్ని నివారించడం=="
+      ],
+      "prelimsPointers_hi": [
+        "संयम का आग्रह करने वाले ब्रिटिश नेता: ==प्रधानमंत्री आंदी बर्नहम==",
+        "कूटनीतिक सावधानी की वकालत करने वाला क्षेत्रीय सहयोगी: ==सउदी अरब==",
+        "मुख्य चिंता का भौगोलिक क्षेत्र: ==पश्चिम एशिया==",
+        "अंतरराष्ट्रीय अपीलों का मुख्य उद्देश्य: ==व्यापक क्षेत्रीय संघर्ष को रोकना=="
+      ],
+      "mainsAngle": "Multilateral diplomacy and coalition management in West Asia underscore the delicate balance between sovereign security actions and collective global economic stability.",
+      "mainsAngle_te": "పశ్చిమాసియాలో బహుపాక్షిక దౌత్యం మరియు కూటమి నిర్వహణ దేశాల భద్రత మరియు ప్రపంచ ఆర్థిక స్థిరత్వం మధ్య సమతుల్యతను సూచిస్తాయి.",
+      "mainsAngle_hi": "पश्चिम एशिया में बहुपक्षीय कूटनीति संप्रभु सुरक्षा और वैश्विक आर्थिक स्थिरता के बीच नाजुक संतुलन को रेखांकित करती है।",
+      "mainsQuestion": "Evaluate the role of international diplomacy and allied interventions in managing crisis escalations in West Asia.",
+      "examTrap": "Note that even close allies like Saudi Arabia and Britain urged restraint, reflecting widespread international apprehension.",
+      "examTrap_te": "సౌదీ అరేబియా మరియు బ్రిటన్ వంటి సన్నిహిత మిత్రదేశాలు కూడా సంయమనం పాటించాలని కోరాయని గమనించండి.",
+      "examTrap_hi": "ध्यान दें कि सउदी अरब और ब्रिटेन जैसे करीबी सहयोगियों ने भी संयम बरतने का आग्रह किया था।",
+      "keyTerms": [
+        "West Asia Diplomacy",
+        "Andy Burnham",
+        "Saudi Arabia Restraint",
+        "Global Coalition"
+      ]
+    },
+    {
+      "id": "ca-2027-01-02-03",
+      "title": "U.S. Prepares for Potential Second Round of Strikes in Cuba",
+      "title_te": "క్యూబాపై రెండవ విడత దాడులకు అమెరికా సన్నాహాలు",
+      "title_hi": "अमेरिका ने क्यूबा में संभावित दूसरे दौर के हमलों की तैयारी की",
+      "region": "International",
+      "category": "International Relations",
+      "gsPaper": "Prelims CA (30M) · Mains Paper-II (International Relations)",
+      "exams": [
+        "APPSC Group-I",
+        "APPSC Group-II",
+        "UPSC"
+      ],
+      "date": "2027-01-02",
+      "sourceName": "The Hindu International",
+      "sourceUrl": "https://www.thehindu.com/news/international/us-prepares-for-possible-second-round-of-strikes-in-cuba-wsj-reports/article71881530.ece",
+      "whyInNews": "The Pentagon is moving offensive military equipment into place for potential second-round strikes in Cuba, according to reports published on January 2, 2027.",
+      "whyInNews_te": "==జనవరి 2, 2027==న వెలువడిన నివేదికల ప్రకారం, క్యూబాపై సంభావ్య దాడుల కోసం పెంటగాన్ దాడికి సంబంధించిన సైనిక పరికరాలను మోహరిస్తోంది.",
+      "whyInNews_hi": "==2 जनवरी 2027== को प्रकाशित रिपोर्टों के अनुसार, पेंटागन क्यूबा में संभावित दूसरे दौर के हमलों के लिए सैन्य उपकरणों को तैनात कर रहा है।",
+      "summary": "Following earlier military actions targeting drone and missile test sites, the Pentagon is reportedly positioning offensive military hardware for a potential second round of strikes in Cuba under U.S. President Donald Trump's directives.",
+      "summary_te": "డ్రోన్ మరియు క్షిపణి పరీక్షా కేంద్రాలను లక్ష్యంగా చేసుకుని చేసిన దాడుల తరువాత, పెంటగాన్ క్యూబాలో మరో విడత దాడుల కోసం సైనిక పరికరాలను సిద్ధం చేస్తోంది.",
+      "summary_hi": "ड्रोन और मिसाइल परीक्षण स्थलों को निशाना बनाने के बाद, पेंटागन ने क्यूबा में संभावित हमलों के लिए सैन्य उपकरणों को स्थानांतरित करना शुरू कर दिया है।",
+      "detailedPoints": [
+        "The Pentagon is moving ==offensive military equipment== into position for potential strikes in Cuba.",
+        "The action follows earlier U.S. airstrikes aimed at eliminating Cuba's alleged offensive ==drone and missile programs==.",
+        "Cuban authorities maintain that drones built at the bombed military site were strictly for ==defensive purposes==.",
+        "The developments signal heightened strategic tensions in the Caribbean basin under U.S. President Donald Trump."
+      ],
+      "detailedPoints_te": [
+        "క్యూబాలో సంభావ్య దాడుల కోసం పెంటగాన్ ==దాడికి సంబంధించిన సైనిక పరికరాలను== మోహరిస్తోంది.",
+        "క్యూబా యొక్క ==డ్రోన్ మరియు క్షిపణి కార్యక్రమాలను== అణచివేయడమే లక్ష్యంగా గతంలో దాడులు జరిగాయి.",
+        "బాంబు దాడికి గురైన సైనిక కేంద్రంలో తయారైన డ్రోన్లు కేవలం ==రక్షణ ప్రయోజనాల కోసమే==నని క్యూబా స్పష్టం చేసింది.",
+        "ఈ పరిణామాలు కరీబియన్ ప్రాంతంలో ఉద్రిక్తతలు పెరుగుతున్నట్లు సూచిస్తున్నాయి."
+      ],
+      "detailedPoints_hi": [
+        "पेंटागन क्यूबा में संभावित हमलों के लिए ==आक्रामक सैन्य उपकरणों== को तैनात कर रहा है।",
+        "यह कदम क्यूबा के कथित ==ड्रोन और मिसाइल कार्यक्रमों== को समाप्त करने के उद्देश्य से उठाए गए पिछले कदमों के बाद उठाया गया है।",
+        "क्यूबा के अधिकारियों का कहना है कि बमबारी वाले सैन्य स्थल पर बनाए गए ड्रोन कड़ाई से ==रक्षा उद्देश्यों== के लिए थे।",
+        "ये घटनाक्रम कैरेबियन क्षेत्र में बढ़ते रणनीतिक तनाव को दर्शाते हैं।"
+      ],
+      "prelimsPointers": [
+        "Agency moving military equipment: ==The Pentagon (United States)==",
+        "Target nation under scrutiny: ==Cuba==",
+        "Alleged focus of initial U.S. strikes: ==Offensive drone and missile programs==",
+        "Stance of Cuban government: ==Drones built at site were strictly for defense=="
+      ],
+      "prelimsPointers_te": [
+        "సైనిక పరికరాలను మోహరిస్తున్న సంస్థ: ==పెంటగాన్ (అమెరికా)==",
+        "లక్ష్యంగా ఉన్న దేశం: ==క్యూబా==",
+        "అమెరికా దాడుల ప్రధాన ఉద్దేశం: ==డ్రోన్ మరియు క్షిపణి కార్యక్రమాల అణచివేత==",
+        "క్యూబా ప్రభుత్వ వాదన: ==డ్రోన్లు కేవలం రక్షణ ప్రయోజనాల కోసమే=="
+      ],
+      "prelimsPointers_hi": [
+        "सैन्य उपकरणों को तैनात करने वाली एजेंसी: ==पेंटागन (अमेरिका)==",
+        "लक्षित देश: ==क्यूबा==",
+        "अमेरिकी हमलों का उद्देश्य: ==ड्रोन और मिसाइल कार्यक्रमों को समाप्त करना==",
+        "क्यूबा का पक्ष: ==बनाए गए ड्रोन केवल रक्षा उद्देश्यों के लिए थे=="
+      ],
+      "mainsAngle": "U.S. policy toward Latin America and the Caribbean, particularly regarding sovereign states like Cuba, involves historical geopolitical friction and complex international law dimensions concerning state sovereignty and pre-emptive actions.",
+      "mainsAngle_te": "లాటిన్ అమెరికా మరియు కరీబియన్ పట్ల అమెరికా విధానం, ముఖ్యంగా క్యూబా వంటి सार्वभौम దేశాల విషయంలో, చారిత్రక దౌత్య ఘర్షణలను కలిగి ఉంది.",
+      "mainsAngle_hi": "लैटिन अमेरिका और कैरेबियन के प्रति अमेरिकी नीति में ऐतिहासिक भू-राजनीतिक तनाव और संप्रभुता से जुड़े अंतर्राष्ट्रीय कानून के आयाम शामिल हैं।",
+      "mainsQuestion": "Discuss the geopolitical implications of renewed U.S. military postures in the Caribbean and examine the principles of state sovereignty under international law.",
+      "examTrap": "Remember that Cuba officially stated that its drone manufacturing at the targeted site was strictly for defensive purposes, contrasting with U.S. assessments.",
+      "examTrap_te": "బాంబు దాడికి గురైన కేంద్రంలో తయారైన డ్రోన్లు కేవలం రక్షణ కోసమేనని క్యూబా వాదించిందని గుర్తుంచుకోండి.",
+      "examTrap_hi": "याद रखें कि क्यूबा ने आधिकारिक तौर पर कहा था कि उसके द्वारा बनाए गए ड्रोन केवल रक्षा उद्देश्यों के लिए थे।",
+      "keyTerms": [
+        "U.S.-Cuba Tensions",
+        "Pentagon Deployment",
+        "Defensive Drones",
+        "Caribbean Geopolitics"
+      ]
+    },
+    {
+      "id": "ca-2027-01-02-02",
+      "title": "Clashes in Bangladesh Leave Six Dead Amid Crackdown on Awami League",
+      "title_te": "బంగ్లాదేశ్‌లో అవామీ లీగ్ అణచివేత మరియు భద్రతా బలగాల ఘర్షణలో ఆరుగురు మృతి",
+      "title_hi": "बांग्लादेश में अवामी लीग पर कार्रवाई और हिंसक झड़पों में छह लोगों की मौत",
+      "region": "International",
+      "category": "International Relations",
+      "gsPaper": "Prelims CA (30M) · Mains Paper-II (International Relations)",
+      "exams": [
+        "APPSC Group-I",
+        "APPSC Group-II",
+        "UPSC"
+      ],
+      "date": "2027-01-02",
+      "sourceName": "The Hindu International",
+      "sourceUrl": "https://www.thehindu.com/news/international/six-killed-20-injured-in-clashes-between-awami-league-activists-security-forces-in-bangladesh/article71881671.ece",
+      "whyInNews": "Six people were killed and 20 others injured in violent clashes between security forces and activists of the banned Awami League in Bangladesh on January 2, 2027.",
+      "whyInNews_te": "==జనవరి 2, 2027==న బంగ్లాదేశ్‌లో భద్రతా బలగాలకు మరియు నిషేధిత అవామీ లీగ్ కార్యకర్తలకు మధ్య జరిగిన హింసలో ఆరుగురు మరణించగా, 20 మంది గాయపడ్డారు.",
+      "whyInNews_hi": "==2 जनवरी 2027== को बांग्लादेश में सुरक्षा बलों और प्रतिबंधित अवामी लीग के कार्यकर्ताओं के बीच हुई हिंसक झड़पों में छह लोगों की मौत हो गई और 20 अन्य घायल हो गए।",
+      "summary": "Authorities in Bangladesh intensified a severe crackdown against the banned ==Awami League==, resulting in deadly clashes that left six dead and twenty injured on ==January 2, 2027==.",
+      "summary_te": "నిషేధిత అవామీ లీగ్‌పై బంగ్లాదేశ్ అధికారులు అణచివేతను తీవ్రతరం చేయడంతో జరిగిన ఘర్షణల్లో ==ఆరుగురు వ్యక్తులు== ప్రాణాలు కోల్పోయారు.",
+      "summary_hi": "बांग्लादेश के अधिकारियों ने प्रतिबंधित ==अवामी लीग== के खिलाफ अपनी कार्रवाई तेज कर दी है, जिसके चलते हुई हिंसक झड़पों में ==छह लोगों== की जान चली गई।",
+      "detailedPoints": [
+        "Clashes broke out as security forces cracked down on activists belonging to the banned ==Awami League==.",
+        "The violence resulted in ==6 deaths== and left at least ==20 individuals injured== across the country.",
+        "Activities of the Awami League remain officially banned by the interim authorities in Bangladesh.",
+        "The incident highlights the ongoing political instability and law-and-order challenges in India's eastern neighborhood."
+      ],
+      "detailedPoints_te": [
+        "నిషేధిత ==అవామీ లీగ్== కార్యకర్తలపై భద్రతా బలగాలు చర్యలు తీసుకోవడంతో హింసాత్మక ఘర్షణలు చెలరేగాయి.",
+        "ఈ ఘర్షణల కారణంగా ==ఆరుగురు మృతి== చెందగా, కనీసం ==20 మంది గాయపడ్డారు==.",
+        "బంగ్లాదేశ్‌లో అవామీ లీగ్ కార్యకలాపాలపై అధికారులు అధికారికంగా నిషేధం కొనసాగిస్తున్నారు.",
+        "ఈ పరిణామం భారతదేశ తూర్పు పొరుగు దేశంలో నెలకొన్న రాజకీయ అస్థిరతను సూచిస్తుంది."
+      ],
+      "detailedPoints_hi": [
+        "प्रतिबंधित ==अवामी लीग== के कार्यकर्ताओं के खिलाफ सुरक्षा बलों की कार्रवाई के दौरान हिंसक झड़पें हुईं।",
+        "इस हिंसा में ==6 लोगों की मौत== हो गई और कम से कम ==20 लोग घायल== हो गए।",
+        "बांग्लादेश में अधिकारियों द्वारा अवामी लीग की गतिविधियों पर आधिकारिक रूप से प्रतिबंध जारी है।",
+        "यह घटना भारत के पूर्वी पड़ोसी देश में चल रही राजनीतिक अस्थिरता और कानून-व्यवस्था की चुनौतियों को उजागर करती है।"
+      ],
+      "prelimsPointers": [
+        "Date of violent clashes in Bangladesh: ==January 2, 2027==",
+        "Number of casualties reported: ==6 dead and 20 injured==",
+        "Political entity facing state crackdown: ==Awami League==",
+        "Geographical region: ==Bangladesh (Eastern Neighbor of India)=="
+      ],
+      "prelimsPointers_te": [
+        "బంగ్లాదేశ్‌లో హింసాత్మక ఘర్షణలు జరిగిన తేదీ: ==జనవరి 2, 2027==",
+        "మరణాల సంఖ్య: ==6 మంది మృతి మరియు 20 మంది గాయం==",
+        "ప్రభుత్వ చర్యలను ఎదుర్కొంటున్న రాజకీయ పార్టీ: ==అవామీ లీగ్==",
+        "భౌగోళిక ప్రాంతం: ==బంగ్లాదేశ్ (భారతదేశ తూర్పు పొరుగు దేశం)=="
+      ],
+      "prelimsPointers_hi": [
+        "बांग्लादेश में हिंसक झड़पों की तिथि: ==2 जनवरी 2027==",
+        "हताहतों की संख्या: ==6 की मौत और 20 घायल==",
+        "सरकारी कार्रवाई का सामना कर रही राजनीतिक पार्टी: ==अवामी लीग==",
+        "भौगोलिक क्षेत्र: ==बांग्लादेश (भारत का पूर्वी पड़ोसी)=="
+      ],
+      "mainsAngle": "Political transitions and instability in immediate South Asian neighbors have direct implications for India's national security, border management, and refugee influx. India maintains a pragmatic diplomatic stance, balancing democratic principles with regional stability.",
+      "mainsAngle_te": "దక్షిణాసియా పొరుగు దేశాలలో రాజకీయ పరిణామాలు మరియు అస్థిరత భారతదేశ జాతీయ భద్రత, సరిహద్దు నిర్వహణపై ప్రత్యక్ష ప్రభావాన్ని చూపుతాయి. భారతదేశం దౌత్యపరమైన సమతుల్యతను పాటిస్తుంది.",
+      "mainsAngle_hi": "दक्षिण एशियाई पड़ोसियों में राजनीतिक परिवर्तन और अस्थिरता भारत की राष्ट्रीय सुरक्षा और सीमा प्रबंधन को सीधे प्रभावित करते हैं। भारत क्षेत्रीय स्थिरता बनाए रखते हुए व्यावहारिक दृष्टिकोण अपनाता है।",
+      "mainsQuestion": "Examine the implications of ongoing political turmoil in Bangladesh for India's regional security and strategic interests in South Asia.",
+      "examTrap": "Aspirants must note that the Awami League's activities are currently banned in Bangladesh, setting off intense security crackdowns.",
+      "examTrap_te": "అవామీ లీగ్ కార్యకలాపాలు బంగ్లాదేశ్‌లో ప్రస్తుతం నిషేధించబడ్డాయని అభ్యర్థులు గమనించాలి.",
+      "examTrap_hi": "अभ्यर्थियों को ध्यान रखना चाहिए कि बांग्लादेश में अवामी लीग की गतिविधियों पर वर्तमान में प्रतिबंध लगा हुआ है।",
+      "keyTerms": [
+        "Bangladesh Unrest",
+        "Awami League Ban",
+        "Security Crackdown",
+        "South Asian Geopolitics"
+      ]
+    },
+    {
+      "id": "ca-2027-01-02-01",
+      "title": "U.S. and Israel Launch Joint Military Strikes on Iran",
+      "title_te": "అమెరికా మరియు ఇజ్రాయెల్ దేశాలు ఇరాన్‌పై సంయుక్త సైనిక దాడిని ప్రారంభించాయి",
+      "title_hi": "अमेरिका और इज़राइल ने ईरान पर संयुक्त सैन्य हमले शुरू किए",
+      "region": "International",
+      "category": "International Relations",
+      "gsPaper": "Prelims CA (30M) · Mains Paper-II (International Relations)",
+      "exams": [
+        "APPSC Group-I",
+        "APPSC Group-II",
+        "UPSC"
+      ],
+      "date": "2027-01-02",
+      "sourceName": "The Hindu International",
+      "sourceUrl": "https://www.thehindu.com/news/international/us-america-trump-israel-strikes-on-iran-on-january-2-2027-toll-updates/article71881679.ece",
+      "whyInNews": "U.S. President Donald Trump announced that the U.S. and Israel launched missile, aerial, and drone attacks on Iran on January 2, 2027, following the conclusion that diplomacy had run its course.",
+      "whyInNews_te": "రాచతంత్ర చర్చలు విఫలమవడంతో ==జనవరి 2, 2027==న ఇరాన్‌పై అమెరికా, ఇజ్రాయెల్ క్షిపణి, వైమానిక మరియు డ్రోన్ దాడులను ప్రారంభించినట్లు అమెరికా అధ్యక్షుడు డొనాల్డ్ ట్రంప్ ప్రకటించారు.",
+      "whyInNews_hi": "राजनयिक प्रयासों के विफल होने के बाद अमेरिकी राष्ट्रपति डोनाल्ड ट्रम्प ने घोषणा की कि अमेरिका और इज़राइल ने ==2 जनवरी 2027== को ईरान पर मिसाइल, हवाई और ड्रोन हमले शुरू किए हैं।",
+      "summary": "The U.S. and Israel launched a renewed military campaign against Iran on ==January 2, 2027==, targeting nuclear capacities and seeking long-term strategic changes. The strikes triggered immediate retaliatory warnings from Iranian guards and forced residents in Tel Aviv underground.",
+      "summary_te": "==జనవరి 2, 2027==న అమెరికా మరియు ఇజ్రాయెల్ ఇరాన్‌పై అణు సామర్థ్యాలను లక్ష్యంగా చేసుకుని దాడులు నిర్వహించాయి. ఈ దాడులు టెహ్రాన్ మరియు టెల్ అవీవ్‌లలో తీవ్ర ఉద్రిక్తతలకు దారితీశాయి.",
+      "summary_hi": "अमेरिका और इज़राइल ने ==2 जनवरी 2027== को ईरान के परमाणु क्षमताओं को निशाना बनाते हुए नए सैन्य अभियान शुरू किए। इन हमलों से तेहरान और तेल अवीव में भारी तनाव पैदा हो गया है।",
+      "detailedPoints": [
+        "President Donald Trump confirmed that the U.S. and Israel conducted synchronized ==missile, aerial, and drone attacks== on Iran.",
+        "Israeli officials stated that the military campaign specifically targets ==Iran's nuclear capacity== and aims for long-term geopolitical change.",
+        "Incoming retaliatory missile fire forced residents and partygoers in ==Tel Aviv== to seek shelter underground in car parks.",
+        "The renewed offensive has triggered a fresh domestic political clash with the ==Democratic Congress== in the United States."
+      ],
+      "detailedPoints_te": [
+        "అమెరికా మరియు ఇజ్రాయెల్ దేశాలు ఇరాన్‌పై ==క్షిపణి, వైమానిక మరియు డ్రోన్ దాడులను== సంయుక్తంగా నిర్వహించినట్లు అధ్యక్షుడు డొనాల్డ్ ట్రంప్ ధృవీకరించారు.",
+        "ఈ సైనిక దాడి ప్రత్యేకంగా ==ఇరాన్ అణు సామర్థ్యాన్ని== లక్ష్యంగా చేసుకుందని ఇజ్రాయెల్ అధికారులు తెలిపారు.",
+        "ప్రతీకారంగా ఇరాన్ ప్రయోగించిన క్షిపణుల కారణంగా ==టెల్ అవీవ్== నగర ప్రజలు భూగర్భ ఆశ్రయాలకు వెళ్లవలసి వచ్చింది.",
+        "ఈ సరికొత్త దాడి అమెరికాలోని ==డెమోక్రటిక్ కాంగ్రెస్==తో రాజకీయ ఘర్షణకు దారితీసింది."
+      ],
+      "detailedPoints_hi": [
+        "अमेरिकी राष्ट्रपति डोनाल्ड ट्रम्प ने पुष्टि की कि अमेरिका और इज़राइल ने ईरान पर समन्वित ==मिसाइल, हवाई और ड्रोन हमले== किए हैं।",
+        "इज़राइली अधिकारियों ने कहा कि इस अभियान का मुख्य उद्देश्य ==ईरान की परमाणु क्षमता== को नष्ट करना है।",
+        "ईरान की ओर से दागी गई मिसाइलों के कारण ==तेल अवीव== के नागरिकों को भूमिगत आश्रयों में शरण लेनी पड़ी।",
+        "इस नए सैन्य अभियान ने अमेरिकी ==डेमोक्रेटिक कांग्रेस== के साथ राजनीतिक विवाद को फिर से हवा दे दी है।"
+      ],
+      "prelimsPointers": [
+        "Date of renewed U.S.-Israel strikes on Iran: ==January 2, 2027==",
+        "Target of the joint military campaign: ==Iran's nuclear capacity and military infrastructure==",
+        "Region severely affected by retaliatory sirens and underground sheltering: ==Tel Aviv, Israel==",
+        "Primary diplomatic breakdown acknowledged by: ==U.S. Administration under Donald Trump=="
+      ],
+      "prelimsPointers_te": [
+        "ఇరాన్‌పై అమెరికా-ఇజ్రాయెల్ దాడులు జరిగిన తేదీ: ==జనవరి 2, 2027==",
+        "సంయుక్త సైనిక చర్య యొక్క ప్రధాన లక్ష్యం: ==ఇరాన్ అణు సామర్థ్యం మరియు సైనిక స్థావరాలు==",
+        "ప్రతీకార దాడుల వల్ల భూగర్భ ఆశ్రయాలకు వెళ్లవలసి వచ్చిన ప్రాంతం: ==టెల్ అవీవ్, ఇజ్రాయెల్==",
+        "చర్చలు విఫలమైనట్లు ప్రకటించిన దేశాధ్యక్షుడు: ==అమెరికా అధ్యక్షుడు డొనాల్డ్ ట్రంప్=="
+      ],
+      "prelimsPointers_hi": [
+        "ईरान पर अमेरिका-इज़राइल हमलों की तिथि: ==2 जनवरी 2027==",
+        "संयुक्त सैन्य अभियान का लक्ष्य: ==ईरान की परमाणु क्षमता और सैन्य ढांचा==",
+        "प्रतिकूलीय हमलों से प्रभावित प्रमुख शहर: ==तेल अवीव, इज़राइल==",
+        "कूटनीति की विफलता की घोषणा करने वाले नेता: ==अमेरिकी राष्ट्रपति डोनाल्ड ट्रम्प=="
+      ],
+      "mainsAngle": "The escalation of military conflict in West Asia poses serious challenges to global energy security, international maritime trade through the Strait of Hormuz, and diplomatic multilateralism. For APPSC aspirants, analyzing the geopolitical realignment in West Asia highlights the limits of economic sanctions and the fragility of regional peace architectures.",
+      "mainsAngle_te": "పశ్చిమాసియాలో పెరుగుతున్న సైనిక ఘర్షణలు ప్రపంచ ఇంధన భద్రతకు మరియు హోర్ముజ్ జలసంధి ద్వారా జరిగే సముద్ర వాణిజ్యానికి తీవ్ర సవాళ్లను విసురుతున్నాయి. ఈ పరిణామాలు అంతర్జాతీయ సంబంధాలలో దౌత్యపరమైన పరిమితులను ఎత్తిచూపుతాయి.",
+      "mainsAngle_hi": "पश्चिम एशिया में सैन्य संघर्ष का बढ़ना वैश्विक ऊर्जा सुरक्षा और होर्मुज जलडमरूमध्य के माध्यम से होने वाले समुद्री व्यापार के लिए गंभीर चुनौतियां पैदा करता है। यह भू-राजनीतिक अस्थिरता और कूटनीति की सीमाओं को रेखांकित करता है।",
+      "mainsQuestion": "Analyze the geopolitical implications of the renewed U.S.-Israel military strikes on Iran and discuss its ramifications on global energy security and West Asian stability.",
+      "examTrap": "Do not confuse the military strikes as being solely conventional; Israeli leadership explicitly stated that neutralizing Iran's nuclear capability is a primary long-term objective.",
+      "examTrap_te": "ఈ దాడులను కేవలం సాధారణ దాడులుగా మాత్రమే భావించవద్దు; ఇరాన్ అణు సామర్థ్యాన్ని దెబ్బతీయడం దీని ప్రధాన లక్ష్యమని ఇజ్రాయెల్ స్పష్టం చేసింది.",
+      "examTrap_hi": "इन सैन्य हमलों को केवल पारंपरिक संघर्ष न समझें; इज़राइली नेतृत्व ने स्पष्ट किया है कि ईरान की परमाणु क्षमता को नष्ट करना इसका मुख्य दीर्घकालिक लक्ष्य है।",
+      "keyTerms": [
+        "U.S.-Israel Strikes",
+        "Iran Nuclear Program",
+        "West Asian Crisis",
+        "Tel Aviv Shelters",
+        "Donald Trump"
+      ]
+    },
+    {
+      "id": "ca-2027-01-02-08",
+      "title": "UIDAI extends free email update facility through Aadhaar app till December 2027",
+      "title_te": "ఆధార్ యాప్ ద్వారా ఉచిత ఈమెయిల్ అప్‌డేట్ సదుపాయాన్ని ==డిసెంబర్ 2027== వరకు పొడిగించిన UIDAI",
+      "title_hi": "UIDAI ने आधार ऐप के माध्यम से मुफ्त ईमेल अपडेट सुविधा ==दिसंबर 2027== तक बढ़ाई",
+      "region": "National",
+      "category": "Polity & Governance",
+      "gsPaper": "Prelims CA (30M) · Mains Paper-II (Digital Governance)",
+      "exams": [
+        "APPSC Group-I",
+        "APPSC Group-II",
+        "UPSC"
+      ],
+      "date": "2026-12-31",
+      "sourceName": "www.pib.gov.in",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5VOC1GNlM2QnNZOXp6Q01YakdYZFM0Qmw2bVpIbC1paFNBczlJYWNCSldlY3EyRzBkTUdueXNsZkZMaTI2MlBNLUdzYUJxMW5GcjlCZjhnVmJNdTdMYkg3d2ctNlZ3UC1HZ3cw?oc=5",
+      "whyInNews": "The Unique Identification Authority of India (UIDAI) has extended the waiver of charges for updating email addresses through the Aadhaar mobile app until December 31, 2027.",
+      "whyInNews_te": "ఆధార్ మొబైల్ యాప్ ద్వారా ఈమెయిల్ చిరునామాలను అప్‌డేట్ చేయడానికి రుసుము మినహాయింపును ==డిసెంబర్ 31, 2027== వరకు UIDAI పొడిగించింది.",
+      "whyInNews_hi": "भारतीय विशिष्ट पहचान प्राधिकरण (UIDAI) ने आधार मोबाइल ऐप के माध्यम से ईमेल पते को अपडेट करने के लिए शुल्क की छूट को ==31 दिसंबर 2027== तक बढ़ा दिया है।",
+      "summary": "UIDAI has extended the free facility for updating email addresses via the ==Aadhaar mobile app== until ==December 31, 2027==. This citizen-centric measure encourages digital updates without incurring service charges.",
+      "summary_te": "==ఆధార్ మొబైల్ యాప్== ద్వారా ఈమెయిల్ చిరునామాలను అప్‌డేట్ చేసే ఉచిత సదుపాయాన్ని ==డిసెంబర్ 31, 2027== వరకు UIDAI పొడిగించింది.",
+      "summary_hi": "UIDAI ने ==आधार मोबाइल ऐप== के माध्यम से ईमेल पते को अपडेट करने की मुफ्त सुविधा को ==31 दिसंबर 2027== तक बढ़ा दिया है।",
+      "detailedPoints": [
+        "UIDAI extended the fee waiver for email updates through the Aadhaar app till ==December 31, 2027==.",
+        "The facility allows residents to link or update their email addresses free of cost.",
+        "It aims to promote digital self-service and enhance data accuracy in the Aadhaar database.",
+        "UIDAI operates as a statutory authority under the ==Ministry of Electronics and Information Technology (MeitY)==."
+      ],
+      "detailedPoints_te": [
+        "ఆధార్ యాప్ ద్వారా ఈమెయిల్ అప్‌డేట్‌ల రుసుము మినహాయింపును ==డిసెంబర్ 31, 2027== వరకు UIDAI పొడిగించింది.",
+        "నివాసితులు తమ ఈమెయిల్ చిరునామాలను ఉచితంగా లింక్ చేయడానికి లేదా అప్‌డేట్ చేయడానికి ఈ సదుపాయం అనుమతిస్తుంది.",
+        "ఆధార్ డేటాబేస్‌లో డేటా కచ్చితత్వాన్ని పెంచడం దీని లక్ష్యం.",
+        "==ఎలక్ట్రానిక్స్ మరియు ఇన్ఫర్మేషన్ టెక్నాలజీ మంత్రిత్వ శాఖ (MeitY)== ఆధ్వర్యంలో UIDAI పనిచేస్తుంది."
+      ],
+      "detailedPoints_hi": [
+        "UIDAI ने ==31 दिसंबर 2027== तक आधार ऐप के माध्यम से ईमेल अपडेट के लिए शुल्क छूट बढ़ाई।",
+        "यह सुविधा निवासियों को बिना किसी शुल्क के अपने ईमेल पते को लिंक या अपडेट करने की अनुमति देती है।",
+        "इसका उद्देश्य डिजिटल स्व-सेवा को बढ़ावा देना है।",
+        "UIDAI ==इलेक्ट्रॉनिकी और सूचना प्रौद्योगिकी मंत्रालय (MeitY)== के तहत कार्य करता है।"
+      ],
+      "prelimsPointers": [
+        "Extending authority: ==UIDAI==.",
+        "Extended deadline: ==December 31, 2027==.",
+        "Service covered: Free email address update via Aadhaar mobile app.",
+        "Parent Ministry: Ministry of Electronics and Information Technology (MeitY)."
+      ],
+      "prelimsPointers_te": [
+        "పొడిగించిన సంస్థ: ==UIDAI==.",
+        "గడువు: ==డిసెంబర్ 31, 2027==.",
+        "సేవ: ఆధార్ మొబైల్ యాప్ ద్వారా ఉచిత ఈమెయిల్ అప్‌డేట్.",
+        "మాతృ మంత్రిత్వ శాఖ: MeitY."
+      ],
+      "prelimsPointers_hi": [
+        "विस्तारित प्राधिकरण: ==UIDAI==।",
+        "अंतिम तिथि: ==31 दिसंबर 2027==।",
+        "सेवा: आधार मोबाइल ऐप के माध्यम से मुफ्त ईमेल अपडेट।",
+        "मूल मंत्रालय: MeitY।"
+      ],
+      "mainsAngle": "Digital public infrastructure (DPI) like Aadhaar empowers citizens through accessible self-service portals. Extending fee waivers for vital updates ensures digital inclusivity for marginalized populations.",
+      "mainsAngle_te": "ఆధార్ వంటి డిజిటల్ పబ్లిక్ ఇన్‌ఫ్రాస్ట్రక్చర్ (DPI) సులభమైన సెల్ఫ్-సర్వీస్ పోర్టల్స్ ద్వారా పౌరులను శక్తివంతం చేస్తుంది.",
+      "mainsAngle_hi": "आधार जैसे डिजिटल सार्वजनिक बुनियादी ढांचे (DPI) नागरिकों को सशक्त बनाते हैं। महत्वपूर्ण अपडेट के लिए शुल्क छूट का विस्तार डिजिटल समावेशिता सुनिश्चित करता है।",
+      "mainsQuestion": "Examine the role of UIDAI and digital public infrastructure in enhancing citizen service delivery and data management in India.",
+      "examTrap": "Verify that the waiver applies specifically to email updates through the mobile app and is extended until end of 2027.",
+      "examTrap_te": "మొబైల్ యాప్ ద్వారా ఈమెయిల్ అప్‌డేట్‌లకు మాత్రమే మినహాయింపు వర్తిస్తుందని గమనించండి.",
+      "examTrap_hi": "सत्यापित करें कि छूट विशेष रूप से मोबाइल ऐप के माध्यम से ईमेल अपडेट पर लागू होती है।",
+      "keyTerms": [
+        "UIDAI",
+        "Aadhaar App",
+        "Email Update",
+        "MeitY"
+      ]
+    },
+    {
+      "id": "ca-2027-01-02-07",
+      "title": "India and Pakistan exchange nuclear installations lists through diplomatic channels",
+      "title_te": "డిప్లొమాటిక్ ఛానళ్ల ద్వారా అణు స్థాపనల జాబితాలను మార్చుకున్న భారతదేశం మరియు పాకిస్తాన్",
+      "title_hi": "भारत और पाकिस्तान ने राजनयिक चैनलों के माध्यम से परमाणु प्रतिष्ठानों की सूचियों का आदान-प्रदान किया",
+      "region": "National",
+      "category": "Defence & Security",
+      "gsPaper": "Prelims CA (30M) · Mains Paper-II (International Relations & Security)",
+      "exams": [
+        "APPSC Group-I",
+        "APPSC Group-II",
+        "UPSC"
+      ],
+      "date": "2027-01-01",
+      "sourceName": "News On AIR",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQcWJqNUExckh2QXNwdWxqQklHeW5DUDJyRndFZjlGN0htQTRZYmZyNXFkRmx6RGh2eDJ0TWVUYUdjUm0yaDVGQmdUalFYeXNIaTlVd1FUWDRaQVptSi1qSDE0WUtVWWlJYUZza0pUMnlUSGJTOEc0X3NFSzlFYjNBQjRQUjc5Nl85bWxHNjYxcDVaREd6NF9HRkliSk9sbjhyMGFKel9ybGNTMDNuLWc?oc=5",
+      "whyInNews": "India and Pakistan have exchanged the list of their nuclear installations and facilities through diplomatic channels simultaneously in New Delhi and Islamabad.",
+      "whyInNews_te": "న్యూఢిల్లీ మరియు ఇస్లామాబాద్‌లలో దౌత్య మార్గాల ద్వారా భారతదేశం మరియు పాకిస్తాన్ తమ అణు స్థాపనల జాబితాను మార్చుకున్నాయి.",
+      "whyInNews_hi": "भारत और पाकिस्तान ने नई दिल्ली और इस्लामाबाद में राजनयिक चैनलों के माध्यम से अपने परमाणु प्रतिष्ठानों की सूची का आदान-प्रदान किया है।",
+      "summary": "In accordance with a bilateral agreement, India and Pakistan exchanged lists of nuclear installations and facilities. This annual practice has been maintained uninterrupted since ==1992==.",
+      "summary_te": "ద్వైపాక్షిక ఒప్పందానికి అనుగుణంగా, భారత్ మరియు పాకిస్తాన్ అణు స్థాపనల జాబితాలను మార్చుకున్నాయి. ==1992== నుండి ఈ ఆచారం కొనసాగుతోంది.",
+      "summary_hi": "द्विपक्षीय समझौते के अनुसार, भारत और पाकिस्तान ने परमाणु प्रतिष्ठानों की सूचियों का आदान-प्रदान किया। यह वार्षिक अभ्यास ==1992== से निर्बाध रूप से जारी है।",
+      "detailedPoints": [
+        "India and Pakistan exchanged lists of ==nuclear installations== through diplomatic channels.",
+        "The exchange took place simultaneously in ==New Delhi== and ==Islamabad==.",
+        "The practice is governed by the bilateral agreement prohibiting attacks against nuclear installations signed in ==1988==.",
+        "The annual exchange has been taking place consecutively on ==January 1st since 1992==."
+      ],
+      "detailedPoints_te": [
+        "భారత్ మరియు పాకిస్తాన్ దౌత్య మార్గాల ద్వారా ==అణు స్థాపనల== జాబితాలను మార్చుకున్నాయి.",
+        "ఈ మార్పిడి ==న్యూఢిల్లీ== మరియు ==ఇస్లామాబాద్‌లలో== ఏకకాలంలో జరిగింది.",
+        "==1988== లో కుదిరిన అణు స్థాపనలపై దాడులను నిషేధించే ద్వైపాక్షిక ఒప్పందం ప్రకారం ఈ ఆచారం జరుగుతుంది.",
+        "==1992 నుండి జనవరి 1== న ప్రతి సంవత్సరం ఈ మార్పిడి జరుగుతోంది."
+      ],
+      "detailedPoints_hi": [
+        "भारत और पाकिस्तान ने राजनयिक चैनलों के माध्यम से ==परमाणु प्रतिष्ठानों== की सूचियों का आदान-प्रदान किया।",
+        "यह आदान-प्रदान ==नई दिल्ली== और ==इस्लामाबाद== में एक साथ हुआ।",
+        "यह अभ्यास ==1988== में हस्ताक्षरित समझौते द्वारा नियंत्रित है।",
+        "==1992 से प्रत्येक वर्ष 1 जनवरी== को यह वार्षिक आदान-प्रदान हो रहा है।"
+      ],
+      "prelimsPointers": [
+        "Agreement governing the pact: Prohibition of Attacks against Nuclear Installations (signed ==1988==, entered into force ==1991==).",
+        "First annual exchange: ==January 1, 1992==.",
+        "Venues: ==New Delhi== and ==Islamabad==.",
+        "Frequency: Annual exchange carried out on the first day of every year."
+      ],
+      "prelimsPointers_te": [
+        "ఒప్పందం: అణు స్థాపనలపై దాడుల నిషేధం (==1988== లో సంతకం చేయబడింది).",
+        "మొదటి వార్షిక మార్పిడి: ==జనవరి 1, 1992==.",
+        "వేదికలు: ==న్యూఢిల్లీ== మరియు ==ఇస్లామాబాద్==.",
+        "ఫ్రీక్వెన్సీ: ప్రతి సంవత్సరం జనవరి 1 న నిర్వహించబడుతుంది."
+      ],
+      "prelimsPointers_hi": [
+        "समझौता: परमाणु प्रतिष्ठानों पर हमलों का निषेध (==1988== में हस्ताक्षरित)।",
+        "पहला वार्षिक आदान-प्रदान: ==1 जनवरी 1992==।",
+        "स्थान: ==नई दिल्ली== और ==इस्लामाबाद==।",
+        "आवृत्ति: प्रत्येक वर्ष की पहली तारीख को।"
+      ],
+      "mainsAngle": "The annual exchange of nuclear lists serves as a crucial confidence-building measure (CBM) between India and Pakistan, maintaining strategic communication and transparency even amidst broader geopolitical frictions.",
+      "mainsAngle_te": "అణు జాబితాల వార్షిక మార్పిడి భారత్-పాకిస్తాన్ మధ్య కీలకమైన విశ్వాస పెంపుదల చర్యగా (CBM) పనిచేస్తుంది.",
+      "mainsAngle_hi": "परमाणु सूचियों का वार्षिक आदान-प्रदान भारत और पाकिस्तान के बीच एक महत्वपूर्ण विश्वास-निर्माण उपाय (CBM) के रूप में कार्य करता है।",
+      "mainsQuestion": "Analyze the significance of nuclear confidence-building measures (CBMs) between India and Pakistan, with special reference to the annual exchange of nuclear installations lists.",
+      "examTrap": "Remember that the agreement was signed in 1988 but the annual exchanges began in 1992.",
+      "examTrap_te": "ఈ ఒప్పందం 1988 లో సంతకం చేయబడిందని, అయితే వార్షిక మార్పిడి 1992 లో ప్రారంభమైందని గుర్తుంచుకోండి.",
+      "examTrap_hi": "याद रखें कि समझौता 1988 में हस्ताक्षरित हुआ था लेकिन वार्षिक आदान-प्रदान 1992 में शुरू हुआ।",
+      "keyTerms": [
+        "Nuclear Installations",
+        "India-Pakistan",
+        "Confidence Building Measure",
+        "1992"
+      ]
+    },
+    {
+      "id": "ca-2027-01-02-06",
+      "title": "Parliament passes Railways (Amendment) Bill, 2026",
+      "title_te": "రైల్వేస్ (సవరణ) బిల్లు, 2026ను ఆమోదించిన పార్లమెంట్",
+      "title_hi": "संसद ने रेलवे (संशोधन) विधेयक, ==2026== पारित किया",
+      "region": "National",
+      "category": "Polity & Governance",
+      "gsPaper": "Prelims CA (30M) · Mains Paper-II (Governance & Legislation)",
+      "exams": [
+        "APPSC Group-I",
+        "APPSC Group-II",
+        "UPSC"
+      ],
+      "date": "2027-01-01",
+      "sourceName": "News On AIR",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5FejZMZzRneFdWTTJ1Z2NzdFptdFZhejEtNWJXeUtJTU5Uc2M4QXdBcHVFcmJ3X2dybl9WX05YVFBwakEtSE95VXNoTXh4UTg5LVVWV3JISWlqQVl2bFE0VGFxNVFjeDRDTV8zX2lMSUNINGlJ",
+      "whyInNews": "Parliament has successfully passed the Railways (Amendment) Bill, 2026, aimed at modernising legal frameworks for railway operations.",
+      "whyInNews_te": "రైల్వే కార్యకలాపాల కోసం చట్టపరమైన నిర్మాణాలను ఆధునీకరించే లక్ష్యంతో రైల్వేస్ (సవరణ) బిల్లు, ==2026== ను పార్లమెంట్ విజయవంతంగా ఆమోదించింది.",
+      "whyInNews_hi": "संसद ने रेलवे संचालन के लिए कानूनी ढाँचे को आधुनिक बनाने के उद्देश्य से रेलवे (संशोधन) विधेयक, ==2026== सफलतापूर्वक पारित कर दिया है।",
+      "summary": "The Parliament has passed the ==Railways (Amendment) Bill, 2026==, modernizing railway governance, safety protocols, and operational frameworks to meet the evolving demands of India's expanding rail network.",
+      "summary_te": "భారతదేశ విస్తరిస్తున్న రైలు నెట్‌వర్క్ అవసరాలను తీర్చడానికి రైల్వే పాలన మరియు భద్రతా ప్రోటోకాల్‌లను ఆధునీకరించే ==రైల్వేస్ (సవరణ) బిల్లు, 2026== ను పార్లమెంట్ ఆమోదించింది.",
+      "summary_hi": "संसद ने भारत के बढ़ते रेल नेटवर्क की मांगों को पूरा करने के लिए रेलवे शासन और सुरक्षा प्रोटोकॉल को आधुनिक बनाने वाले ==रेलवे (संशोधन) विधेयक, 2026== को पारित कर दिया है।",
+      "detailedPoints": [
+        "The Parliament passed the ==Railways (Amendment) Bill, 2026==.",
+        "The legislation updates outdated provisions in the principal Railways Act for enhanced efficiency.",
+        "It provides a robust legal backing for modern signaling, safety infrastructure, and passenger amenities.",
+        "The amendments facilitate smoother public-private partnerships in railway infrastructure projects."
+      ],
+      "detailedPoints_te": [
+        "పార్లమెంట్ ==రైల్వేస్ (సవరణ) బిల్లు, 2026== ను ఆమోదించింది.",
+        "ఈ చట్టం మెరుగైన సామర్థ్యం కోసం ప్రధాన రైల్వే చట్టంలోని కాలం చెల్లిన నిబంధనలను నవీకరిస్తుంది.",
+        "ఇది ఆధునిక సిగ్నలింగ్, భద్రతా మౌలిక సదుపాయాలకు బలమైన చట్టపరమైన మద్దతును అందిస్తుంది.",
+        "ఈ సవరణలు మౌలిక సదుపాయాల ప్రాజెక్టులలో భాగస్వామ్యాలను సులభతరం చేస్తాయి."
+      ],
+      "detailedPoints_hi": [
+        "संसद ने ==रेलवे (संशोधन) विधेयक, 2026== पारित किया।",
+        "यह कानून बेहतर दक्षता के लिए मूल रेलवे अधिनियम में पुराने प्रावधानों को अपडेट करता है।",
+        "यह आधुनिक सिग्नलिंग और सुरक्षा बुनियादी ढांचे के लिए मजबूत कानूनी समर्थन प्रदान करता है।",
+        "ये संशोधन बुनियादी ढांचा परियोजनाओं में सार्वजनिक-निजी भागीदारी को सुगम बनाते हैं।"
+      ],
+      "prelimsPointers": [
+        "Legislation: Railways (Amendment) ==Bill, 2026==.",
+        "Status: Passed by Parliament.",
+        "Primary objective: Modernisation of railway governance and safety frameworks.",
+        "Impact: Streamlines railway operations and legal accountability."
+      ],
+      "prelimsPointers_te": [
+        "చట్టం: రైల్వేస్ (సవరణ) ==బిల్లు, 2026==.",
+        "స్థితి: పార్లమెంటు ఆమోదం పొందింది.",
+        "ప్రధాన లక్ష్యం: రైల్వే పాలన మరియు భద్రతా విధానాల ఆధునీకరణ.",
+        "ప్రభావం: రైల్వే కార్యకలాపాలను సులభతరం చేస్తుంది."
+      ],
+      "prelimsPointers_hi": [
+        "कानून: रेलवे (संशोधन) ==विधेयक, 2026==।",
+        "स्थिति: संसद द्वारा पारित।",
+        "प्राथमिक उद्देश्य: रेलवे शासन और सुरक्षा ढांचे का आधुनिकीकरण।",
+        "प्रभाव: रेलवे संचालन को सुव्यवस्थित करना।"
+      ],
+      "mainsAngle": "Amending the colonial-era railway legislative framework is vital for India's transition towards high-speed rail, dedicated freight corridors, and advanced safety systems like Kavach. The 2026 amendment enables agile administrative decision-making.",
+      "mainsAngle_te": "రైల్వే చట్టాన్ని సవరించడం హై-స్పీడ్ రైళ్లు మరియు కవచ్ వంటి అధునాతన భద్రతా వ్యవస్థల వైపు భారతదేశం మళ్లడానికి చాలా ముఖ్యం.",
+      "mainsAngle_hi": "रेलवे विधायी ढांचे में संशोधन भारत के हाई-स्पीड रेल और कवच जैसी उन्नत सुरक्षा प्रणालियों की ओर बढ़ने के लिए महत्वपूर्ण है।",
+      "mainsQuestion": "Analyze the need for amending the principal Railways Act in light of India's rapid railway modernization and infrastructure expansion.",
+      "examTrap": "Remember the year of the amendment bill is 2026; do not confuse it with older railway amendment acts.",
+      "examTrap_te": "సవరణ బిల్లు సంవత్సరం 2026 అని గుర్తుంచుకోండి; పాత రైల్వే సవరణ చట్టాలతో గందరగోళం చెందవద్దు.",
+      "examTrap_hi": "याद रखें कि संशोधन विधेयक का वर्ष 2026 है; इसे पुराने रेलवे संशोधन अधिनियमों के साथ भ्रमित न करें।",
+      "keyTerms": [
+        "Railways Amendment Bill",
+        "2026",
+        "Railway Modernization",
+        "Parliament"
+      ]
+    },
+    {
+      "id": "ca-2027-01-02-05",
+      "title": "Government introduces new standard for traceability of milk and milk products",
+      "title_te": "పాలు మరియు పాల ఉత్పత్తుల ట్రేసబిలిటీ కోసం కొత్త ప్రమాణాన్ని ప్రవేశపెట్టిన ప్రభుత్వం",
+      "title_hi": "सरकार ने दूध और दुग्ध उत्पादों की ट्रेसेबिलिटी के लिए नया मानक पेश किया",
+      "region": "National",
+      "category": "Schemes & Welfare",
+      "gsPaper": "Prelims CA (30M) · Mains Paper-III (Food Processing & Standards)",
+      "exams": [
+        "APPSC Group-I",
+        "APPSC Group-II",
+        "UPSC"
+      ],
+      "date": "2027-01-01",
+      "sourceName": "News On AIR",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPV0YzZ0pMU2hselFzYWJpLXhIOG0wSzExVFdrV2JOQ1ZMQzVEbkNhZHQ5YzdEV09rRm01VmJONHBwaTR1ME1JZng3ejdiS091R2lFTHV5UVctLUlNRVkwYVQ3R3dZQktZZjRLUzBmandrOG9od21pLVlUS0twQTYyY3JjVVNoMWo1VUVBbm9MUUJNVmtOZjZiVFgwcndCRUhxSi14ajhHVk0zVy0xOVNQemV2c3lMVjhLZVh2c2ZGR1NEZWhucHNqQjhyQnE2NVlB?oc=5",
+      "whyInNews": "The government has introduced a new standard to strengthen the traceability of milk and milk products right from the farm to the consumer.",
+      "whyInNews_te": "ఫామ్ నుంచి వినియోగదారుడి వరకు పాలు మరియు పాల ఉత్పత్తుల ట్రేసబిలిటీని బలోపేతం చేయడానికి ప్రభుత్వం కొత్త ప్రమాణాన్ని ప్రవేశపెట్టింది.",
+      "whyInNews_hi": "सरकार ने फार्म से उपभोक्ता तक दूध और दुग्ध उत्पादों की ट्रेसेबिलिटी को मजबूत करने के लिए एक नया मानक पेश किया है।",
+      "summary": "To ensure absolute quality and safety, the government launched a new standard framework to track ==milk and milk products== seamlessly from ==farm to consumer==, boosting consumer confidence and dairy export standards.",
+      "summary_te": "నాణ్యత మరియు భద్రతను నిర్ధారించడానికి, ==ఫామ్ నుండి వినియోగదారుడి వరకు== పాలు మరియు పాల ఉత్పత్తులను ట్రాక్ చేయడానికి ప్రభుత్వం కొత్త ప్రమాణాన్ని ప్రారంభించింది.",
+      "summary_hi": "गुणवत्ता और सुरक्षा सुनिश्चित करने के लिए, सरकार ने ==फार्म से उपभोक्ता तक== दूध और दुग्ध उत्पादों को ट्रैक करने के लिए एक नया मानक ढांचा शुरू किया है।",
+      "detailedPoints": [
+        "A new standard was introduced to ensure strict traceability of ==milk and milk products==.",
+        "The supply chain tracking extends completely from the ==farm level to the final consumer==.",
+        "The initiative aims to curb adulteration and enhance food safety compliance in the dairy sector.",
+        "It aligns Indian dairy processing with rigorous international quality standards."
+      ],
+      "detailedPoints_te": [
+        "పాలు మరియు పాల ఉత్పత్తుల కఠినమైన ట్రేసబిలిటీని నిర్ధారించడానికి కొత్త ప్రమాణం ప్రవేశపెట్టబడింది.",
+        "సరఫరా గొలుసు ట్రాకింగ్ ==ఫామ్ స్థాయి నుండి అంతిమ వినియోగదారుడి వరకు== విస్తరించింది.",
+        "కల్తీని అరికట్టడం మరియు పాడి పరిశ్రమలో ఆహార భద్రతా నిబంధనలను మెరుగుపరచడం ఈ చొరవ లక్ష్యం.",
+        "ఇది భారతీయ డైరీ ప్రాసెసింగ్‌ను అంతర్జాతీయ ప్రమాణాలతో సమలేఖనం చేస్తుంది."
+      ],
+      "detailedPoints_hi": [
+        "दूध और दुग्ध उत्पादों की सख्त ट्रेसेबिलिटी सुनिश्चित करने के लिए एक नया मानक पेश किया गया।",
+        "आपूर्ति श्रृंखला की ट्रैकिंग ==फार्म स्तर से लेकर अंतिम उपभोक्ता तक== फैली हुई है।",
+        "इस पहल का उद्देश्य मिलावट पर अंकुश लगाना और डेयरी क्षेत्र में खाद्य सुरक्षा अनुपालन को बढ़ाना है।",
+        "यह भारतीय डेयरी प्रसंस्करण को अंतरराष्ट्रीय गुणवत्ता मानकों के अनुरूप बनाता है।"
+      ],
+      "prelimsPointers": [
+        "Focus area: Traceability of ==milk and milk products==.",
+        "Scope: Complete tracking from ==farm to consumer==.",
+        "Objective: Prevent adulteration and ensure high food safety standards.",
+        "Significance: Boosts consumer trust and strengthens India's position in dairy exports."
+      ],
+      "prelimsPointers_te": [
+        "ఫోకస్ ఏరియా: పాలు మరియు పాల ఉత్పత్తుల ట్రేసబిలిటీ.",
+        "పరిధి: ==ఫామ్ నుండి వినియోగదారుడి వరకు== పూర్తి ట్రాకింగ్.",
+        "లక్ష్యం: కల్తీని నివారించడం మరియు ఆహార భద్రతా ప్రమాణాలను నిర్ధారించడం.",
+        "ప్రాముఖ్యత: వినియోగదారుల విశ్వాసాన్ని పెంపొందిస్తుంది."
+      ],
+      "prelimsPointers_hi": [
+        "फोकस क्षेत्र: दूध और दुग्ध उत्पादों की ट्रेसेबिलिटी।",
+        "दायरा: ==फार्म से उपभोक्ता तक== पूर्ण ट्रैकिंग।",
+        "उद्देश्य: मिलावट रोकना और उच्च खाद्य सुरक्षा मानक सुनिश्चित करना।",
+        "महत्व: उपभोक्ता विश्वास को बढ़ावा देना।"
+      ],
+      "mainsAngle": "India is the world's largest milk producer. Implementing robust farm-to-fork traceability is essential for addressing quality concerns, meeting sanitary and phytosanitary (SPS) standards, and unlocking global export markets for cooperative dairy federations.",
+      "mainsAngle_te": "భారతదేశం ప్రపంచంలోనే అతిపెద్ద పాల ఉత్పత్తిదారు. నాణ్యత ఆందోళనలను పరిష్కరించడానికి మరియు ఎగుమతి మార్కెట్లను తెరవడానికి ఈ ట్రేసబిలిటీ అవసరం.",
+      "mainsAngle_hi": "भारत दुनिया का सबसे बड़ा दुग्ध उत्पादक है। गुणवत्ता संबंधी चिंताओं को दूर करने और निर्यात बाजारों को अनलॉक करने के लिए ट्रेसेबिलिटी आवश्यक है।",
+      "mainsQuestion": "Discuss the significance of introducing farm-to-consumer traceability standards in India's dairy sector. How does it impact domestic consumer safety and agricultural exports?",
+      "examTrap": "Remember that the standard applies to milk and milk products across the entire supply chain from farm to consumer.",
+      "examTrap_te": "ఈ ప్రమాణం ఫామ్ నుండి వినియోగదారుడి వరకు మొత్తం సరఫరా గొలుసుకు వర్తిస్తుందని గుర్తుంచుకోండి.",
+      "examTrap_hi": "याद रखें कि यह मानक फार्म से उपभोक्ता तक पूरी आपूर्ति श्रृंखला पर लागू होता है।",
+      "keyTerms": [
+        "Milk Traceability",
+        "Farm to Consumer",
+        "Food Safety",
+        "Dairy Sector"
+      ]
+    },
+    {
+      "id": "ca-2027-01-02-04",
+      "title": "India includes Iron and Steel Sector under Carbon Credit Trading Scheme",
+      "title_te": "కార్బన్ క్రెడిట్ ట్రేడింగ్ పథకం కింద ఇనుము మరియు ఉక్కు రంగాన్ని చేర్చిన భారతదేశం",
+      "title_hi": "भारत ने कार्बन क्रेडिट ट्रेडिंग योजना के तहत लौह और इस्पात क्षेत्र को शामिल किया",
+      "region": "National",
+      "category": "Environment & Geography",
+      "gsPaper": "Prelims CA (30M) · Mains Paper-III (Environment & Climate Change)",
+      "exams": [
+        "APPSC Group-I",
+        "APPSC Group-II",
+        "UPSC"
+      ],
+      "date": "2027-01-01",
+      "sourceName": "News On AIR",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxONWN6ZWpsTXhLVkRoSHE4Uk9mbWhoTnJUNHZWM1pLelNWb0wwcjZyMXAwTmhJUjc2WkFFM3JZSFZmeld1UTBRZE9wQ2JGOXEwdXlFWEczRVlHNlozaWlkVlFBRW15NUhwX3hvVFU0WGx5T3NqdGdTUEdkR1JPZjY1SkpzaThOR0FBZmg0SFZOVGZ6VFNlRHFzcUV5a1JNQm1ONFZIWXBlLU55V3ZFT0V4N3k2YVhVVTYxZHJCVU5hc0lqSnpiYlpVSXo0RHhRNE5lY0lXT3JkUHp4MkNGdGdCb2VGSW9UVGxHTlFzYjJPbnBqck9nN0E?oc=5",
+      "whyInNews": "India has officially brought the iron and steel sector under the Carbon Credit Trading Scheme (CETS) to accelerate industrial decarbonisation.",
+      "whyInNews_te": "పారిశ్రామిక డీకార్బనైజేషన్‌ను వేగవంతం చేయడానికి భారతదేశం ఇనుము మరియు ఉక్కు రంగాన్ని ==కార్బన్ క్రెడిట్ ట్రేడింగ్ స్కీమ్ (CETS)== పరిధిలోకి తెచ్చింది.",
+      "whyInNews_hi": "औद्योगिक डीकार्बोनाइजेशन को तेज करने के लिए भारत ने आधिकारिक तौर पर लौह और इस्पात क्षेत्र को ==कार्बन क्रेडिट ट्रेडिंग योजना (CETS)== के तहत शामिल किया है।",
+      "summary": "India has integrated the emission-intensive iron and steel sector into the ==Carbon Credit Trading Scheme==. This move aims to incentivize green manufacturing and reduce carbon footprints across heavily polluting industries.",
+      "summary_te": "ఉద్గారాలు ఎక్కువగా వెలువడే ఇనుము మరియు ఉక్కు రంగాన్ని కార్బన్ క్రెడిట్ ట్రేడింగ్ పథకంలో భారత్ చేర్చింది. పర్యావరణ అనుకూల ఉత్పాదకతను ప్రోత్సహించడం మరియు ఉద్గారాలను తగ్గించడం ఈ చర్య లక్ష్యం.",
+      "summary_hi": "भारत ने उत्सर्जन-सघन लौह और इस्पात क्षेत्र को ==कार्बन क्रेडिट ट्रेडिंग योजना== में एकीकृत किया है। इस कदम का उद्देश्य हरित विनिर्माण को प्रोत्साहित करना और कार्बन पदचिह्न को कम करना है।",
+      "detailedPoints": [
+        "The iron and steel sector is now included under the ==Carbon Credit Trading Scheme (CETS)==.",
+        "The initiative targets heavily emission-intensive industries to accelerate decarbonisation.",
+        "Industries will be assigned emission intensity targets and can trade carbon credits for over-compliance.",
+        "The mechanism supports India’s nationally determined contributions towards net-zero targets."
+      ],
+      "detailedPoints_te": [
+        "ఇనుము మరియు ఉక్కు రంగం ఇప్పుడు ==కార్బన్ క్రెడిట్ ట్రేడింగ్ స్కీమ్ (CETS)== కింద చేర్చబడింది.",
+        "డీకార్బనైజేషన్‌ను వేగవంతం చేయడానికి ఉద్గారాలు ఎక్కువగా ఉన్న పరిశ్రమలను ఈ చొరవ లక్ష్యంగా పెట్టుకుంది.",
+        "పరిశ్రమలకు ఉద్గార తీవ్రత లక్ష్యాలు కేటాయించబడతాయి మరియు క్రెడిట్‌లను వ్యాపారం చేయవచ్చు.",
+        "ఈ విధానం భారతదేశ నికర-సున్నా లక్ష్యాలకు మద్దతు ఇస్తుంది."
+      ],
+      "detailedPoints_hi": [
+        "लौह और इस्पात क्षेत्र को अब ==कार्बन क्रेडिट ट्रेडिंग योजना (CETS)== के तहत शामिल किया गया है।",
+        "यह पहल डीकार्बोनाइजेशन में तेजी लाने के लिए भारी उत्सर्जन वाले उद्योगों को लक्षित करती है।",
+        "उद्योगों को उत्सर्जन तीव्रता के लक्ष्य दिए जाएंगे और क्रेडिट का व्यापार किया जा सकेगा।",
+        "यह तंत्र भारत के नेट-जीरो लक्ष्यों का समर्थन करता है।"
+      ],
+      "prelimsPointers": [
+        "Policy mechanism: ==Carbon Credit Trading Scheme (CETS)==.",
+        "Newly added sector: Iron and ==Steel== sector.",
+        "Objective: Accelerate decarbonisation of emission-intensive industries.",
+        "Broader goal: Align Indian industry with national climate commitments."
+      ],
+      "prelimsPointers_te": [
+        "విధాన విధానం: ==కార్బన్ క్రెడిట్ ట్రేడింగ్ స్కీమ్ (CETS)==.",
+        "కొత్తగా చేర్చబడిన రంగం: ఇనుము మరియు ==ఉక్కు== రంగాలు.",
+        "లక్ష్యం: ఉద్గారాల పరిశ్రమల డీకార్బనైజేషన్‌ను వేగవంతం చేయడం.",
+        "వెడల్పు లక్ష్యం: జాతీయ వాతావరణ నిబద్ధతలతో భారతీయ పరిశ్రమను సమలేఖనం చేయడం."
+      ],
+      "prelimsPointers_hi": [
+        "नीति तंत्र: ==कार्बन क्रेडिट ट्रेडिंग योजना (CETS)==।",
+        "नया जोड़ा गया क्षेत्र: लौह और ==इस्पात== क्षेत्र।",
+        "उद्देश्य: भारी उत्सर्जन वाले उद्योगों के डीकार्बोनाइजेशन में तेजी लाना।",
+        "व्यापक लक्ष्य: भारतीय उद्योग को राष्ट्रीय जलवायु प्रतिबद्धताओं के अनुरूप बनाना।"
+      ],
+      "mainsAngle": "Decarbonising hard-to-abate sectors like iron and steel is crucial for India’s climate pledge of achieving net-zero emissions by 2070. Market-based mechanisms like CETS provide economic incentives for cleaner technologies without stifling industrial growth.",
+      "mainsAngle_te": "2070 నాటికి నికర-సున్నా ఉద్గారాలను సాధించాలనే భారతదేశ వాతావరణ వాగ్దానానికి ఉక్కు వంటి కష్టతరమైన రంగాలను డీకార్బనైజ్ చేయడం చాలా ముఖ్యం.",
+      "mainsAngle_hi": "2070 तक नेट-जीरो उत्सर्जन प्राप्त करने की भारत की जलवायु प्रतिज्ञा के लिए इस्पात जैसे कठिन क्षेत्रों को डीकार्बोनाइज करना महत्वपूर्ण है।",
+      "mainsQuestion": "Evaluate the role of market-based mechanisms like the Carbon Credit Trading Scheme in facilitating green transition within India's heavy industries.",
+      "examTrap": "Note that CETS is designed for industrial decarbonisation and is distinct from agricultural subsidy schemes.",
+      "examTrap_te": "CETS పారిశ్రామిక డీకార్బనైజేషన్ కోసం రూపొందించబడింది మరియు వ్యవసాయ సబ్సిడీ పథకాల నుండి భిన్నంగా ఉంటుంది.",
+      "examTrap_hi": "ध्यान दें कि CETS औद्योगिक डीकार्बोनाइजेशन के लिए है और कृषि सब्सिडी योजनाओं से अलग है।",
+      "keyTerms": [
+        "Carbon Credit Trading",
+        "Iron and Steel",
+        "Decarbonisation",
+        "CETS"
+      ]
+    },
+    {
+      "id": "ca-2027-01-02-03",
+      "title": "Sunil Kumar Singh takes charge as Chairman of Central Board of Direct Taxes (CBDT)",
+      "title_te": "సెంట్రల్ బోర్డ్ ఆఫ్ డైరెక్ట్ టాక్సెస్ (CBDT) చైర్మన్‌గా సునీల్ కుమార్ సింగ్ బాధ్యతలు స్వీకరణ",
+      "title_hi": "सुनील कुमार सिंह ने केंद्रीय प्रत्यक्ष कर बोर्ड (CBDT) के अध्यक्ष के रूप में कार्यभार संभाला",
+      "region": "National",
+      "category": "Polity & Governance",
+      "gsPaper": "Prelims CA (30M) · Mains Paper-II (Statutory Bodies & Taxation)",
+      "exams": [
+        "APPSC Group-I",
+        "APPSC Group-II",
+        "UPSC"
+      ],
+      "date": "2027-01-01",
+      "sourceName": "www.pib.gov.in",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB2Z1poWVZOSHBQSDIwWUxucGtKMlVJUnQ4TmxEYzNwNnM5eTdTOVAyTWVqdXk0WV9rMVRBREp1X3UwckpTRnNodnhWMkFibGdrbnl5eF9sTUlnZENNZHQ0ZVhZV2JmcG05?oc=5",
+      "whyInNews": "Shri Sunil Kumar Singh has officially taken charge as the Chairman of the Central Board of Direct Taxes (CBDT), Department of Revenue.",
+      "whyInNews_te": "రెవెన్యూ శాఖ పరిధిలోని సెంట్రల్ బోర్డ్ ఆఫ్ డైరెక్ట్ టాక్సెస్ (CBDT) చైర్మన్‌గా శ్రీ ==సునీల్ కుమార్ సింగ్== అధికారికంగా బాధ్యతలు స్వీకరించారు.",
+      "whyInNews_hi": "श्री ==सुनील कुमार सिंह== ने राजस्व विभाग के केंद्रीय प्रत्यक्ष कर बोर्ड (CBDT) के अध्यक्ष के रूप में आधिकारिक तौर पर पदभार संभाल लिया है।",
+      "summary": "Shri ==Sunil Kumar Singh== has assumed office as the Chairman of the ==Central Board of Direct Taxes (CBDT)== under the Ministry of Finance. He leads the apex statutory body responsible for framing direct tax policies in India.",
+      "summary_te": "ఆర్థిక మంత్రిత్వ శాఖ ఆధ్వర్యంలోని ==సెంట్రల్ బోర్డ్ ఆఫ్ డైరెక్ట్ టాక్సెస్ (CBDT)== చైర్మన్‌గా శ్రీ ==సునీల్ కుమార్ సింగ్== బాధ్యతలు చేపట్టారు. భారతదేశంలో ప్రత్యక్ష పన్ను విధానాలను రూపొందించే అత్యున్నత చట్టబద్ధమైన సంస్థ ఇది.",
+      "summary_hi": "वित्त मंत्रालय के तहत ==केंद्रीय प्रत्यक्ष कर बोर्ड (CBDT)== के अध्यक्ष के रूप में श्री ==सुनील कुमार सिंह== ने पदभार संभाला है। यह भारत में प्रत्यक्ष कर नीतियों को तैयार करने वाला शीर्ष निकाय है।",
+      "detailedPoints": [
+        "Shri Sunil Kumar Singh took charge as the Chairman of ==CBDT==.",
+        "CBDT is a statutory body established under the ==Central Board of Revenue Act, 1963==.",
+        "It functions under the Department of Revenue, ==Ministry of Finance==.",
+        "The Board provides inputs for policies and administration of direct taxes in India."
+      ],
+      "detailedPoints_te": [
+        "శ్రీ సునీల్ కుమార్ సింగ్ ==CBDT== చైర్మన్‌గా బాధ్యతలు స్వీకరించారు.",
+        "CBDT అనేది ==సెంట్రల్ బోర్డ్ ఆఫ్ రెవెన్యూ చట్టం, 1963== కింద స్థాపించబడిన చట్టబద్ధమైన సంస్థ.",
+        "ఇది ==ఆర్థిక మంత్రిత్వ శాఖ== రెవెన్యూ శాఖ పరిధిలో పనిచేస్తుంది.",
+        "ఇది భారతదేశంలో ప్రత్యక్ష పన్నుల విధానాలు మరియు పరిపాలనకు ఇన్‌పుట్‌లను అందిస్తుంది."
+      ],
+      "detailedPoints_hi": [
+        "श्री सुनील कुमार सिंह ने ==CBDT== के अध्यक्ष के रूप में कार्यभार संभाला।",
+        "CBDT ==केंद्रीय राजस्व बोर्ड अधिनियम, 1963== के तहत स्थापित एक सांविधिक निकाय है।",
+        "यह ==वित्त मंत्रालय== के राजस्व विभाग के अंतर्गत कार्य करता है।",
+        "यह भारत में प्रत्यक्ष करों की नीतियों और प्रशासन के लिए इनपुट प्रदान करता है।"
+      ],
+      "prelimsPointers": [
+        "Entity: Central Board of Direct Taxes (CBDT).",
+        "New Chairman: Shri ==Sunil Kumar Singh==.",
+        "Parent Ministry: Ministry of ==Finance== (Department of Revenue).",
+        "Governing Act: Central Board of Revenue Act, ==1963==."
+      ],
+      "prelimsPointers_te": [
+        "సంస్థ: సెంట్రల్ బోర్డ్ ఆఫ్ డైరెక్ట్ టాక్సెస్ (CBDT).",
+        "కొత్త చైర్మన్: శ్రీ ==సునీల్ కుమార్ సింగ్==.",
+        "మాతృ మంత్రిత్వ శాఖ: ==ఆర్థిక మంత్రిత్వ శాఖ== (రెవెన్యూ శాఖ).",
+        "చట్టం: సెంట్రల్ బోర్డ్ ఆఫ్ రెవెన్యూ చట్టం, ==1963==."
+      ],
+      "prelimsPointers_hi": [
+        "निकाय: केंद्रीय प्रत्यक्ष कर बोर्ड (CBDT)।",
+        "नए अध्यक्ष: श्री ==सुनील कुमार सिंह==।",
+        "मूल मंत्रालय: ==वित्त मंत्रालय== (राजस्व विभाग)।",
+        "अधिनियम: केंद्रीय राजस्व बोर्ड अधिनियम, ==1963==।"
+      ],
+      "mainsAngle": "The CBDT plays a pivotal role in augmenting direct tax collection, curbing tax evasion, and implementing taxpayer-friendly reforms. Leadership under the chairperson is crucial for driving digitization in tax administration and widening the tax base.",
+      "mainsAngle_te": "ప్రత్యక్ష పన్ను వసూళ్లను పెంచడంలో, పన్ను ఎగవేతను అరికట్టడంలో CBDT కీలక పాత్ర పోషిస్తుంది. పన్ను పరిపాలనలో డిజిటలైజేషన్‌ను ప్రోత్సహించడానికి నాయకత్వం అవసరం.",
+      "mainsAngle_hi": "प्रत्यक्ष कर संग्रह को बढ़ाने और कर चोरी को रोकने में CBDT की महत्वपूर्ण भूमिका है। कर प्रशासन में डिजिटलीकरण को बढ़ावा देने के लिए नेतृत्व आवश्यक है।",
+      "mainsQuestion": "Analyze the role of the Central Board of Direct Taxes (CBDT) in reforming India's tax administration and enhancing direct tax compliance.",
+      "examTrap": "Do not confuse CBDT with CBIC (Central Board of Indirect Taxes and Customs); CBDT deals strictly with direct taxes.",
+      "examTrap_te": "CBDT ని CBIC తో గందరగోళానికి గురిచేయవద్దు; CBDT ప్రత్యక్ష పన్నులతో వ్యవహరిస్తుంది.",
+      "examTrap_hi": "CBDT को CBIC के साथ भ्रमित न करें; CBDT पूरी तरह से प्रत्यक्ष करों से संबंधित है।",
+      "keyTerms": [
+        "CBDT",
+        "Sunil Kumar Singh",
+        "Direct Taxes",
+        "Ministry of Finance"
+      ]
+    },
+    {
+      "id": "ca-2027-01-02-02",
+      "title": "Former SC judge Satish Chandra Sharma takes charge as Chairperson of Delimitation Commission",
+      "title_te": "డీలిమిటేషన్ కమిషన్ చైర్‌పర్సన్‌గా సుప్రీంకోర్టు మాజీ జడ్జి సతీష్ చంద్ర శర్మ బాధ్యతలు స్వీకరణ",
+      "title_hi": "शीर्ष अदालत के पूर्व न्यायाधीश ==सतीश चंद्र शर्मा== ने परिसीमन आयोग के अध्यक्ष के रूप में कार्यभार संभाला",
+      "region": "National",
+      "category": "Polity & Governance",
+      "gsPaper": "Prelims CA (30M) · Mains Paper-II (Indian Constitution & Polity)",
+      "exams": [
+        "APPSC Group-I",
+        "APPSC Group-II",
+        "UPSC"
+      ],
+      "date": "2027-01-01",
+      "sourceName": "News On AIR",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNWkR0eWRXbTlPWmJzdFowYjlPYlI5MHBhNEhDOTFBOWZPWmprYU9ObE4tNk91MUJXTnVZWHlGaVlXUUJnbTVjajAyRmRLa1RaWUl6RnRHQ0hYNGFzenZkRW9xNER1Q0dpMUZ2by1adGxaSjVSVkYydVZUekdPQ2JMRUR2VGs0RHdHT2xiWENfRGRmUFJleTlhbl93d211MFVFUTdaT2E0Zmt5M0oxOG50NzRNOUlvampfZUE?oc=5",
+      "whyInNews": "Former Supreme Court judge Satish Chandra Sharma has assumed charge as the Chairperson of the newly constituted Delimitation Commission.",
+      "whyInNews_te": "నెలకొల్పబడిన డీలిమిటేషన్ కమిషన్ చైర్‌పర్సన్‌గా సుప్రీంకోర్టు మాజీ న్యాయమూర్తి ==సతీష్ చంద్ర శర్మ== బాధ్యతలు స్వీకరించారు.",
+      "whyInNews_hi": "सर्वोच्च न्यायालय के पूर्व न्यायाधीश ==सतीश चंद्र शर्मा== ने नवनिर्मित परिसीमन आयोग के अध्यक्ष के रूप में कार्यभार संभाला है।",
+      "summary": "The Centre has constituted the ==Delimitation Commission== to redraw the boundaries of Lok Sabha and State Assembly constituencies, with former Supreme Court judge ==Satish Chandra Sharma== taking charge as its Chairperson.",
+      "summary_te": "లోక్‌సభ మరియు రాష్ట్ర శాసనసభ నియోజకవర్గాల సరిహద్దులను పునర్వ్యాఖ్యానం చేయడానికి కేంద్రం డీలిమిటేషన్ కమిషన్‌ను ఏర్పాటు చేసింది, దీనికి సుప్రీంకోర్టు మాజీ న్యాయమూర్తి ==సతీష్ చంద్ర శర్మ== చైర్‌పర్సన్‌గా బాధ్యతలు చేపట్టారు.",
+      "summary_hi": "केंद्र ने लोकसभा और राज्य विधानसभा क्षेत्रों की सीमाओं को फिर से निर्धारित करने के लिए परिसीमन आयोग का गठन किया है, जिसमें सर्वोच्च न्यायालय के पूर्व न्यायाधीश ==सतीश चंद्र शर्मा== इसके अध्यक्ष बने हैं।",
+      "detailedPoints": [
+        "The Commission is tasked with redrawing boundaries of ==Lok Sabha== and ==State Assembly== constituencies.",
+        "Justice ==Satish Chandra Sharma==, a former Supreme Court judge, heads the apex panel.",
+        "Delimitation is carried out under provisions of the ==Delimitation Commission Act== based on census data.",
+        "The process ensures equitable distribution of seats among states based on population changes."
+      ],
+      "detailedPoints_te": [
+        "ఈ కమిషన్ లోక్‌సభ మరియు శాసనసభ నియోజకవర్గాల సరిహద్దులను పునర్నిర్మించే పనిని చేపట్టింది.",
+        "సుప్రీంకోర్టు మాజీ న్యాయమూర్తి జస్టిస్ ==సతీష్ చంద్ర శర్మ== ఈ అత్యున్నత ప్యానెల్‌కు నేతృత్వం వహిస్తున్నారు.",
+        "జనాభా డేటా ఆధారంగా ==డీలిమిటేషన్ కమిషన్ చప్టర్== నిబంధనల ప్రకారం డీలిమిటేషన్ జరుగుతుంది.",
+        "ఈ ప్రక్రియ జనాభా మార్పుల ఆధారంగా రాష్ట్రాల మధ్య స్థానాల సమతుల్య పంపిణీని నిర్ధారిస్తుంది."
+      ],
+      "detailedPoints_hi": [
+        "आयोग को ==लोकसभा== और ==राज्य विधानसभा== क्षेत्रों की सीमाओं को फिर से डिजाइन करने का काम सौंपा गया है।",
+        "सर्वोच्च न्यायालय के पूर्व न्यायाधीश न्यायमूर्ति ==सतीश चंद्र शर्मा== इस शीर्ष पैनल के प्रमुख हैं।",
+        "परिसीमन जनगणना के आंकड़ों के आधार पर ==परिसीमन आयोग अधिनियम== के प्रावधानों के तहत किया जाता है।",
+        "यह प्रक्रिया जनसंख्या परिवर्तन के आधार पर राज्यों के बीच सीटों का उचित वितरण सुनिश्चित करती है।"
+      ],
+      "prelimsPointers": [
+        "Chairperson of Delimitation Commission: Justice ==Satish Chandra Sharma==.",
+        "Objective: Redraw boundaries of Lok Sabha and State Assembly constituencies.",
+        "Constitutional backing: Article ==82== and Article ==170== of the Constitution.",
+        "Nature of orders: Delimitation Commission orders have the force of law and cannot be questioned in any court."
+      ],
+      "prelimsPointers_te": [
+        "డీలిమిటేషన్ కమిషన్ చైర్‌పర్సన్: జస్టిస్ ==సతీష్ చంద్ర శర్మ==.",
+        "లక్ష్యం: లోక్‌సభ మరియు శాసనసభ నియోజకవర్గాల సరిహద్దుల పునర్విభజన.",
+        "రాజ్యాంగ ఆధారం: రాజ్యాంగంలోని అధికరణ ==82== మరియు ==170==.",
+        "స్వభావం: కమిషన్ ఆదేశాలు చట్టబద్ధమైన శక్తిని కలిగి ఉంటాయి మరియు ఏ కోర్టులోనూ సవాల్ చేయలేము."
+      ],
+      "prelimsPointers_hi": [
+        "परिसीमन आयोग के अध्यक्ष: न्यायमूर्ति ==सतीश चंद्र शर्मा==।",
+        "उद्देश्य: लोकसभा और विधानसभा क्षेत्रों की सीमाओं का पुनर्निर्धारण।",
+        "संवैधानिक आधार: संविधान का अनुच्छेद ==82== और ==170==।",
+        "प्रकृति: आयोग के आदेशों को किसी भी अदालत में चुनौती नहीं दी जा सकती।"
+      ],
+      "mainsAngle": "Delimitation is critical for representative democracy in India. However, freezing seat allocations based on the 1971 census created demographic imbalances between southern and northern states. The current delimitation exercise must balance federal representation principles with population stabilization incentives.",
+      "mainsAngle_te": "భారతదేశంలో ప్రాతినిధ్య ప్రజాస్వామ్యానికి డీలిమిటేషన్ చాలా కీలకం. అయితే, 1971 జనాభా లెక్కల ఆధారంగా స్థానాల కేటాయింపును నిలిపివేయడం వల్ల అసమతుల్యతలు ఏర్పడ్డాయి.",
+      "mainsAngle_hi": "भारत में प्रतिनिधि लोकतंत्र के लिए परिसीमन महत्वपूर्ण है। हालांकि, 1971 की जनगणना के आधार पर सीटों के आवंटन को फ्रीज करने से असंतुलन पैदा हुआ है।",
+      "mainsQuestion": "Discuss the constitutional framework and significance of the Delimitation Commission in India. What are the federal implications of undertaking delimitation based on contemporary population data?",
+      "examTrap": "Remember that Delimitation Commission orders cannot be challenged in any court of law under the Delimitation Act provisions.",
+      "examTrap_te": "డీలిమిటేషన్ కమిషన్ ఉత్తర్వులను ఏ కోర్టులోనూ సవాల్ చేయలేరనే నిబంధనను గుర్తుంచుకోండి.",
+      "examTrap_hi": "याद रखें कि परिसीमन आयोग के आदेशों को किसी भी अदालत में चुनौती नहीं दी जा सकती है।",
+      "keyTerms": [
+        "Delimitation Commission",
+        "Satish Chandra Sharma",
+        "Lok Sabha",
+        "Constituencies"
+      ]
+    },
+    {
+      "id": "ca-2027-01-02-01",
+      "title": "India’s foodgrain production hits record high of 3,785 lakh tonnes in 2025-26",
+      "title_te": "==2025-26== లో భారతదేశం యొక్క ఆహార ధాన్యాల ఉత్పత్తి రికార్డు స్థాయిలో ==3,785 లక్షల టన్నులకు== చేరింది",
+      "title_hi": "वर्ष ==2025-26== में भारत का खाद्यान्न उत्पादन रिकॉर्ड ==3,785 लाख टन== के उच्चतम स्तर पर पहुंचा",
+      "region": "National",
+      "category": "Economy & Banking",
+      "gsPaper": "Prelims CA (30M) · Mains Paper-III (Indian Economy & Agriculture)",
+      "exams": [
+        "APPSC Group-I",
+        "APPSC Group-II",
+        "UPSC"
+      ],
+      "date": "2027-01-01",
+      "sourceName": "News On AIR",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNLXo4d292MUViODlCWkF3cEVmS3M5QWVYQkFOQ0dyRnlwUXpIb2ExNVg2UDA5dmNvMzdteF9nc2ZvWEdTRmpma2NQeUNUcmFObmxRdjJIMkxqS3BsdjZLWkFYQXV5X0hIVzlNUVUycW1NckNUY2NjdFduVENFYkRPU25uZnJWSUQzMVJrM0t4WV9TWThTeFp2Vy1OcVByTU9XQU9Dd21lMA?oc=5",
+      "whyInNews": "India recorded its highest-ever foodgrain production, touching 3,785 lakh tonnes during the 2025-26 crop year.",
+      "whyInNews_te": "==2025-26== పంట సంవత్సరంలో భారతదేశం అత్యధికంగా ==3,785 లక్షల టన్నుల== ఆహార ధాన్యాల ఉత్పత్తిని నమోదు చేసింది.",
+      "whyInNews_hi": "भारत ने फसल वर्ष ==2025-26== के दौरान अब तक का सबसे अधिक खाद्यान्न उत्पादन दर्ज किया, जो ==3,785 लाख टन== तक पहुंच गया।",
+      "summary": "The Ministry announced that India achieved an all-time high foodgrain output of ==3,785 lakh tonnes== in ==2025-26==, driven by robust agricultural practices and favorable monsoons. This milestone reinforces the nation's robust agrarian framework and food security measures.",
+      "summary_te": "వ్యవసాయ పద్ధతులు మరియు అనుకూలమైన రుతుపవనాల కారణంగా ==2025-26== లో భారతదేశం ==3,785 లక్షల టన్నుల== సర్వకాలిక గరిష్ట ఆహార ధాన్యాల ఉత్పత్తిని సాధించిందని మంత్రిత్వ శాఖ ప్రకటించింది.",
+      "summary_hi": "मंत्रालय ने घोषणा की कि मजबूत कृषि प्रथाओं और अनुकूल मानसून के कारण भारत ने ==2025-26== में ==3,785 लाख टन== का सर्वकालिक उच्च खाद्यान्न उत्पादन हासिल किया।",
+      "detailedPoints": [
+        "Total foodgrain production reached ==3,785 lakh tonnes== for the ==2025-26== period.",
+        "The surge reflects sustained growth in productivity across major cereal and pulse categories.",
+        "Government schemes focusing on input subsidies, irrigation, and credit support played a crucial role.",
+        "This record output bolsters India's buffer stocks and positions it strongly in international agricultural trade."
+      ],
+      "detailedPoints_te": [
+        "==2025-26== కాలానికి మొత్తం ఆహార ధాన్యాల ఉత్పత్తి ==3,785 లక్షల టన్నులకు== చేరుకుంది.",
+        "ఈ వృద్ధి ప్రధాన తృణధాన్యాలు మరియు పప్పుధాన్యాల వర్గాలలో ఉత్పాదకతను ప్రతిబింబిస్తుంది.",
+        "ఇన్పుట్ సబ్సిడీలు, నీటిపారుదల మరియు రుణ సహాయంపై దృష్టి సారించిన ప్రభుత్వ పథకాలు కీలక పాత్ర పోషించాయి.",
+        "ఈ రికార్డు ఉత్పత్తి భారతదేశ బఫర్ స్టాక్స్‌ను బలపరుస్తుంది."
+      ],
+      "detailedPoints_hi": [
+        "==2025-26== अवधि के लिए कुल खाद्यान्न उत्पादन ==3,785 लाख टन== तक पहुंच गया।",
+        "यह वृद्धि प्रमुख अनाज और दलहन श्रेणियों में उत्पादकता को दर्शाती है।",
+        "इनपुट सब्सिडी, सिंचाई और ऋण सहायता पर केंद्रित सरकारी योजनाओं ने महत्वपूर्ण भूमिका निभाई।",
+        "यह रिकॉर्ड उत्पादन भारत के बफर स्टॉक को मजबूत करता है।"
+      ],
+      "prelimsPointers": [
+        "Total foodgrain production in ==2025-26==: ==3,785 lakh tonnes==.",
+        "Significance: Highest-ever output recorded in Indian agricultural history.",
+        "Key driver: Enhanced minimum support prices, timely credit, and better irrigation.",
+        "Impact: Strengthens national food security and public distribution system (PDS) reserves."
+      ],
+      "prelimsPointers_te": [
+        "==2025-26== లో మొత్తం ఆహార ధాన్యాల ఉత్పత్తి: ==3,785 లక్షల టన్నులు==.",
+        "ప్రాముఖ్యత: భారతీయ వ్యవసాయ చరిత్రలో అత్యధిక ఉత్పత్తి.",
+        "ప్రధాన చోదకం: మెరుగైన కనీస మద్దతు ధరలు, సమయానికి రుణాలు.",
+        "ప్రభావం: జాతీయ ఆహార భద్రత మరియు పీడీఎస్ నిల్వలను బలపరుస్తుంది."
+      ],
+      "prelimsPointers_hi": [
+        "==2025-26== में कुल खाद्यान्न उत्पादन: ==3,785 लाख टन==।",
+        "महत्व: भारतीय कृषि इतिहास में अब तक का सबसे अधिक उत्पादन।",
+        "मुख्य चालक: बेहतर न्यूनतम समर्थन मूल्य और ऋण सहायता।",
+        "प्रभाव: राष्ट्रीय खाद्य सुरक्षा को मजबूत करना।"
+      ],
+      "mainsAngle": "Record foodgrain production highlights structural resilience in Indian agriculture. However, challenges like climate vulnerability, post-harvest losses, and agricultural diversification require persistent policy focus to ensure sustainable farmers' income.",
+      "mainsAngle_te": "రికార్డు స్థాయి ఆహార ధాన్యాల ఉత్పత్తి భారతీయ వ్యవసాయంలో నిర్మాణపరమైన స్థితిస్థాపకతను హైలైట్ చేస్తుంది. అయితే వాతావరణ మార్పులు, కోత అనంతర నష్టాల వంటి సవాళ్లను ఎదుర్కోవాలి.",
+      "mainsAngle_hi": "रिकॉर्ड खाद्यान्न उत्पादन भारतीय कृषि में संरचनात्मक लचीलेपन को उजागर करता है। हालांकि, जलवायु परिवर्तन और कटाई के बाद के नुकसान जैसी चुनौतियों पर ध्यान देना आवश्यक है।",
+      "mainsQuestion": "Examine the factors contributing to India's record foodgrain production in recent years. What structural reforms are needed to address agrarian distress alongside high output?",
+      "examTrap": "Do not confuse the 2025-26 production figures with earlier fiscal year estimates; ensure exact recall of ==3,785 lakh tonnes==.",
+      "examTrap_te": "==3,785 లక్షల టన్నుల== గణాంకాలను మునుపటి సంవత్సరాల అంచనాలతో గందరగోళానికి గురిచేయవద్దు.",
+      "examTrap_hi": "==3,785 लाख टन== के आंकड़ों को पिछले वर्षों के अनुमानों के साथ भ्रमित न करें।",
+      "keyTerms": [
+        "Foodgrain Production",
+        "3,785 lakh tonnes",
+        "2025-26",
+        "Agriculture Sector"
+      ]
+    },
+    {
+      "id": "ca-2027-01-02-05",
+      "title": "Andhra Pradesh moots ₹3,000-crore plan to clear crop insurance dues of 2022-23",
+      "title_te": "2022-23 పంటల बीमा బకాయిలను క్లియర్ చేయడానికి రూ. 3,000 కోట్ల ప్రణాళికను ప్రతిపాదించిన ఆంధ్రప్రదేశ్",
+      "title_hi": "आंध्र प्रदेश ने 2022-23 के फसल बीमा बकाया को चुकाने के लिए ₹3,000 करोड़ की योजना बनाई",
+      "region": "Andhra Pradesh",
+      "category": "Schemes & Welfare",
+      "gsPaper": "Prelims CA (30M) · Mains Paper-III (AP Agriculture & Welfare)",
+      "exams": [
+        "APPSC Group-I",
+        "APPSC Group-II"
+      ],
+      "date": "2027-01-02",
+      "sourceName": "The Hindu Andhra Pradesh",
+      "sourceUrl": "https://www.thehindu.com/news/national/andhra-pradesh/andhra-pradesh-moots-3000-crore-plan-to-clear-crop-insurance-dues-of-2022-23/article71880020.ece",
+      "whyInNews": "The Andhra Pradesh government proposed a ₹3,000-crore financial roadmap to clear pending crop insurance dues from the 2022-23 period.",
+      "whyInNews_te": "2022-23 కాలానికి సంబంధించిన పెండింగ్‌లో ఉన్న పంటల బీమా బకాయిలను చెల్లించడానికి ఆంధ్రప్రదేశ్ ప్రభుత్వం రూ. 3,000 కోట్ల ఆర్థిక ప్రణాళికను ప్రతిపాదించింది.",
+      "whyInNews_hi": "आंध्र प्रदेश सरकार ने 2022-23 की अवधि के लंबित फसल बीमा बकाए को चुकाने के लिए ₹3,000 करोड़ के वित्तीय रोडमैप का प्रस्ताव रखा।",
+      "summary": "Agriculture Minister Atchannaidu announced a ==₹3,000-crore== initiative to clear pending ==crop insurance dues from 2022-23==. Furthermore, the government confirmed that ==1.85 lakh farmers== have secured coverage for ==7.16 lakh acres== during the ongoing 2026-27 Rabi season, countering allegations of crop insurance discontinuation.",
+      "summary_te": "==2022-23 నాటి పంటల బీమా బకాయిలను== క్లియర్ చేయడానికి ==రూ. 3,000 కోట్ల== ప్రతిపాదనను వ్యవసాయ శాఖ మంత్రి అచ్చెన్నాయుడు ప్రకటించారు. అంతేకాకుండా, ప్రస్తుత ==2026-27 రబీ సీజన్‌లో 1.85 లక్షల మంది రైతులు 7.16 లక్షల ఎకరాలకు== బీమా రక్షణ పొందినట్లు మంత్రి ధృవీకరించారు.",
+      "summary_hi": "कृषि मंत्री किंजरापु अच्चनायडू ने ==2022-23 के फसल बीमा बकाए== को चुकाने के लिए ==₹3,000 करोड़== की पहल की घोषणा की। इसके अलावा, सरकार ने पुष्टि की कि चालू ==2026-27 रबी सीजन के दौरान 1.85 लाख किसानों ने 7.16 लाख एकड़== के लिए बीमा कवरेज सुरक्षित कर लिया है।",
+      "detailedPoints": [
+        "A financial outlay of ==₹3,000 crore== has been mooted to clear previous pending crop insurance arrears pertaining to ==2022-23==.",
+        "Agriculture Minister Atchannaidu dismissed claims regarding the scrapping of the crop insurance scheme in the state.",
+        "For the ==2026-27 Rabi season==, ==1.85 lakh farmers== have successfully secured coverage across ==7.16 lakh acres==.",
+        "The step aims to restore financial security and risk mitigation for agrarian communities."
+      ],
+      "detailedPoints_te": [
+        "==2022-23 నాటి== మునుపటి పెండింగ్ పంటల బీమా బకాయిలను క్లియర్ చేయడానికి ==రూ. 3,000 కోట్ల== ఆర్థిక కేటాయింపులను ప్రతిపాదించారు.",
+        "రాష్ట్రంలో పంటల బీమా పథకాన్ని రద్దు చేస్తున్నారనే ఆరోపణలను వ్యవసాయ మంత్రి అచ్చెన్నాయుడు ఖండించారు.",
+        "ప్రస్తుత ==2026-27 రబీ సీజన్== కోసం ==1.85 లక్షల మంది రైతులు 7.16 లక్షల ఎకరాల్లో== బీమా రక్షణను வெற்றవంతంగా పొందారు.",
+        "రైతులకు ఆర్థిక భద్రత మరియు నష్టపరిహార భద్రత కల్పించడం ఈ చర్య యొక్క ముఖ్య ఉద్దేశం."
+      ],
+      "detailedPoints_hi": [
+        "==2022-23== से संबंधित पिछले लंबित फसल बीमा बकाए को चुकाने के लिए ==₹3,000 करोड़== के वित्तीय परिव्यय का प्रस्ताव रखा गया है।",
+        "कृषि मंत्री किंजरापु अच्चनायडू ने राज्य में फसल बीमा योजना को बंद करने के दावों को खारिज कर दिया।",
+        "चालू ==2026-27 रबी सीजन== के लिए ==1.85 लाख किसानों ने 7.16 लाख एकड़== में कवरेज सुरक्षित कर लिया है।",
+        "इस कदम का उद्देश्य कृषि समुदायों के लिए वित्तीय सुरक्षा और जोखिम कम करना है।"
+      ],
+      "prelimsPointers": [
+        "Crop Insurance Dues Cleared Plan: ==₹3,000 crore (2022-23 period)==",
+        "Rabi 2026-27 Coverage: ==1.85 lakh farmers across 7.16 lakh acres==",
+        "Key State Portfolio: ==Agriculture Minister Atchannaidu==",
+        "Focus Sector: ==Agrarian Welfare and Risk Mitigation=="
+      ],
+      "prelimsPointers_te": [
+        "పంటల బీమా బకాయిల క్లియరెన్స్ ప్రణాళిక: ==రూ. 3,000 కోట్లు (2022-23 కాలం)==",
+        "రబీ 2026-27 కవరేజ్: ==7.16 లక్షల ఎకరాల్లో 1.85 లక్షల మంది రైతులు==",
+        "प्रमुख శాఖ మంత్రి: ==వ్యవసాయ మంత్రి అచ్చెన్నాయుడు==",
+        "ప్రధాన రంగం: ==రైతు సంక్షేమం మరియు నష్టపరిహార భద్రత=="
+      ],
+      "prelimsPointers_hi": [
+        "फसल बीमा बकाया निकासी योजना: ==₹3,000 करोड़ (2022-23 अवधि)==",
+        "रबी 2026-27 कवरेज: ==7.16 लाख एकड़ में 1.85 लाख किसान==",
+        "प्रमुख पोर्टफोलियो: ==कृषि मंत्री किंजरापु अच्चनायडू==",
+        "फोकस क्षेत्र: ==कृषि कल्याण और जोखिम कम करना=="
+      ],
+      "mainsAngle": "Crop insurance under schemes like PMFBY and state-backed add-ons serve as critical safety nets against climate shocks. Clearing historical arrears and maintaining active Rabi coverage demonstrates fiscal commitment towards agrarian resilience in Andhra Pradesh.",
+      "mainsAngle_te": "ప్రధాన్ మంత్రి ఫసల్ బీమా యోజన (PMFBY) మరియు రాష్ట్ర ప్రభుత్వ మద్దతుతో కూడిన పథకాల కింద పంటల బీమా అనేది వాతావరణ మార్పుల నుంచి రక్షణ కల్పించే కీలకమైన వలయం. పాత బకాయిలను క్లియర్ చేయడం మరియు రబీ కవరేజీని కొనసాగించడం ద్వారా ఆంధ్రప్రదేశ్‌లో వ్యవసాయ రంగ స్థిరత్వం పట్ల ప్రభుత్వ నిబద్ధత స్పష్టమవుతుంది.",
+      "mainsAngle_hi": "प्रधानमंत्री फसल बीमा योजना (PMFBY) और राज्य समर्थित योजनाओं के तहत फसल बीमा जलवायु झटकों के खिलाफ एक महत्वपूर्ण सुरक्षा कवच के रूप में कार्य करता है। पुराने बकाए को चुकाना और सक्रिय रबी कवरेज बनाए रखना आंध्र प्रदेश में कृषि लचीलेपन के प्रति वित्तीय प्रतिबद्धता को प्रदर्शित करता है।",
+      "mainsQuestion": "Evaluate the significance of crop insurance in mitigating agrarian distress in Andhra Pradesh, and analyze the state's recent interventions in clearing legacy dues.",
+      "examTrap": "Verify that the pending dues plan stands at ₹3,000 crore and pertains to the 2022-23 crop insurance cycle.",
+      "examTrap_te": "పెండింగ్ బకాయిల ప్రణాళిక రూ. 3,000 కోట్లు అని మరియు ఇది 2022-23 పంటల బీమా చక్రానికి చెందినదని నిర్ధారించుకోండి.",
+      "examTrap_hi": "सत्यापित करें कि लंबित बकाया योजना ₹3,000 करोड़ है और यह 2022-23 फसल बीमा चक्र से संबंधित है।",
+      "keyTerms": [
+        "AP Crop Insurance",
+        "Rabi 2026-27 Insurance",
+        "Atchannaidu",
+        "Agrarian Welfare AP"
+      ]
+    },
+    {
+      "id": "ca-2027-01-02-04",
+      "title": "Andhra Pradesh clears AirTrunk’s Rs 1.03-lakh crore data centre projects, 3,120 jobs expected",
+      "title_te": "రూ. 1.03 లక్షల కోట్ల ఎయిర్‌ట్రంక్ డేటా సెంటర్ ప్రాజెక్ట్‌లకు ఆమోదం తెలిపిన ఆంధ్రప్రదేశ్, 3,120 ఉద్యోగాలు అంచనా",
+      "title_hi": "आंध्र प्रदेश ने एयरट्रंक की ₹1.03 लाख करोड़ की डेटा सेंटर परियोजनाओं को मंजूरी दी, 3,120 नौकरियां संभावित",
+      "region": "Andhra Pradesh",
+      "category": "Economy & Banking",
+      "gsPaper": "Prelims CA (30M) · Mains Paper-III (AP Economy & Industrial Policy)",
+      "exams": [
+        "APPSC Group-I",
+        "APPSC Group-II",
+        "UPSC"
+      ],
+      "date": "2027-01-02",
+      "sourceName": "New Indian Express AP",
+      "sourceUrl": "https://www.newindianexpress.com/states/andhra-pradesh/2027/Jan/01/andhra-clears-airtrunks-rs-103-lakh-crore-data-centre-projects-3120-jobs-expected",
+      "whyInNews": "The Andhra Pradesh government approved hyperscale data centre projects by AirTrunk worth ₹1.03 lakh crore, projected to generate 3,120 direct jobs.",
+      "whyInNews_te": "రూ. 1.03 లక్షల కోట్ల పెట్టుబడితో ఎయిర్‌ట్రంక్ హైపర్‌స్కేల్ డేటా సెంటర్ ప్రాజెక్ట్‌లకు ఆంధ్రప్రదేశ్ ప్రభుత్వం ఆమోదం తెలిపింది, దీని ద్వారా 3,120 ఉద్యోగాలు లభిస్తాయని అంచనా.",
+      "whyInNews_hi": "आंध्र प्रदेश सरकार ने ₹1.03 लाख करोड़ के एयरट्रंक हाइपरस्केल डेटा सेंटर प्रोजेक्ट्स को मंजूरी दी, जिससे 3,120 प्रत्यक्ष रोजगार सृजित होने की उम्मीद है।",
+      "summary": "Andhra Pradesh has approved massive hyperscale data centre projects worth ==₹1.03 lakh crore== spearheaded by AirTrunk. The strategic investment is expected to create ==3,120 jobs==, significantly strengthening the state's digital infrastructure and cementing its status as an emerging tech and cloud hub.",
+      "summary_te": "ఎయిర్‌ట్రంక్ నేతృత్వంలో ==రూ. 1.03 లక్షల కోట్ల== భారీ హైపర్‌స్కేల్ డేటా సెంటర్ ప్రాజెక్ట్‌లకు ఆంధ్రప్రదేశ్ ఆమోదం తెలిపింది. ఈ వ్యూహాత్మక పెట్టుబడి ద్వారా ==3,120 ఉద్యోగాలు== సృష్టించబడతాయని, రాష్ట్ర డిజిటల్ మౌలిక సదుపాయాలు మరింత బలపడతాయని అంచనా.",
+      "summary_hi": "आंध्र प्रदेश ने एयरट्रंक द्वारा समर्थित ==₹1.03 लाख करोड़== के विशाल हाइपरस्केल डेटा सेंटर प्रोजेक्ट्स को मंजूरी दे दी है। इस रणनीतिक निवेश से ==3,120 नौकरियां== सृजित होने की उम्मीद है, जिससे राज्य के डिजिटल बुनियादी ढांचे को काफी मजबूती मिलेगी।",
+      "detailedPoints": [
+        "Project scale: Hyperscale data centre initiatives valued at ==₹1.03 lakh crore==.",
+        "Employment generation: Estimated creation of ==3,120 direct jobs== in the technology sector.",
+        "Strategic impact: Elevates Andhra Pradesh's IT infrastructure, positioning it alongside global cloud computing and data warehousing destinations.",
+        "Policy backing: Fast-track clearances reflect the state's aggressive push under its modern industrial and Ease of Doing Business frameworks."
+      ],
+      "detailedPoints_te": [
+        "ప్రాజెక్ట్ పరిమాణం: ==రూ. 1.03 లక్షల కోట్ల== విలువైన హైపర్‌స్కేల్ డేటా సెంటర్ ప్రాజెక్ట్‌లు.",
+        "ఉపాధి కల్పన: సాంకేతిక రంగంలో అంచనా వేయబడిన ==3,120 ప్రత్యక్ష ఉద్యోగాలు==.",
+        "వ్యూహాత్మక ప్రభావం: ఆంధ్రప్రదేశ్ ఐటీ మౌలిక సదుపాయాలను ఉన్నతీకరించి, ప్రపంచ క్లౌడ్ కంప్యూటింగ్ కేంద్రాల సరసన నిలబెడుతుంది.",
+        "పాలసీ మద్దతు: వేగవంతమైన అనుమతులు రాష్ట్ర ఆధునిక పారిశ్రామిక మరియు ఈజ్ ఆఫ్ డూయింగ్ బిజినెస్ విధానాలను ప్రతిబింబిస్తాయి."
+      ],
+      "detailedPoints_hi": [
+        "परियोजना का पैमाना: ==₹1.03 लाख करोड़== मूल्य की हाइपरस्केल डेटा सेंटर पहल।",
+        "रोजगार सृजन: प्रौद्योगिकी क्षेत्र में अनुमानित ==3,120 प्रत्यक्ष नौकरियां==।",
+        "रणनीतिक प्रभाव: आंध्र प्रदेश के आईटी बुनियादी ढांचे को ऊंचा उठाता है, इसे वैश्विक क्लाउड कंप्यूटिंग गंतव्यों के साथ रखता है।",
+        "नीति समर्थन: त्वरित मंजूरी राज्य के आधुनिक औद्योगिक और ईज ऑफ डूइंग बिजनेस ढांचे के तहत आक्रामक प्रयासों को दर्शाती है।"
+      ],
+      "prelimsPointers": [
+        "Company: ==AirTrunk==",
+        "Project Type: ==Hyperscale Data Centres==",
+        "Investment Value: ==₹1.03 lakh crore==",
+        "Expected Employment: ==3,120 jobs=="
+      ],
+      "prelimsPointers_te": [
+        "కంపెనీ: ==ఎయిర్‌ట్రంక్==",
+        "ప్రాజెక్ట్ రకం: ==హైపర్‌స్కేల్ డేటా సెంటర్లు==",
+        "పెట్టుబడి విలువ: ==రూ. 1.03 లక్షల కోట్లు==",
+        "అంచనా వేసిన ఉపాధి: ==3,120 ఉద్యోగాలు=="
+      ],
+      "prelimsPointers_hi": [
+        "कंपनी: ==एयरट्रंक==",
+        "परियोजना का प्रकार: ==हाइपरस्केल डेटा सेंटर==",
+        "निवेश मूल्य: ==₹1.03 लाख करोड़==",
+        "अपेक्षित रोजगार: ==3,120 नौकरियां=="
+      ],
+      "mainsAngle": "Digital infrastructure forms the bedrock of the knowledge economy. Attracting multi-billion-dollar hyperscale data centres positions Andhra Pradesh to capitalize on Artificial Intelligence, cloud storage demands, and high-tech manufacturing ecosystems.",
+      "mainsAngle_te": "జ్ఞాన ఆర్థిక వ్యవస్థకు డిజిటల్ మౌలిక సదుపాయాలు పునాది. బహుళ బిలియన్ డాలర్ల హైపర్‌స్కేల్ డేటా సెంటర్లను ఆకర్షించడం ద్వారా ఆర్టిఫిషియల్ ఇంటెలిజెన్స్, క్లౌడ్ స్టోరేజ్ డిమాండ్లు మరియు హై-టెక్ తయారీ పర్యావరణ వ్యవస్థలను అందిపుచ్చుకోవడానికి ఆంధ్రప్రదేశ్ సిద్ధమవుతోంది.",
+      "mainsAngle_hi": "डิจिटल बुनियादी ढांचा ज्ञान अर्थव्यवस्था की नींव है। मल्टी-बिलियन-डॉलर हाइपरस्केल डेटा सेंटर्स को आकर्षित करना आंध्र प्रदेश को आर्टिफिशियल इंटेलिजेंस, क्लाउड स्टोरेज मांगों और हाई-टेक विनिर्माण पारिस्थितिकी तंत्र का लाभ उठाने के लिए तैयार करता है।",
+      "mainsQuestion": "Examine the role of mega-scale digital investments, such as data centre approvals, in transforming Andhra Pradesh into a premier tech and investment destination in India.",
+      "examTrap": "Remember the investment size is ₹1.03 lakh crore; do not mix it with regular MSME or smaller industrial packages.",
+      "examTrap_te": "పెట్టుబడి పరిమాణం రూ. 1.03 లక్షల కోట్లు అని గుర్తుంచుకోండి; దీనిని సాధారణ ఎంఎస్‌ఎంఈ లేదా చిన్న పారిశ్రామిక ప్యాకేజీలతో కలపవద్దు.",
+      "examTrap_hi": "याद रखें कि निवेश का आकार ₹1.03 लाख करोड़ है; इसे नियमित एमएसएमई या छोटे औद्योगिक पैकेजों के साथ न मिलाएं।",
+      "keyTerms": [
+        "AirTrunk Data Centre",
+        "AP Industrial Policy",
+        "Hyperscale Cloud",
+        "Digital Infrastructure AP"
+      ]
+    },
+    {
+      "id": "ca-2027-01-02-03",
+      "title": "Andhra Pradesh creates strategic barytes reserves at Mangampeta for energy security, defence needs",
+      "title_te": "శక్తి భద్రత మరియు రక్షణ అవసరాల కోసం మంగంపేటలో వ్యూహాత్మక బరైటీస్ నిల్వలను సృష్టించిన ఆంధ్రప్రదేశ్",
+      "title_hi": "ऊर्जा सुरक्षा और रक्षा आवश्यकताओं के लिए आंध्र प्रदेश ने मंगमपेटा में रणनीतिक बैराइट्स भंडार बनाए",
+      "region": "Andhra Pradesh",
+      "category": "Economy & Banking",
+      "gsPaper": "Prelims CA (30M) · Mains Paper-III (AP Economy & Mineral Resources)",
+      "exams": [
+        "APPSC Group-I",
+        "APPSC Group-II"
+      ],
+      "date": "2027-01-02",
+      "sourceName": "New Indian Express AP",
+      "sourceUrl": "https://www.newindianexpress.com/states/andhra-pradesh/2027/Jan/01/andhra-creates-strategic-barytes-reserves-at-mangampeta-for-energy-security-defence-needs",
+      "whyInNews": "Andhra Pradesh established strategic barytes reserves at Mangampeta to bolster national energy security and cater to vital defence applications.",
+      "whyInNews_te": "జాతీయ శక్తి భద్రతను పెంపొందించడానికి మరియు కీలకమైన రక్షణ అవసరాలను తీర్చడానికి ఆంధ్రప్రదేశ్ ప్రభుత్వం మంగంపేటలో వ్యూహాత్మక బరైటీస్ నిల్వలను ఏర్పాటు చేసింది.",
+      "whyInNews_hi": "राष्ट्रीय ऊर्जा सुरक्षा को बढ़ावा देने और महत्वपूर्ण रक्षा अनुप्रयोगों को पूरा करने के लिए आंध्र प्रदेश ने मंगमपेटा में रणनीतिक बैराइट्स भंडार स्थापित किए।",
+      "summary": "Andhra Pradesh has strategically developed dedicated barytes reserves at ==Mangampeta== to ensure stable supplies for energy exploration and defence requirements. Mangampeta houses some of the world's largest deposits of barytes, serving as a critical mineral asset for the state and the country.",
+      "summary_te": "శక్తి అన్వేషణ మరియు రక్షణ అవసరాల కోసం స్థిరమైన సరఫరాలనుធేర్చడానికి ఆంధ్రప్రదేశ్ ప్రభుత్వం ==మంగంపేటలో== వ్యూహాత్మక బరైటీస్ నిల్వలను అభివృద్ధి చేసింది. మంగంపేట ప్రపంచంలోనే అతిపెద్ద బరైటీస్ నిల్వలను కలిగి ఉంది, ఇది రాష్ట్రానికి మరియు దేశానికి కీలకమైన ఖనిజ ఆస్తిగా పనిచేస్తుంది.",
+      "summary_hi": "आंध्र प्रदेश ने ऊर्जा अन्वेषण और रक्षा आवश्यकताओं के लिए स्थिर आपूर्ति सुनिश्चित करने के लिए ==मंगमपेटा== में रणनीतिक रूप से समर्पित बैराइट्स भंडार विकसित किए हैं। मंगमपेटा दुनिया के सबसे बड़े बैराइट्स भंडारों में से एक है, जो राज्य और देश के लिए एक महत्वपूर्ण खनिज संपत्ति के रूप में कार्य करता है।",
+      "detailedPoints": [
+        "Strategic reserves have been designated at ==Mangampeta==, a globally renowned barytes-rich belt.",
+        "The move is aimed at fortifying India's ==energy security== and meeting specialized industrial and defence requirements.",
+        "Barytes (barium sulfate) is extensively used as a weighting agent in oil and gas well drilling muds.",
+        "The initiative positions Andhra Pradesh as a key contributor to national strategic mineral self-reliance."
+      ],
+      "detailedPoints_te": [
+        "ప్రపంచవ్యాప్తంగా ప్రసిద్ధి చెందిన బరైటీస్ నిక్షేపాల ప్రాంతమైన ==మంగంపేటలో== వ్యూహాత్మక నిల్వలను కేటాయించారు.",
+        "భారతదేశం యొక్క ==శక్తి భద్రతను== బలోపేతం చేయడం మరియు ప్రత్యేక పారిశ్రామిక మరియు రక్షణ అవసరాలను తీర్చడం ఈ చర్య యొక్క ముఖ్య ఉద్దేశం.",
+        "బరైటీస్ (బేరియం సల్ఫేట్) చమురు మరియు గ్యాస్ బావుల డ్రిల్లింగ్ మడ్స్‌లో వెయిటింగ్ ఏజెంట్‌గా విస్తృతంగా ఉపయోగించబడుతుంది.",
+        "ఈ చొరవ ఆంధ్రప్రదేశ్‌ను జాతీయ వ్యూహాత్మక ఖనిజ స్వయంసమృద్ధిలో కీలక భాగస్వామిగా నిలబెడుతుంది."
+      ],
+      "detailedPoints_hi": [
+        "वैश्विक स्तर पर प्रसिद्ध बैराइट्स संपन्न क्षेत्र ==मंगमपेटा== में रणनीतिक भंडार नामित किए गए हैं।",
+        "इस कदम का उद्देश्य भारत की ==ऊर्जा सुरक्षा== को मजबूत करना और विशिष्ट औद्योगिक तथा रक्षा आवश्यकताओं को पूरा करना है।",
+        "बैराइट्स (बेरियम सल्फेट) का उपयोग तेल और गैस कुओं की ड्रिलिंग मड में वेटिंग एजेंट के रूप में बड़े पैमाने पर किया जाता है।",
+        "यह पहल आंध्र प्रदेश को राष्ट्रीय रणनीतिक खनिज आत्मनिर्भरता में एक प्रमुख योगदानकर्ता के रूप में स्थापित करती है।"
+      ],
+      "prelimsPointers": [
+        "Mineral Resource: ==Barytes (Barium Sulfate)==",
+        "Location: ==Mangampeta, Andhra Pradesh==",
+        "Primary Application: ==Oil/Gas drilling muds, Energy Security, Defence==",
+        "Global Significance: ==Mangampeta contains one of the largest barytes deposits worldwide=="
+      ],
+      "prelimsPointers_te": [
+        "ఖనిజ వనరు: ==బరైటీస్ (బేరియం సల్ఫేట్)==",
+        "ప్రాంతం: ==మంగంపేట, ఆంధ్రప్రదేశ్==",
+        "ప్రధాన ఉపయోగం: ==చమురు/గ్యాస్ డ్రిల్లింగ్ మడ్స్, శక్తి భద్రత, రక్షణ==",
+        "ప్రపంచ ప్రాముఖ్యత: ==మంగంపేట ప్రపంచంలోనే అతిపెద్ద బరైటీస్ నిల్వలను కలిగి ఉంది=="
+      ],
+      "prelimsPointers_hi": [
+        "खनिज संसाधन: ==बैराइट्स (बेरियम सल्फेट)==",
+        "स्थान: ==मंगमपेटा, आंध्र प्रदेश==",
+        "प्राथमिक अनुप्रयोग: ==तेल/गैस ड्रिलिंग मड, ऊर्जा सुरक्षा, रक्षा==",
+        "वैश्विक महत्व: ==मंगमपेटा में दुनिया के सबसे बड़े बैराइट्स भंडार मौजूद हैं=="
+      ],
+      "mainsAngle": "Mineral security is intertwined with national sovereignty. The creation of strategic mineral reserves at Mangampeta exemplifies how regional resource endowments in Andhra Pradesh contribute directly to India's macro-economic stability and geostrategic preparedness.",
+      "mainsAngle_te": "ఖనిజ భద్రత అనేది జాతీయ సార్వభౌమత్వంతో ముడిపడి ఉంది. మంగంపేటలో వ్యూహాత్మక ఖనిజ నిల్వల ఏర్పాటు ఆంధ్రప్రదేశ్‌లోని ప్రాంతీయ వనరుల లభ్యత భారతదేశ స్థూల ఆర్థిక స్థిరత్వానికి మరియు భౌగోళిక-వ్యూహాత్మక సన్నద్ధతకు ఏ విధంగా దోహదపడుతుందో వివరిస్తుంది.",
+      "mainsAngle_hi": "खनिज सुरक्षा राष्ट्रीय संप्रभुता से जुड़ी हुई है। मंगमपेटा में रणनीतिक खनिज भंडारों का सृजन यह उदाहरण प्रस्तुत करता है कि आंध्र प्रदेश में क्षेत्रीय संसाधन बंदोबस्ती भारत के व्यापक आर्थिक स्थिरता और भू-रणनीतिक तैयारियों में कैसे योगदान करती है।",
+      "mainsQuestion": "Discuss the strategic importance of mineral resources in Andhra Pradesh, focusing on Mangampeta barytes reserves and their significance for national energy security.",
+      "examTrap": "Remember that Mangampeta is famous for barytes, not bauxite (bauxite mining has been ruled out in Scheduled Agency areas).",
+      "examTrap_te": "మంగంపేట బాక్సైట్‌కు కాకుండా బరైటీస్‌కు ప్రసిద్ధి చెందిందని గుర్తుంచుకోండి (షెడ్యూల్డ్ ఏజెన్సీ ప్రాంతాలలో బాక్సైట్ తవ్వకాలను ప్రభుత్వం నిలిపివేసింది).",
+      "examTrap_hi": "याद रखें कि मंगमपेटा बॉ bauxite के लिए नहीं बल्कि बैराइट्स के लिए प्रसिद्ध है (अनुसूचित एजेंसी क्षेत्रों में बॉक्साइट खनन को प्रतिबंधित कर दिया गया है)।",
+      "keyTerms": [
+        "Mangampeta Barytes",
+        "Strategic Mineral Reserves",
+        "Energy Security",
+        "Andhra Pradesh Minerals"
+      ]
+    },
+    {
+      "id": "ca-2027-01-02-02",
+      "title": "New Year celebrations push up liquor sales in Andhra Pradesh by 58 per cent on Zero Night",
+      "title_te": "నూతన సంవత్సర వేడుకల సందర్భంగా ఆంధ్రప్రదేశ్‌లో 58 శాతం పెరిగిన మద్యం అమ్మకాలు",
+      "title_hi": "नए साल के जश्न पर आंध्र प्रदेश में शराब की बिक्री 58 प्रतिशत बढ़ी",
+      "region": "Andhra Pradesh",
+      "category": "Economy & Banking",
+      "gsPaper": "Prelims CA (30M) · Mains Paper-III (Indian Economy & AP Economy)",
+      "exams": [
+        "APPSC Group-I",
+        "APPSC Group-II"
+      ],
+      "date": "2027-01-02",
+      "sourceName": "The Hindu Andhra Pradesh",
+      "sourceUrl": "https://www.thehindu.com/news/national/andhra-pradesh/new-year-celebrations-push-up-liquor-sales-in-andhra-pradesh-by-58-per-cent-on-zero-night/article71880010.ece",
+      "whyInNews": "Andhra Pradesh recorded single-day liquor sales worth ₹272.20 crore on December 31, 2026, marking a 58% surge compared to regular days.",
+      "whyInNews_te": "డిసెంబర్ 31, 2026న ఆంధ్రప్రదేశ్‌లో ఒక్క రోజులోనే రూ. 272.20 కోట్ల విలువైన మద్యం అమ్ముడైంది, ఇది సాధారణ రోజులతో పోలిస్తే 58% ఎక్కువ.",
+      "whyInNews_hi": "आंध्र प्रदेश में 31 दिसंबर 2026 को एक ही दिन में ₹272.20 करोड़ की शराब की बिक्री दर्ज की गई, जो सामान्य दिनों की तुलना में 58% अधिक है।",
+      "summary": "Liquor sales in Andhra Pradesh witnessed a massive surge of ==58%== on Zero Night (December 31, 2026), generating a single-day revenue of ==₹272.20 crore==. This pushed the state's total annual liquor sales to ==₹33,983 crore==, with Visakhapatnam topping the district-wise sales chart.",
+      "summary_te": "జీరో నైట్ (డిసెంబర్ 31, 2026) సందర్భంగా ఆంధ్రప్రదేశ్‌లో మద్యం అమ్మకాలు ==58%== మేర భారీగా పెరిగాయి. దీని ద్వారా ఒక్క రోజులోనే ==₹272.20 కోట్ల== ఆదాయం సమకూరింది. దీంతో రాష్ట్ర వార్షిక మద్యం అమ్మకాలు ==₹33,983 కోట్లకు== చేరగా, విశాఖపట్నం జిల్లా అమ్మకాల్లో ప్రథమ స్థానంలో నిలిచింది.",
+      "summary_hi": "जीरो नाइट (31 दिसंबर 2026) को आंध्र प्रदेश में शराब की बिक्री में ==58%== की भारी वृद्धि देखी गई, जिससे एक ही दिन में ==₹272.20 करोड़== का राजस्व प्राप्त हुआ। इससे राज्य की कुल वार्षिक शराब की बिक्री ==₹33,983 करोड़== हो गई, जिसमें विशाखापत्तनम जिला बिक्री सूची में शीर्ष पर रहा।",
+      "detailedPoints": [
+        "Single-day liquor revenue on December 31, 2026 touched ==₹272.20 crore==, registering a ==58%== jump over standard daily volume.",
+        "Cumulative annual liquor sales for the state scaled up to ==₹33,983 crore==.",
+        "Visakhapatnam district emerged at the top of the consumption and sales chart across the state.",
+        "Agency tracts like Alluri Sitharama Raju (ASR) and Polavaram reported distinct localized variations in sale patterns."
+      ],
+      "detailedPoints_te": [
+        "డిసెంబర్ 31, 2026న ఒక్క రోజు మద్యం రాబడి ==₹272.20 కోట్లకు== చేరింది, ఇది సాధారణ రోజువారీ వాల్యూమ్‌తో పోలిస్తే ==58%== పెరుగుదలను నమోదు చేసింది.",
+        "రాష్ట్రానికి సంబంధించిన సంచిత వార్షిక మద్యం విక్రయాలు ==₹33,983 కోట్లకు== చేరుకున్నాయి.",
+        "రాష్ట్రవ్యాప్తంగా వినియోగం మరియు అమ్మకాల జాబితాలో విశాఖపట్నం జిల్లా అగ్రస్థానంలో నిలిచింది.",
+        "అల్లూరి సీతారామరాజు (ASR) మరియు పోలవరం వంటి ఏజెన్సీ ప్రాంతాలు విక్రయ సరళిలో విభిన్న స్థానిక వైవిధ్యాలను నమోదు చేశాయి."
+      ],
+      "detailedPoints_hi": [
+        "31 दिसंबर 2026 को एक दिन का शराब राजस्व ==₹272.20 करोड़== तक पहुंच गया, जो मानक दैनिक मात्रा की तुलना में ==58%== की छलांग दर्ज करता है।",
+        "राज्य के लिए संचयी वार्षिक शराब की बिक्री बढ़कर ==₹33,983 करोड़== हो गई।",
+        "विशाखापत्तनम जिला पूरे राज्य में खपत और बिक्री चार्ट में शीर्ष पर उभरा।",
+        "अल्लूरी सीताराम राजू (ASR) और पोलवराम जैसे एजेंसी क्षेत्रों ने बिक्री के पैटर्न में विशिष्ट स्थानीय बदलाव दर्ज किए।"
+      ],
+      "prelimsPointers": [
+        "Zero Night Single-Day Sales: ==₹272.20 crore (Dec 31, 2026)==",
+        "Percentage Surge: ==58% increase==",
+        "Total Annual Liquor Sales: ==₹33,983 crore==",
+        "Top District in Sales: ==Visakhapatnam=="
+      ],
+      "prelimsPointers_te": [
+        "జీరో నైట్ ఒక రోజు విక్రయాలు: ==₹272.20 కోట్లు (డిసెంబర్ 31, 2026)==",
+        "శాతం వృద్ధి: ==58% పెరుగుదల==",
+        "మొత్తం వార్షిక మద్యం విక్రయాలు: ==₹33,983 కోట్లు==",
+        "అమ్మకాలలో అగ్ర జిల్లా: ==విశాఖపట్నం=="
+      ],
+      "prelimsPointers_hi": [
+        "जीरो नाइट एक दिवसीय बिक्री: ==₹272.20 करोड़ (31 दिसंबर 2026)==",
+        "प्रतिशत वृद्धि: ==58% की वृद्धि==",
+        "कुल वार्षिक शराब की बिक्री: ==₹33,983 करोड़==",
+        "बिक्री में शीर्ष जिला: ==विशाखापत्तनम=="
+      ],
+      "mainsAngle": "Excise revenue forms a substantial component of the State's Own Tax Revenue (SOTR). Analyzing consumption trends helps evaluate fiscal management, public policy regarding prohibition or regulation, and socio-economic patterns in urban versus tribal belts.",
+      "mainsAngle_te": "ఎక్సైజ్ ఆదాయం రాష్ట్ర సొంత పన్ను రాబడిలో (SOTR) గణనీయమైన భాగం. వినియోగ పోకడలను విశ్లేషించడం ద్వారా ఆర్థిక నిర్వహణ, నిషేధం లేదా నియంత్రణపై ప్రభుత్వ విధానం మరియు పట్టణ వర్సెల్స్ గిరిజన ప్రాంతాల సామాజిక-ఆర్థిక సరళిని అంచనా వేయవచ్చు.",
+      "mainsAngle_hi": "उत्पाद शुल्क राजस्व राज्य के अपने कर राजस्व (SOTR) का एक बड़ा घटक है। उपभोग प्रवृत्तियों का विश्लेषण करने से वित्तीय प्रबंधन, निषेध या विनियमन के संबंध में सार्वजनिक नीति और शहरी बनाम आदिवासी बेल्ट में सामाजिक-आर्थिक पैटर्न का मूल्यांकन करने में मदद मिलती है।",
+      "mainsQuestion": "Examine the significance of excise revenue in Andhra Pradesh's fiscal architecture and discuss the impact of consumption spikes during festive milestones on state finances.",
+      "examTrap": "Verify that the annual sales figure stands at ₹33,983 crore; do not confuse it with GST or commercial tax receipts.",
+      "examTrap_te": "వార్షిక విక్రయాల గణాంకం రూ. 33,983 కోట్లుగా ఉందని నిర్ధారించుకోండి; దీనిని జీఎస్టీ లేదా వాణిజ్య పన్ను రాబడితో గందరగోళానికి గురిచేయవద్దు.",
+      "examTrap_hi": "सत्यापित करें कि वार्षिक बिक्री का आंकड़ा ₹33,983 करोड़ है; इसे जीएसटी या वाणिज्यिक कर प्राप्तियों के साथ भ्रमित न करें।",
+      "keyTerms": [
+        "AP Liquor Sales",
+        "Excise Revenue",
+        "Zero Night 2026",
+        "Visakhapatnam"
+      ]
+    },
+    {
+      "id": "ca-2027-01-02-01",
+      "title": "ACB to use AI to track assets held by benamis of corrupt officials: DG",
+      "title_te": "అవినీతి అధికారుల బినామీ ఆస్తులను గుర్తించడానికి ఆర్టిఫిషియల్ ఇంటెలిజెన్స్ (AI) ఉపయోగించనున్న ఏసీబీ: డీజీ",
+      "title_hi": "भ्रष्ट अधिकारियों के बेनामी परिसंपत्तियों को ट्रैक करने के लिए AI का उपयोग करेगा एसीबी: डीजी",
+      "region": "Andhra Pradesh",
+      "category": "Polity & Governance",
+      "gsPaper": "Prelims CA (30M) · Mains Paper-II (Polity & Governance)",
+      "exams": [
+        "APPSC Group-I",
+        "APPSC Group-II",
+        "UPSC"
+      ],
+      "date": "2027-01-02",
+      "sourceName": "The Hindu Andhra Pradesh",
+      "sourceUrl": "https://www.thehindu.com/news/national/andhra-pradesh/acb-to-use-ai-to-track-assets-held-by-benamis-of-corrupt-officials-dg/article71880360.ece",
+      "whyInNews": "Director General of the Anti-Corruption Bureau (ACB), Atul Singh, announced that AI tools will be deployed to trace disproportionate assets and benami holdings.",
+      "whyInNews_te": "అవినీతి నిరోధక శాఖ (ఏసీబీ) డైరెక్టర్ జనరల్ అతుల్ సింగ్, అక్రమాస్తులు మరియు బినామీ ఆస్తులను గుర్తించడానికి ఏఐ (AI) సాధనాలను ఉపయోగించనున్నట్లు ప్రకటించారు.",
+      "whyInNews_hi": "भ्रष्टाचार निरोधक ब्यूरो (एसीबी) के महानिदेशक अतुल सिंह ने घोषणा की कि अनुपातहीन संपत्ति और बेनामी होल्डिंग्स का पता लगाने के लिए AI उपकरणों का उपयोग किया जाएगा।",
+      "summary": "The Anti-Corruption Bureau (ACB) of Andhra Pradesh has reported an increase in the conviction rate to ==51.6% in 2026== while unearthing assets worth ==₹54.10 crore== across ==17== Disproportionate Assets (DA) cases. DG Atul Singh stated that cutting-edge ==Artificial Intelligence (AI)== will now be leveraged to track hidden benami assets of corrupt public servants.",
+      "summary_te": "ఆంధ్రప్రదేశ్ అవినీతి నిరోధక శాఖ (ACB) ==2026== నాటికి నేర నిరూపణ రేటును ==51.6%==కి పెంచినట్లు తెలిపింది మరియు ==17== అక్రమాస్తుల (DA) కేసుల్లో మొత్తం ==₹54.10 కోట్ల== విలువైన ఆస్తులను వెలికితీసింది. అవినీతి అధికారుల దాచిన బినామీ ఆస్తులను ట్రేస్ చేయడానికి అతధునిక ==ఆర్టిఫిషియల్ ఇంటెలిజెన్స్ (AI)== ను ఉపయోగించనున్నట్లు డీజీ అతుల్ సింగ్ తెలిపారు.",
+      "summary_hi": "आंध्र प्रदेश के भ्रष्टाचार निरोधक ब्यूरो (ACB) ने बताया है कि ==2026== में दोषसिद्धि दर बढ़कर ==51.6%== हो गई है, जबकि ==17== आय से अधिक संपत्ति (DA) मामलों में ==₹54.10 करोड़== मूल्य की संपत्ति का पता चला है। डीजी अतुल सिंह ने कहा कि भ्रष्ट अधिकारियों की छुपे हुए बेनामी संपत्तियों को ट्रैक करने के लिए अब अत्याधुनिक ==आर्टिफिशियल इंटेलिजेंस (AI)== का लाभ उठाया जाएगा।",
+      "detailedPoints": [
+        "The conviction rate achieved by the Anti-Corruption Bureau touched ==51.6% in 2026==, reflecting improved investigation and prosecution standards.",
+        "A total of ==17 Disproportionate Assets (DA)== cases were registered, leading to the unearthing of wealth worth ==₹54.10 crore==.",
+        "The bureau plans to integrate ==Artificial Intelligence (AI)== into its database analysis to seamlessly cross-verify land records, vehicle registrations, and financial transactions of suspects.",
+        "DG Atul Singh emphasized institutional reforms to root out corruption transparently under statutory frameworks."
+      ],
+      "detailedPoints_te": [
+        "అవినీతి నిరోధక శాఖ సాధించిన నేర నిరూపణ రేటు ==2026== నాటికి ==51.6%==కి చేరుకుంది, ఇది మెరుగైన దర్యాప్తు మరియు ప్రాసిక్యూషన్ ప్రమాణాలను ప్రతిబింబిస్తుంది.",
+        "మొత్తం ==17 అక్రమాస్తుల (DA)== కేసులు నమోదు చేయబడ్డాయి, దీని ద్వారా ==₹54.10 కోట్ల== విలువైన సంపద వెలుగులోకి వచ్చింది.",
+        "అనుమానితుల భూ రికార్డులు, వాహన రిజిస్ట్రేషన్లు మరియు ఆర్థిక లావాదేవీలను సజావుగా క్రాస్-వెరిఫై చేయడానికి ఏసీబీ తన డేటాబేస్ విశ్లేషణలో ==ఆర్టిఫిషియల్ ఇంటెలిజెన్స్ (AI)== ను అనుసంధానించాలని ప్రణాళిక వేసింది.",
+        "చట్టబద్ధమైన నిబంధనల ప్రకారం పారదర్శకంగా అవినీతిని నిర్మూలించడానికి సంస్థాగత సంస్కరణలను డీజీ అతుల్ సింగ్ నొక్కిచెప్పారు."
+      ],
+      "detailedPoints_hi": [
+        "भ्रष्टाचार निरोधक ब्यूरो द्वारा प्राप्त दोषसिद्धि दर ==2026== में ==51.6%== तक पहुंच गई, जो बेहतर जांच और अभियोजन मानकों को दर्शाती है।",
+        "कुल ==17 आय से अधिक संपत्ति (DA)== मामले दर्ज किए गए, जिससे ==₹54.10 करोड़== मूल्य की संपत्ति का पता चला।",
+        "ब्यूरो ने संदिग्धों के भूमि रिकॉर्ड, वाहन पंजीकरण और वित्तीय लेनदेन को निर्बाध रूप से क्रॉस-वैरिफाई करने के लिए अपने डेटाबेस विश्लेषण में ==आर्टिफिशियल इंटेलिजेंस (AI)== को एकीकृत करने की योजना बनाई है।",
+        "डीजी अतुल सिंह ने वैधानिक ढांचे के तहत पारदर्शी तरीके से भ्रष्टाचार को मिटाने के लिए संस्थागत सुधारों पर जोर दिया।"
+      ],
+      "prelimsPointers": [
+        "Organization: ==Anti-Corruption Bureau (ACB) Andhra Pradesh==",
+        "Key Official: DG ==Atul Singh==",
+        "Conviction Rate in 2026: ==51.6%==",
+        "DA Cases Asset Value Unearthed: ==₹54.10 crore across 17 cases=="
+      ],
+      "prelimsPointers_te": [
+        "సంస్థ: ==ఆంధ్రప్రదేశ్ అవినీతి నిరోధక శాఖ (ACB)==",
+        "ప్రధాన అధికారి: డీజీ ==అతుల్ సింగ్==",
+        "2026లో నేర నిరూపణ రేటు: ==51.6%==",
+        "వెలికితీసిన అక్రమాస్తుల విలువ: ==17 కేసుల్లో ₹54.10 కోట్లు=="
+      ],
+      "prelimsPointers_hi": [
+        "संगठन: ==भ्रष्टाचार निरोधक ब्यूरो (एसीबी) आंध्र प्रदेश==",
+        "प्रमुख अधिकारी: डीजी ==अतुल सिंह==",
+        "2026 में दोषसिद्धि दर: ==51.6%==",
+        "DA मामलों में खोजी गई संपत्ति का मूल्य: ==17 मामलों में ₹54.10 करोड़=="
+      ],
+      "mainsAngle": "The integration of Artificial Intelligence into anti-corruption frameworks marks a paradigm shift in governance, enhancing the administrative capacity of law enforcement agencies as enshrined under anti-corruption statutes like the Prevention of Corruption Act, 1988.",
+      "mainsAngle_te": "అవినీతి నిరోధక విధానాలలో ఆర్టిఫిషియల్ ఇంటెలిజెన్స్‌ను ఏకీకృతం చేయడం పాలనలో ఒక పెద్ద మార్పును సూచిస్తుంది. 1988 ప్రివెన్షన్ ఆఫ్ కరప్షన్ చట్టం వంటి చట్టాల క్రింద చట్ట అమలు సంస్థల పరిపాలనా సామర్థ్యాన్ని ఇది పెంచుతుంది.",
+      "mainsAngle_hi": "भ्रष्टाचार विरोधी ढांचे में आर्टिफिशियल इंटेलिजेंस का एकीकरण शासन में एक आदर्श बदलाव का प्रतीक है, जो भ्रष्टाचार निवारण अधिनियम, 1988 जैसे कानूनों के तहत कानून प्रवर्तन एजेंसियों की प्रशासनिक क्षमता को बढ़ाता है।",
+      "mainsQuestion": "Evaluate the role of digital transformation and Artificial Intelligence in enhancing the operational efficiency of anti-corruption agencies in India, with special reference to recent initiatives in Andhra Pradesh.",
+      "examTrap": "Do not confuse the 2026 conviction rate of 51.6% with total cases filed; it represents the successful prosecution conversion rate.",
+      "examTrap_te": "దాఖలైన మొత్తం కేసులతో 2026 నాటి 51.6% నేర నిరూపణ రేటును గందరగోళానికి గురిచేయవద్దు; ఇది విజయవంతమైన ప్రాసిక్యూషన్ మార్పిడి రేటును సూచిస్తుంది.",
+      "examTrap_hi": "कुल दर्ज मामलों के साथ 51.6% की 2026 दोषसिद्धि दर को भ्रमित न करें; यह सफल अभियोजन रूपांतरण दर को दर्शाता है।",
+      "keyTerms": [
+        "ACB Andhra Pradesh",
+        "Artificial Intelligence in Governance",
+        "Disproportionate Assets",
+        "Atul Singh"
+      ]
+    },
     {
       "id": "ca-2027-01-01-06",
       "title": "Trump announces Lee Zeldin as acting U.S. Ambassador to the UN",
@@ -1588,6 +2810,486 @@
   ],
   "flashcards": [
     {
+      "id": "fc-2027-01-02-04",
+      "articleId": "ca-2027-01-02-04",
+      "category": "International Relations",
+      "region": "International",
+      "sourceName": "The Hindu International",
+      "sourceUrl": "https://www.thehindu.com/news/international/us-allies-urged-restraint-before-strikes-on-iran/article71882521.ece",
+      "newsContext": "U.S. allies including Saudi Arabia and British Prime Minister Andy Burnham urged restraint ahead of strikes on Iran.",
+      "newsContext_te": "ఇరాన్‌పై దాడులకు ముందు సౌదీ అరేబియా మరియు బ్రిటన్ ప్రధాని ఆండీ బర్హామ్ సంయమనం పాటించాలని కోరారు.",
+      "newsContext_hi": "सउदी अरब और ब्रिटिश प्रधानमंत्री आंदी बर्नहम सहित अमेरिकी सहयोगियों ने ईरान पर हमलों से पहले संयम बरतने का आग्रह किया।",
+      "front": "Which British Prime Minister spoke with U.S. President Donald Trump to urge restraint in West Asia?",
+      "front_te": "పశ్చిమాసియాలో సంయమనం పాటించాలని అమెరికా అధ్యక్షుడిని కోరిన బ్రిటిష్ ప్రధాని ఎవరు?",
+      "front_hi": "पश्चिम एशिया में संयम बरतने के लिए अमेरिकी राष्ट्रपति से किस ब्रिटिश प्रधानमंत्री ने बात की?",
+      "back": "Andy Burnham",
+      "back_te": "ఆండీ బర్హామ్",
+      "back_hi": "आंदी बर्नहम",
+      "explanationPoints": [
+        "The call took place on Friday evening ahead of renewed military strikes.",
+        "Regional allies like Saudi Arabia also advocated diplomatic caution.",
+        "The goal was to prevent a wider regional war."
+      ],
+      "explanationPoints_te": [
+        "సైనిక దాడులకు ముందు శుక్రవారం సాయంత్రం ఈ సంభాషణ జరిగింది.",
+        "సౌదీ అరేబియా వంటి ప్రాంతీయ మిత్రదేశాలు కూడా దౌత్యపరమైన సంయమనాన్ని కోరాయి.",
+        "ప్రాంతీయ యుద్ధాన్ని నివారించడం దీని ఉద్దేశం."
+      ],
+      "explanationPoints_hi": [
+        "यह बातचीत सैन्य हमलों से पहले शुक्रवार शाम को हुई थी।",
+        "सउदी अरब जैसे क्षेत्रीय सहयोगियों ने भी कूटनीतिक संयम की वकालत की।",
+        "इसका उद्देश्य व्यापक क्षेत्रीय युद्ध को रोकना था।"
+      ]
+    },
+    {
+      "id": "fc-2027-01-02-03",
+      "articleId": "ca-2027-01-02-03",
+      "category": "International Relations",
+      "region": "International",
+      "sourceName": "The Hindu International",
+      "sourceUrl": "https://www.thehindu.com/news/international/us-prepares-for-possible-second-round-of-strikes-in-cuba-wsj-reports/article71881530.ece",
+      "newsContext": "The Pentagon is moving offensive military equipment into place for potential strikes in Cuba.",
+      "newsContext_te": "క్యూబాలో సంభావ్య దాడుల కోసం పెంటగాన్ సైనిక పరికరాలను మోహరిస్తోంది.",
+      "newsContext_hi": "पेंटागन क्यूबा में संभावित हमलों के लिए सैन्य उपकरणों को तैनात कर रहा है।",
+      "front": "Which U.S. defense body is positioning equipment for potential second-round strikes in Cuba?",
+      "front_te": "క్యూబాలో రెండవ విడత దాడుల కోసం సైనిక పరికరాలను మోహరిస్తున్న అమెరికా రక్షణ సంస్థ ఏది?",
+      "front_hi": "क्यूबा में संभावित हमलों के लिए कौन सा अमेरिकी रक्षा निकाय उपकरण तैनात कर रहा है?",
+      "back": "The Pentagon",
+      "back_te": "పెంటగాన్",
+      "back_hi": "पेंटागन",
+      "explanationPoints": [
+        "U.S. President Donald Trump ordered earlier actions against drone sites.",
+        "Cuba stated its bombed sites were strictly for defense.",
+        "Strategic tensions remain high in the Caribbean."
+      ],
+      "explanationPoints_te": [
+        "అధ్యక్షుడు డొనాల్డ్ ట్రంప్ డ్రోన్ కేంద్రాలపై చర్యలకు ఆదేశించారు.",
+        "బాంబు దాడికి గురైన కేంద్రాలు రక్షణ కోసమేనని క్యూబా తెలిపింది.",
+        "కరీబియన్ ప్రాంతంలో ఉద్రిక్తతలు కొనసాగుతున్నాయి."
+      ],
+      "explanationPoints_hi": [
+        "राष्ट्रपति डोनाल्ड ट्रम्प ने ड्रोन स्थलों के खिलाफ कार्रवाई का आदेश दिया था।",
+        "क्यूबा ने कहा कि उसके स्थल केवल रक्षा के लिए थे।",
+        "कैरेबियन में रणनीतिक तनाव बना हुआ है।"
+      ]
+    },
+    {
+      "id": "fc-2027-01-02-02",
+      "articleId": "ca-2027-01-02-02",
+      "category": "International Relations",
+      "region": "International",
+      "sourceName": "The Hindu International",
+      "sourceUrl": "https://www.thehindu.com/news/international/six-killed-20-injured-in-clashes-between-awami-league-activists-security-forces-in-bangladesh/article71881671.ece",
+      "newsContext": "Violent clashes between security forces and Awami League activists in Bangladesh resulted in six deaths.",
+      "newsContext_te": "బంగ్లాదేశ్‌లో భద్రతా బలగాలకు మరియు అవామీ లీగ్ కార్యకర్తలకు మధ్య జరిగిన హింసాత్మక ఘర్షణల్లో ఆరుగురు మరణించారు.",
+      "newsContext_hi": "बांग्लादेश में सुरक्षा बलों और अवामी लीग के कार्यकर्ताओं के बीच हुई हिंसक झड़पों में छह लोगों की मौत हो गई।",
+      "front": "Which political party's activists clashed with security forces in Bangladesh, resulting in six deaths on January 2, 2027?",
+      "front_te": "జనవరి 2, 2027న బంగ్లాదేశ్‌లో భద్రతా బలగాలతో ఘర్షణ పడిన రాజకీయ పార్టీ ఏది?",
+      "front_hi": "2 जनवरी 2027 को बांग्लादेश में सुरक्षा बलों के साथ किस राजनीतिक दल के कार्यकर्ताओं की झड़प हुई?",
+      "back": "The Awami League",
+      "back_te": "అవామీ లీగ్",
+      "back_hi": "अवामी लीग",
+      "explanationPoints": [
+        "Activities of the Awami League remain officially banned in Bangladesh.",
+        "Clashes resulted in 6 deaths and 20 injuries.",
+        "State authorities intensified the security crackdown."
+      ],
+      "explanationPoints_te": [
+        "బంగ్లాదేశ్‌లో అవామీ లీగ్ కార్యకలాపాలపై అధికారిక నిషేధం ఉంది.",
+        "ఈ ఘర్షణల్లో 6 మంది మృతి చెందగా 20 మంది గాయపడ్డారు.",
+        "ప్రభుత్వ అధికారులు భద్రతా చర్యలను తీవ్రతరం చేశారు."
+      ],
+      "explanationPoints_hi": [
+        "बांग्लादेश में अवामी लीग की गतिविधियों पर आधिकारिक प्रतिबंध है।",
+        "इन झड़पों में 6 लोगों की मौत और 20 घायल हुए।",
+        "सरकारी अधिकारियों ने सुरक्षा कार्रवाई तेज कर दी है।"
+      ]
+    },
+    {
+      "id": "fc-2027-01-02-01",
+      "articleId": "ca-2027-01-02-01",
+      "category": "International Relations",
+      "region": "International",
+      "sourceName": "The Hindu International",
+      "sourceUrl": "https://www.thehindu.com/news/international/us-america-trump-israel-strikes-on-iran-on-january-2-2027-toll-updates/article71881679.ece",
+      "newsContext": "U.S. and Israel launched joint military strikes on Iran on January 2, 2027.",
+      "newsContext_te": "జనవరి 2, 2027న అమెరికా మరియు ఇజ్రాయెల్ దేశాలు ఇరాన్‌పై సంయుక్త సైనిక దాడులను ప్రారంభించాయి.",
+      "newsContext_hi": "2 जनवरी 2027 को अमेरिका और इज़राइल ने ईरान पर संयुक्त सैन्य हमले शुरू किए।",
+      "front": "Which two nations launched coordinated missile, aerial, and drone attacks on Iran on January 2, 2027?",
+      "front_te": "జనవరి 2, 2027న ఇరాన్‌పై సమన్వయ క్షిపణి మరియు డ్రోన్ దాడులను ప్రారంభించిన రెండు దేశాలు ఏవి?",
+      "front_hi": "2 जनवरी 2027 को किन दो देशों ने ईरान पर समन्वित मिसाइल और ड्रोन हमले किए?",
+      "back": "The United States and Israel",
+      "back_te": "అమెరికా మరియు ఇజ్రాయెల్",
+      "back_hi": "अमेरिका और इज़राइल",
+      "explanationPoints": [
+        "U.S. President Donald Trump confirmed the joint military campaign.",
+        "The strikes targeted nuclear capacities and military infrastructure in Iran.",
+        "The action followed the conclusion that diplomacy had run its course."
+      ],
+      "explanationPoints_te": [
+        "అమెరికా అధ్యక్షుడు డొనాల్డ్ ట్రంప్ సంయుక్త సైనిక దాడిని ధృవీకరించారు.",
+        "ఈ దాడులు ఇరాన్‌లోని అణు సామర్థ్యాలు మరియు సైనిక స్థావరాలను లక్ష్యంగా చేసుకున్నాయి.",
+        "చర్చలు విఫలమైన తర్వాత ఈ చర్య తీసుకోబడింది."
+      ],
+      "explanationPoints_hi": [
+        "अमेरिकी राष्ट्रपति डोनाल्ड ट्रम्प ने संयुक्त सैन्य अभियान की पुष्टि की।",
+        "इन हमलों का लक्ष्य ईरान की परमाणु क्षमता और सैन्य बुनियादी ढांचा था।",
+        "यह कार्रवाई कूटनीति के विफल होने के बाद की गई।"
+      ]
+    },
+    {
+      "id": "fc-2027-01-02-06",
+      "articleId": "ca-2027-01-02-08",
+      "category": "Polity & Governance",
+      "region": "National",
+      "sourceName": "www.pib.gov.in",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5VOC1GNlM2QnNZOXp6Q01YakdYZFM0Qmw2bVpIbC1paFNBczlJYWNCSldlY3EyRzBkTUdueXNsZkZMaTI2MlBNLUdzYUJxMW5GcjlCZjhnVmJNdTdMYkg3d2ctNlZ3UC1HZ3cw?oc=5",
+      "newsContext": "UIDAI extends fee waiver for citizen Aadhaar updates.",
+      "newsContext_te": "పౌరుల ఆధార్ అప్‌డేట్ల కోసం రుసుము మినహాయింపును పొడిగించిన UIDAI.",
+      "newsContext_hi": "UIDAI ने नागरिकों के आधार अपडेट के लिए शुल्क छूट बढ़ाई।",
+      "front": "Till what date has UIDAI extended the free email update facility through the Aadhaar mobile app?",
+      "front_te": "ఆధార్ మొబైల్ యాప్ ద్వారా ఉచిత ఈమెయిల్ అప్‌డేట్ సదుపాయాన్ని UIDAI ఏ తేదీ వరకు పొడిగించింది?",
+      "front_hi": "UIDAI ने आधार मोबाइल ऐप के माध्यम से मुफ्त ईमेल अपडेट सुविधा किस तारीख तक बढ़ाई है?",
+      "back": "December 31, 2027",
+      "back_te": "డిసెంబర్ 31, 2027",
+      "back_hi": "31 दिसंबर 2027",
+      "explanationPoints": [
+        "Waiver of charges for email address updates.",
+        "Available via the official Aadhaar mobile app.",
+        "Aims to enhance data accuracy and digital self-service."
+      ],
+      "explanationPoints_te": [
+        "ఈమెయిల్ చిరునామా అప్‌డేట్‌ల కోసం రుసుము మినహాయింపు.",
+        "అధికారిక ఆధార్ మొబైల్ యాప్ ద్వారా అందుబాటులో ఉంది.",
+        "డేటా కచ్చితత్వాన్ని పెంచడం లక్ష్యం."
+      ],
+      "explanationPoints_hi": [
+        "ईमेल पते के अपडेट के लिए शुल्क की छूट।",
+        "आधिकारिक आधार मोबाइल ऐप के माध्यम से उपलब्ध।",
+        "डेटा सटीकता बढ़ाना इसका उद्देश्य है।"
+      ]
+    },
+    {
+      "id": "fc-2027-01-02-05",
+      "articleId": "ca-2027-01-02-07",
+      "category": "Defence & Security",
+      "region": "National",
+      "sourceName": "News On AIR",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQcWJqNUExckh2QXNwdWxqQklHeW5DUDJyRndFZjlGN0htQTRZYmZyNXFkRmx6RGh2eDJ0TWVUYUdjUm0yaDVGQmdUalFYeXNIaTlVd1FUWDRaQVptSi1qSDE0WUtVWWlJYUZza0pUMnlUSGJTOEc0X3NFSzlFYjNBQjRQUjc5Nl85bWxHNjYxcDVaREd6NF9HRkliSk9sbjhyMGFKel9ybGNTMDNuLWc?oc=5",
+      "newsContext": "Annual diplomatic exchange between India and Pakistan.",
+      "newsContext_te": "భారత్ మరియు పాకిస్తాన్ మధ్య వార్షిక దౌత్య మార్పిడి.",
+      "newsContext_hi": "भारत और पाकिस्तान के बीच वार्षिक राजनयिक आदान-प्रदान।",
+      "front": "Since which year has the annual exchange of nuclear installations lists taken place between India and Pakistan?",
+      "front_te": "భారత్ మరియు పాకిస్తాన్ మధ్య అణు స్థాపనల జాబితాల వార్షిక మార్పిడి ఏ సంవత్సరం నుండి జరుగుతోంది?",
+      "front_hi": "भारत और पाकिस्तान के बीच परमाणु प्रतिष्ठानों की सूचियों का वार्षिक आदान-प्रदान किस वर्ष से हो रहा है?",
+      "back": "1992 (pursuant to the 1988 agreement)",
+      "back_te": "1992 (1988 ఒప్పందం ప్రకారం)",
+      "back_hi": "1992 (1988 के समझौते के अनुसार)",
+      "explanationPoints": [
+        "Conducted annually on January 1st.",
+        "Governed by the bilateral agreement prohibiting attacks against nuclear installations.",
+        "Exchanged simultaneously in New Delhi and Islamabad."
+      ],
+      "explanationPoints_te": [
+        "ప్రతి సంవత్సరం జనవరి 1 న నిర్వహించబడుతుంది.",
+        "అణు స్థాపనలపై దాడులను నిషేధించే ద్వైపాక్షిక ఒప్పందం ద్వారా నిర్వహించబడుతుంది.",
+        "న్యూఢిల్లీ మరియు ఇస్లామాబాద్‌లలో ఏకకాలంలో మార్పిడి జరుగుతుంది."
+      ],
+      "explanationPoints_hi": [
+        "प्रत्येक वर्ष 1 जनवरी को आयोजित।",
+        "परमाणु प्रतिष्ठानों पर हमलों के निषेध द्विपक्षीय समझौते द्वारा शासित।",
+        "नई दिल्ली और इस्लामाबाद में एक साथ आदान-प्रदान।"
+      ]
+    },
+    {
+      "id": "fc-2027-01-02-04",
+      "articleId": "ca-2027-01-02-04",
+      "category": "Environment & Geography",
+      "region": "National",
+      "sourceName": "News On AIR",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxONWN6ZWpsTXhLVkRoSHE4Uk9mbWhoTnJUNHZWM1pLelNWb0wwcjZyMXAwTmhJUjc2WkFFM3JZSFZmeld1UTBRZE9wQ2JGOXEwdXlFWEczRVlHNlozaWlkVlFBRW15NUhwX3hvVFU0WGx5T3NqdGdTUEdkR1JPZjY1SkpzaThOR0FBZmg0SFZOVGZ6VFNlRHFzcUV5a1JNQm1ONFZIWXBlLU55V3ZFT0V4N3k2YVhVVTYxZHJCVU5hc0lqSnpiYlpVSXo0RHhRNE5lY0lXT3JkUHp4MkNGdGdCb2VGSW9UVGxHTlFzYjJPbnBqck9nN0E?oc=5",
+      "newsContext": "India adds emission-intensive sectors to carbon trading framework.",
+      "newsContext_te": "కార్బన్ ట్రేడింగ్ ఫ్రేమ్‌వర్క్‌లో ఉద్గారాల పరిశ్రమలను చేర్చిన భారత్.",
+      "newsContext_hi": "भारत ने कार्बन ट्रेडिंग फ्रेमवर्क में उच्च उत्सर्जन वाले क्षेत्रों को जोड़ा।",
+      "front": "Which heavy industry sector was recently included under the Carbon Credit Trading Scheme?",
+      "front_te": "ఇటీవల కార్బన్ క్రెడిట్ ట్రేడింగ్ పథకం కింద ఏ భారీ పరిశ్రమ రంగం చేర్చబడింది?",
+      "front_hi": "हाल ही में किस भारी उद्योग क्षेत्र को कार्बन क्रेडिट ट्रेडिंग योजना के तहत शामिल किया गया?",
+      "back": "Iron and Steel Sector",
+      "back_te": "ఇనుము మరియు ఉక్కు రంగం",
+      "back_hi": "लौह और इस्पात क्षेत्र",
+      "explanationPoints": [
+        "Aimed at industrial decarbonisation.",
+        "Sets emission intensity targets for heavy industries.",
+        "Supports net-zero climate goals."
+      ],
+      "explanationPoints_te": [
+        "పారిశ్రామిక డీకార్బనైజేషన్‌ను లక్ష్యంగా పెట్టుకుంది.",
+        "భారీ పరిశ్రమలకు ఉద్గార తీవ్రత లక్ష్యాలను నిర్దేశిస్తుంది.",
+        "నికర-సున్నా వాతావరణ లక్ష్యాలకు మద్దతు ఇస్తుంది."
+      ],
+      "explanationPoints_hi": [
+        "औद्योगिक डीकार्बोनाइजेशन का लक्ष्य।",
+        "भारी उद्योगों के लिए उत्सर्जन तीव्रता लक्ष्य निर्धारित करता है।",
+        "नेट-जीरो जलवायु लक्ष्यों का समर्थन करता है।"
+      ]
+    },
+    {
+      "id": "fc-2027-01-02-03",
+      "articleId": "ca-2027-01-02-03",
+      "category": "Polity & Governance",
+      "region": "National",
+      "sourceName": "www.pib.gov.in",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB2Z1poWVZOSHBQSDIwWUxucGtKMlVJUnQ4TmxEYzNwNnM5eTdTOVAyTWVqdXk0WV9rMVRBREp1X3UwckpTRnNodnhWMkFibGdrbnl5eF9sTUlnZENNZHQ0ZVhZV2JmcG05?oc=5",
+      "newsContext": "New appointment to head the Central Board of Direct Taxes.",
+      "newsContext_te": "సెంట్రల్ బోర్డ్ ఆఫ్ డైరెక్ట్ టాక్సెస్ అధిపతిగా కొత్త నియామకం.",
+      "newsContext_hi": "केंद्रीय प्रत्यक्ष कर बोर्ड के प्रमुख के रूप में नई नियुक्ति।",
+      "front": "Who took charge as the Chairman of CBDT in January 2027?",
+      "front_te": "జనవరి 2027 లో CBDT చైర్మన్‌గా ఎవరు బాధ్యతలు స్వీకరించారు?",
+      "front_hi": "जनवरी 2027 में CBDT के अध्यक्ष के रूप में किसने कार्यभार संभाला?",
+      "back": "Shri Sunil Kumar Singh",
+      "back_te": "శ్రీ సునీల్ కుమార్ సింగ్",
+      "back_hi": "श्री सुनील कुमार सिंह",
+      "explanationPoints": [
+        "Assumed charge as Chairman of CBDT.",
+        "Functions under the Department of Revenue, Ministry of Finance.",
+        "Key statutory body for direct taxes in India."
+      ],
+      "explanationPoints_te": [
+        "CBDT చైర్మన్‌గా బాధ్యతలు స్వీకరించారు.",
+        "ఆర్థిక మంత్రిత్వ శాఖ రెవెన్యూ శాఖ పరిధిలో పనిచేస్తుంది.",
+        "ప్రత్యక్ష పన్నుల కోసం కీలకమైన చట్టబద్ధమైన సంస్థ."
+      ],
+      "explanationPoints_hi": [
+        "CBDT के अध्यक्ष के रूप में पदभार संभाला।",
+        "वित्त मंत्रालय के राजस्व विभाग के अंतर्गत कार्य करता है।",
+        "प्रत्यक्ष करों के लिए प्रमुख सांविधिक निकाय।"
+      ]
+    },
+    {
+      "id": "fc-2027-01-02-02",
+      "articleId": "ca-2027-01-02-02",
+      "category": "Polity & Governance",
+      "region": "National",
+      "sourceName": "News On AIR",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNWkR0eWRXbTlPWmJzdFowYjlPYlI5MHBhNEhDOTFBOWZPWmprYU9ObE4tNk91MUJXTnVZWHlGaVlXUUJnbTVjajAyRmRLa1RaWUl6RnRHQ0hYNGFzenZkRW9xNER1Q0dpMUZ2by1adGxaSjVSVkYydVZUekdPQ2JMRUR2VGs0RHdHT2xiWENfRGRmUFJleTlhbl93d211MFVFUTdaT2E0Zmt5M0oxOG50NzRNOUlvampfZUE?oc=5",
+      "newsContext": "New Delimitation Commission constituted by the Centre.",
+      "newsContext_te": "కేంద్రం చేత కొత్త డీలిమిటేషన్ కమిషన్ ఏర్పాటు చేయబడింది.",
+      "newsContext_hi": "केंद्र द्वारा नए परिसीमन आयोग का गठन किया गया।",
+      "front": "Who has been appointed as the Chairperson of the Delimitation Commission?",
+      "front_te": "డీలిమిటేషన్ కమిషన్ చైర్‌పర్సన్‌గా ఎవరు నియమితులయ్యారు?",
+      "front_hi": "परिसीमन आयोग के अध्यक्ष के रूप में किसे नियुक्त किया गया है?",
+      "back": "Justice Satish Chandra Sharma (Former Supreme Court Judge)",
+      "back_te": "జస్టిస్ సతీష్ చంద్ర శర్మ (సుప్రీంకోర్టు మాజీ న్యాయమూర్తి)",
+      "back_hi": "न्यायमूर्ति सतीश चंद्र शर्मा (सर्वोच्च न्यायालय के पूर्व न्यायाधीश)",
+      "explanationPoints": [
+        "Head of the newly constituted Delimitation Commission.",
+        "Tasked with redrawing Lok Sabha and Assembly constituencies.",
+        "Operates under constitutional provisions."
+      ],
+      "explanationPoints_te": [
+        "కొత్తగా ఏర్పడిన డీలిమిటేషన్ కమిషన్ అధిపతి.",
+        "లోక్‌సభ మరియు అసెంబ్లీ నియోజకవర్గాలను పునర్వ్యాఖ్యానం చేయడం బాధ్యత.",
+        "రాజ్యాంగ నిబంధనల ప్రకారం పనిచేస్తుంది."
+      ],
+      "explanationPoints_hi": [
+        "नवनिर्मित परिसीमन आयोग के प्रमुख।",
+        "लोकसभा और विधानसभा क्षेत्रों का पुनर्निर्धारण करना।",
+        "संवैधानिक प्रावधानों के तहत कार्य करता है।"
+      ]
+    },
+    {
+      "id": "fc-2027-01-02-01",
+      "articleId": "ca-2027-01-02-01",
+      "category": "Economy & Banking",
+      "region": "National",
+      "sourceName": "News On AIR",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNLXo4d292MUViODlCWkF3cEVmS3M5QWVYQkFOQ0dyRnlwUXpIb2ExNVg2UDA5dmNvMzdteF9nc2ZvWEdTRmpma2NQeUNUcmFObmxRdjJIMkxqS3BsdjZLWkFYQXV5X0hIVzlNUVUycW1NckNUY2NjdFduVENFYkRPU25uZnJWSUQzMVJrM0t4WV9TWThTeFp2Vy1OcVByTU9XQU9Dd21lMA?oc=5",
+      "newsContext": "India recorded its highest-ever foodgrain production in 2025-26.",
+      "newsContext_te": "==2025-26== లో భారతదేశం అత్యధిక ఆహార ధాన్యాల ఉత్పత్తిని నమోదు చేసింది.",
+      "newsContext_hi": "भारत ने ==2025-26== में सबसे अधिक खाद्यान्न उत्पादन दर्ज किया।",
+      "front": "What was India's total foodgrain production in 2025-26?",
+      "front_te": "==2025-26== లో భారతదేశం మొత్తం ఆహార ధాన్యాల ఉత్పత్తి ఎంత?",
+      "front_hi": "वर्ष ==2025-26== में भारत का कुल खाद्यान्न उत्पादन कितना था?",
+      "back": "3,785 lakh tonnes",
+      "back_te": "==3,785 లక్షల టన్నులు==",
+      "back_hi": "==3,785 लाख टन==",
+      "explanationPoints": [
+        "Record-breaking agricultural output for 2025-26.",
+        "Reflects strong productivity across cereals and pulses.",
+        "Strengthens national food security reserves."
+      ],
+      "explanationPoints_te": [
+        "==2025-26== కోసం రికార్డు సృష్టించే వ్యవసాయ ఉత్పత్తి.",
+        "ధాన్యాలు మరియు పప్పుధాన్యాలలో బలమైన ఉత్పాదకత.",
+        "జాతీయ ఆహార భద్రత నిల్వలను బలపరుస్తుంది."
+      ],
+      "explanationPoints_hi": [
+        "वर्ष ==2025-26== के लिए रिकॉर्ड तोड़ कृषि उत्पादन।",
+        "अनाजों और दालों में मजबूत उत्पादकता को दर्शाता है।",
+        "राष्ट्रीय खाद्य सुरक्षा भंडार को मजबूत करता है।"
+      ]
+    },
+    {
+      "id": "fc-2027-01-02-05",
+      "articleId": "ca-2027-01-02-05",
+      "category": "Schemes & Welfare",
+      "region": "Andhra Pradesh",
+      "sourceName": "The Hindu Andhra Pradesh",
+      "sourceUrl": "https://www.thehindu.com/news/national/andhra-pradesh/andhra-pradesh-moots-3000-crore-plan-to-clear-crop-insurance-dues-of-2022-23/article71880020.ece",
+      "newsContext": "AP mooted a ₹3,000-crore plan to clear crop insurance dues of 2022-23.",
+      "newsContext_te": "2022-23 పంటల బీమా బకాయిలను క్లియర్ చేయడానికి ఏపీ రూ. 3,000 కోట్ల ప్రణాళికను ప్రతిపాదించింది.",
+      "newsContext_hi": "एपी ने 2022-23 के फसल बीमा बकाया को चुकाने के लिए ₹3,000 करोड़ की योजना बनाई।",
+      "front": "How much financial outlay has Andhra Pradesh mooted to clear pending crop insurance dues of the 2022-23 period?",
+      "front_te": "2022-23 కాలానికి సంబంధించిన పెండింగ్ పంటల బీమా బకాయిలను క్లియర్ చేయడానికి ఆంధ్రప్రదేశ్ ఎంత ఆర్థిక కేటాయింపులను ప్రతిపాదించింది?",
+      "front_hi": "2022-23 की अवधि के लंबित फसल बीमा बकाया को चुकाने के लिए आंध्र प्रदेश ने कितना वित्तीय परिव्यय प्रस्ताव रखा है?",
+      "back": "₹3,000 crore",
+      "back_te": "రూ. 3,000 కోట్లు",
+      "back_hi": "₹3,000 करोड़",
+      "explanationPoints": [
+        "Announced by Agriculture Minister Atchannaidu.",
+        "Covers arrears from the 2022-23 crop insurance cycle.",
+        "1.85 lakh farmers secured Rabi 2026-27 coverage across 7.16 lakh acres."
+      ],
+      "explanationPoints_te": [
+        "వ్యవసాయ శాఖ మంత్రి అచ్చెన్నాయుడు ఈ ప్రకటన చేశారు.",
+        "2022-23 పంటల బీమా చక్రం బకాయిలను వర్తిస్తుంది.",
+        "రబీ 2026-27 కోసం 7.16 లక్షల ఎకరాల్లో 1.85 లక్షల మంది రైతులు బీమా పొందారు."
+      ],
+      "explanationPoints_hi": [
+        "कृषि मंत्री किंजरापु अच्चनायडू द्वारा घोषित।",
+        "2022-23 फसल बीमा चक्र के बकाए को कवर करता है।",
+        "1.85 लाख किसानों ने 7.16 लाख एकड़ में रबी 2026-27 कवरेज प्राप्त किया।"
+      ]
+    },
+    {
+      "id": "fc-2027-01-02-04",
+      "articleId": "ca-2027-01-02-04",
+      "category": "Economy & Banking",
+      "region": "Andhra Pradesh",
+      "sourceName": "New Indian Express AP",
+      "sourceUrl": "https://www.newindianexpress.com/states/andhra-pradesh/2027/Jan/01/andhra-clears-airtrunks-rs-103-lakh-crore-data-centre-projects-3120-jobs-expected",
+      "newsContext": "AP government approved AirTrunk data centre projects worth ₹1.03 lakh crore.",
+      "newsContext_te": "రూ. 1.03 లక్షల కోట్ల విలువైన ఎయిర్‌ట్రంక్ డేటా సెంటర్ ప్రాజెక్ట్‌లకు ఏపీ ప్రభుత్వం ఆమోదం తెలిపింది.",
+      "newsContext_hi": "एपी सरकार ने ₹1.03 लाख करोड़ के एयरट्रंक डेटा सेंटर प्रोजेक्ट्स को मंजूरी दी।",
+      "front": "What is the total investment value of the hyperscale data centre projects approved for AirTrunk in Andhra Pradesh?",
+      "front_te": "ఆంధ్రప్రదేశ్‌లో ఎయిర్‌ట్రంక్ కోసం ఆమోదించబడిన హైపర్‌స్కేల్ డేటా సెంటర్ ప్రాజెక్ట్‌ల మొత్తం పెట్టుబడి విలువ ఎంత?",
+      "front_hi": "आंध्र प्रदेश में एयरट्रंक के लिए स्वीकृत हाइपरस्केल डेटा सेंटर प्रोजेक्ट्स का कुल निवेश मूल्य कितना है?",
+      "back": "₹1.03 lakh crore (with 3,120 expected jobs)",
+      "back_te": "రూ. 1.03 లక్షల కోట్లు (3,120 ఉద్యోగాల అంచనాతో)",
+      "back_hi": "₹1.03 लाख करोड़ (3,120 संभावित नौकरियों के साथ)",
+      "explanationPoints": [
+        "Spearheaded by AirTrunk.",
+        "Expected to generate 3,120 direct employment opportunities.",
+        "Enhances AP's digital and cloud infrastructure."
+      ],
+      "explanationPoints_te": [
+        "ఎయిర్‌ట్రంక్ సంస్థ దీనికి నేతృత్వం వహిస్తుంది.",
+        "3,120 ప్రత్యక్ష ఉపాధి అవకాశాలు లభిస్తాయని అంచనా.",
+        "ఏపీ డిజిటల్ మరియు క్లౌడ్ మౌలిక సదుపాయాలను మెరుగుపరుస్తుంది."
+      ],
+      "explanationPoints_hi": [
+        "एयरट्रंक द्वारा समर्थित।",
+        "3,120 प्रत्यक्ष रोजगार अवसर सृजित होने की उम्मीद।",
+        "एपी के डिजिटल और क्लाउड बुनियादी ढांचे को बढ़ाता है।"
+      ]
+    },
+    {
+      "id": "fc-2027-01-02-03",
+      "articleId": "ca-2027-01-02-03",
+      "category": "Economy & Banking",
+      "region": "Andhra Pradesh",
+      "sourceName": "New Indian Express AP",
+      "sourceUrl": "https://www.newindianexpress.com/states/andhra-pradesh/2027/Jan/01/andhra-creates-strategic-barytes-reserves-at-mangampeta-for-energy-security-defence-needs",
+      "newsContext": "Andhra Pradesh created strategic barytes reserves at Mangampeta.",
+      "newsContext_te": "ఆంధ్రప్రదేశ్ ప్రభుత్వం మంగంపేటలో వ్యూహాత్మక బరైటీస్ నిల్వలను ఏర్పాటు చేసింది.",
+      "newsContext_hi": "आंध्र प्रदेश ने मंगमपेटा में रणनीतिक बैराइट्स भंडार बनाए।",
+      "front": "Which mineral reserve has been strategically created at Mangampeta in Andhra Pradesh for energy security and defence?",
+      "front_te": "శక్తి భద్రత మరియు రక్షణ కోసం ఆంధ్రప్రదేశ్‌లోని మంగంపేటలో ఏ ఖనిజ నిల్వ వ్యూహాత్మకంగా సృష్టించబడింది?",
+      "front_hi": "ऊर्जा सुरक्षा और रक्षा के लिए आंध्र प्रदेश के मंगमपेटा में कौन सा खनिज भंडार रणनीतिक रूप से बनाया गया है?",
+      "back": "Barytes (Barium Sulfate)",
+      "back_te": "బరైటీస్ (బేరియం సల్ఫేట్)",
+      "back_hi": "बैराइट्स (बेरियम सल्फेट)",
+      "explanationPoints": [
+        "Mangampeta is globally famous for massive barytes deposits.",
+        "Used extensively in oil and gas well drilling muds.",
+        "Bolsters national self-reliance in strategic minerals."
+      ],
+      "explanationPoints_te": [
+        "మంగంపేట భారీ బరైటీస్ నిక్షేపాలకు ప్రపంచవ్యాప్తంగా ప్రసిద్ధి చెందింది.",
+        "చమురు మరియు గ్యాస్ బావుల డ్రిల్లింగ్ మడ్స్‌లో విస్తృతంగా ఉపయోగిస్తారు.",
+        "వ్యూహాత్మక ఖనిజాలలో జాతీయ స్వయంసమృద్ధిని బలోపేతం చేస్తుంది."
+      ],
+      "explanationPoints_hi": [
+        "मंगमपेटा बड़े पैमाने पर बैराइट्स भंडारों के लिए विश्व स्तर पर प्रसिद्ध है।",
+        "तेल और गैस कुओं की ड्रिलिंग मड में बड़े पैमाने पर उपयोग किया जाता है।",
+        "रणनीतिक खनिजों में राष्ट्रीय आत्मनिर्भरता को बढ़ावा देता है।"
+      ]
+    },
+    {
+      "id": "fc-2027-01-02-02",
+      "articleId": "ca-2027-01-02-02",
+      "category": "Economy & Banking",
+      "region": "Andhra Pradesh",
+      "sourceName": "The Hindu Andhra Pradesh",
+      "sourceUrl": "https://www.thehindu.com/news/national/andhra-pradesh/new-year-celebrations-push-up-liquor-sales-in-andhra-pradesh-by-58-per-cent-on-zero-night/article71880010.ece",
+      "newsContext": "Andhra Pradesh recorded a 58% surge in liquor sales on Zero Night.",
+      "newsContext_te": "జీరో నైట్ సందర్భంగా ఆంధ్రప్రదేశ్‌లో మద్యం అమ్మకాలు 58% వృద్ధిని నమోదు చేశాయి.",
+      "newsContext_hi": "आंध्र प्रदेश में जीरो नाइट पर शराब की बिक्री में 58% की वृद्धि दर्ज की गई।",
+      "front": "What was the single-day liquor revenue recorded in Andhra Pradesh on December 31, 2026 (Zero Night)?",
+      "front_te": "డిసెంబర్ 31, 2026 (జీరో నైట్) నాడు ఆంధ్రప్రదేశ్‌లో నమోదైన ఒక్క రోజు మద్యం రాబడి ఎంత?",
+      "front_hi": "31 दिसंबर 2026 (जीरो नाइट) को आंध्र प्रदेश में दर्ज किया गया एक दिवसीय शराब राजस्व कितना था?",
+      "back": "₹272.20 crore (58% increase over normal days)",
+      "back_te": "రూ. 272.20 కోట్లు (సాధారణ రోజులతో పోలిస్తే 58% పెరుగుదల)",
+      "back_hi": "₹272.20 करोड़ (सामान्य दिनों की तुलना में 58% की वृद्धि)",
+      "explanationPoints": [
+        "Total annual sales scaled up to ₹33,983 crore.",
+        "Visakhapatnam topped the district-wise sales chart.",
+        "Zero Night celebrations drove high single-day volumes."
+      ],
+      "explanationPoints_te": [
+        "మొత్తం వార్షిక అమ్మకాలు రూ. 33,983 కోట్లకు చేరుకున్నాయి.",
+        "విశాఖపట్నం జిల్లా అమ్మకాల జాబితాలో ప్రథమ స్థానంలో నిలిచింది.",
+        "జీరో నైట్ వేడుకలు భారీ ఏకైక రోజు వాల్యూమ్‌లను నడిపించాయి."
+      ],
+      "explanationPoints_hi": [
+        "कुल वार्षिक बिक्री बढ़कर ₹33,983 करोड़ हो गई।",
+        "विशाखापत्तनम जिला बिक्री सूची में शीर्ष पर रहा।",
+        "जीरो नाइट समारोह ने उच्च एकल-दिवसीय वॉल्यूम को बढ़ावा दिया।"
+      ]
+    },
+    {
+      "id": "fc-2027-01-02-01",
+      "articleId": "ca-2027-01-02-01",
+      "category": "Polity & Governance",
+      "region": "Andhra Pradesh",
+      "sourceName": "The Hindu Andhra Pradesh",
+      "sourceUrl": "https://www.thehindu.com/news/national/andhra-pradesh/acb-to-use-ai-to-track-assets-held-by-benamis-of-corrupt-officials-dg/article71880360.ece",
+      "newsContext": "ACB DG Atul Singh announced the integration of AI tools to trace benami assets.",
+      "newsContext_te": "బినామీ ఆస్తులను గుర్తించడానికి ఏఐ సాధనాలను అనుసంధానిస్తున్నట్లు ఏసీబీ డీజీ అతుల్ సింగ్ ప్రకటించారు.",
+      "newsContext_hi": "एसीबी डीजी अतुल सिंह ने बेनामी संपत्ति का पता लगाने के लिए AI उपकरणों के एकीकरण की घोषणा की।",
+      "front": "What new technology is Andhra Pradesh ACB deploying to track benami assets of corrupt officials in 2027?",
+      "front_te": "2027లో అవినీతి అధికారుల బినామీ ఆస్తులను ట్రాక్ చేయడానికి ఆంధ్రప్రదేశ్ ఏసీబీ ఏ కొత్త సాంకేతికతను ఉపయోగిస్తోంది?",
+      "front_hi": "2027 में भ्रष्ट अधिकारियों की बेनामी संपत्ति को ट्रैक करने के लिए आंध्र प्रदेश एसीबी किस नई तकनीक का उपयोग कर रहा है?",
+      "back": "Artificial Intelligence (AI)",
+      "back_te": "ఆర్టిఫిషియల్ ఇంటెలిజెన్స్ (AI)",
+      "back_hi": "आर्टिफिशियल इंटेलिजेंस (AI)",
+      "explanationPoints": [
+        "Announced by ACB Director General Atul Singh.",
+        "Aimed at detecting disproportionate assets and hidden benami holdings.",
+        "Conviction rate of ACB stood at 51.6% in 2026."
+      ],
+      "explanationPoints_te": [
+        "ఏసీబీ డైరెక్టర్ జనరల్ అతుల్ సింగ్ ఈ ప్రకటனை వెలువరించారు.",
+        "అక్రమాస్తులు మరియు దాచిన బినామీ ఆస్తులను గుర్తించడం దీని ప్రధాన ఉద్దేశం.",
+        "2026లో ఏసీబీ నేర నిరూపణ రేటు 51.6%గా నమోదయింది."
+      ],
+      "explanationPoints_hi": [
+        "एसीबी महानिदेशक अतुल सिंह द्वारा घोषित।",
+        "अनुपातहीन संपत्ति और छुपी हुई बेनामी होल्डिंग्स का पता लगाना उद्देश्य है।",
+        "2026 में एसीबी की दोषसिद्धि दर 51.6% थी।"
+      ]
+    },
+    {
       "id": "fc-2027-01-01-04",
       "articleId": "ca-2027-01-01-04",
       "category": "Defence & Security",
@@ -2069,6 +3771,561 @@
     }
   ],
   "mcqs": [
+    {
+      "id": "mcq-2027-01-02-04",
+      "articleId": "ca-2027-01-02-04",
+      "category": "International Relations",
+      "region": "International",
+      "examTag": "APPSC Group-II Screening (30M)",
+      "sourceName": "The Hindu International",
+      "sourceUrl": "https://www.thehindu.com/news/international/us-allies-urged-restraint-before-strikes-on-iran/article71882521.ece",
+      "newsContext": "U.S. allies including Saudi Arabia and British Prime Minister Andy Burnham urged restraint ahead of strikes on Iran.",
+      "newsContext_te": "ఇరాన్‌పై దాడులకు ముందు సౌదీ అరేబియా మరియు బ్రిటన్ ప్రధాని ఆండీ బర్హామ్ సంయమనం పాటించాలని కోరారు.",
+      "newsContext_hi": "सउदी अरब और ब्रिटिश प्रधानमंत्री आंदी बर्नहम सहित अमेरिकी सहयोगियों ने ईरान पर हमलों से पहले संयम बरतने का आग्रह किया।",
+      "question": "Which British Prime Minister spoke with U.S. President Donald Trump on January 1, 2027, to urge restraint in West Asia?",
+      "question_te": "పశ్చిమాసియాలో సంయమనం పాటించాలని జనవరి 1, 2027న అమెరికా అధ్యక్షుడిని కోరిన బ్రిటిష్ ప్రధాని ఎవరు?",
+      "question_hi": "पश्चिम एशिया में संयम बरतने के लिए 1 जनवरी 2027 को अमेरिकी राष्ट्रपति से किस ब्रिटिश प्रधानमंत्री ने बात की?",
+      "options": [
+        "Keir Starmer",
+        "Andy Burnham",
+        "Rishi Sunak",
+        "Boris Johnson"
+      ],
+      "options_te": [
+        "కీర్ స్టార్మర్",
+        "ఆండీ బర్హామ్",
+        "రిషి సునాక్",
+        "బోరిస్ జాన్సన్"
+      ],
+      "options_hi": [
+        "कीर स्टारमर",
+        "आंदी बर्नहम",
+        "ऋषि सुनक",
+        " बोरिस जॉनसन"
+      ],
+      "correctIndex": 1,
+      "explanation": "British Prime Minister Andy Burnham spoke to U.S. President Donald Trump on Friday evening to discuss the West Asia conflict and urged restraint on all sides.",
+      "explanation_te": "పశ్చిమాసియా ఘర్షణను చర్చించడానికి మరియు అన్ని पक्षों సంయమనం పాటించాలని కోరడానికి బ్రిటిష్ ప్రధాని ఆండీ బర్హామ్ శుక్రవారం సాయంత్రం అమెరికా అధ్యక్షుడు డొనాల్డ్ ట్రంప్‌తో మాట్లాడారు.",
+      "explanation_hi": "ब्रिटिश प्रधानमंत्री आंदी बर्नहम ने पश्चिम एशिया संघर्ष पर चर्चा करने और सभी पक्षों से संयम बरतने का आग्रह करने के लिए शुक्रवार शाम को अमेरिकी राष्ट्रपति डोनाल्ड ट्रम्प से बात की थी।"
+    },
+    {
+      "id": "mcq-2027-01-02-03",
+      "articleId": "ca-2027-01-02-03",
+      "category": "International Relations",
+      "region": "International",
+      "examTag": "APPSC Group-I Prelims",
+      "sourceName": "The Hindu International",
+      "sourceUrl": "https://www.thehindu.com/news/international/us-prepares-for-possible-second-round-of-strikes-in-cuba-wsj-reports/article71881530.ece",
+      "newsContext": "The Pentagon is moving offensive military equipment into position for potential second-round strikes in Cuba.",
+      "newsContext_te": "క్యూబాలో సంభావ్య దాడుల కోసం పెంటగాన్ సైనిక పరికరాలను మోహరిస్తోంది.",
+      "newsContext_hi": "पेंटागन क्यूबा में संभावित हमलों के लिए सैन्य उपकरणों को तैनात कर रहा है।",
+      "question": "Which defense body of the United States was reported on January 2, 2027, to be moving offensive military equipment into position for potential strikes in Cuba?",
+      "question_te": "క్యూబాలో సంభావ్య దాడుల కోసం సైనిక పరికరాలను మోహరిస్తున్నట్లు జనవరి 2, 2027న నివేదించబడిన అమెరికా రక్షణ సంస్థ ఏది?",
+      "question_hi": "2 जनवरी 2027 को रिपोर्ट किए गए अनुसार, क्यूबा में संभावित हमलों के लिए आक्रामक सैन्य उपकरण तैनात करने वाला अमेरिकी रक्षा निकाय कौन सा है?",
+      "options": [
+        "Department of Homeland Security",
+        "The Pentagon",
+        "Central Intelligence Agency",
+        "National Security Agency"
+      ],
+      "options_te": [
+        "హోమ్‌ల్యాండ్ సెక్యూరిటీ విభాగం",
+        "పెంటగాన్",
+        "సెంట్రల్ ఇంటెలిజెన్స్ ఏజెన్సీ",
+        "నేషనల్ సెక్యూరిటీ ఏజెన్సీ"
+      ],
+      "options_hi": [
+        "होमलैंड सुरक्षा विभाग",
+        "पेंटागन",
+        "सेंट्रल इंटेलिजेंस एजेंसी",
+        "नेशनल सिक्योरिटी एजेंसी"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Pentagon is positioning offensive military hardware for potential second-round strikes in Cuba following earlier actions against its drone and missile programs.",
+      "explanation_te": "డ్రోన్ మరియు క్షిపణి కార్యక్రమాలపై గత చర్యల తరువాత, క్యూబాలో సంభావ్య దాడుల కోసం పెంటగాన్ సైనిక పరికరాలను సిద్ధం చేస్తోంది.",
+      "explanation_hi": "ड्रोन और मिसाइल कार्यक्रमों के खिलाफ पिछली कार्रवाइयों के बाद पेंटागन क्यूबा में संभावित हमलों के लिए सैन्य हार्डवेयर तैनात कर रहा है।"
+    },
+    {
+      "id": "mcq-2027-01-02-02",
+      "articleId": "ca-2027-01-02-02",
+      "category": "International Relations",
+      "region": "International",
+      "examTag": "APPSC Group-II Screening (30M)",
+      "sourceName": "The Hindu International",
+      "sourceUrl": "https://www.thehindu.com/news/international/six-killed-20-injured-in-clashes-between-awami-league-activists-security-forces-in-bangladesh/article71881671.ece",
+      "newsContext": "Six people were killed in clashes between security forces and Awami League activists in Bangladesh.",
+      "newsContext_te": "బంగ్లాదేశ్‌లో భద్రతా బలగాలకు మరియు అవామీ లీగ్ కార్యకర్తలకు మధ్య జరిగిన ఘర్షణల్లో ఆరుగురు మరణించారు.",
+      "newsContext_hi": "बांग्लादेश में सुरक्षा बलों और अवामी लीग के कार्यकर्ताओं के बीच झड़पों में छह लोग मारे गए।",
+      "question": "In which neighboring country did violent clashes between security forces and banned Awami League activists result in six deaths on January 2, 2027?",
+      "question_te": "జనవరి 2, 2027న భద్రతా బలగాలకు మరియు నిషేధిత అవామీ లీగ్ కార్యకర్తలకు మధ్య జరిగిన ఘర్షణల్లో ఆరుగురు మరణించిన పొరుగు దేశం ఏది?",
+      "question_hi": "2 जनवरी 2027 को सुरक्षा बलों और प्रतिबंधित अवामी लीग के कार्यकर्ताओं के बीच हिंसक झड़पों में छह लोगों की मौत किस पड़ोसी देश में हुई?",
+      "options": [
+        "Myanmar",
+        "Bangladesh",
+        "Pakistan",
+        "Sri Lanka"
+      ],
+      "options_te": [
+        "మయన్మార్",
+        "బంగ్లాదేశ్",
+        "పాకిస్తాన్",
+        "శ్రీలంక"
+      ],
+      "options_hi": [
+        "म म्यांमार",
+        "बांग्लादेश",
+        "पाकिस्तान",
+        "श्रीलंका"
+      ],
+      "correctIndex": 1,
+      "explanation": "The clashes occurred in Bangladesh, where authorities intensified a crackdown on the activities of the banned Awami League, leaving six dead and twenty injured.",
+      "explanation_te": "ఈ ఘర్షణలు బంగ్లాదేశ్‌లో జరిగాయి. అక్కడ నిషేధిత అవామీ లీగ్ కార్యకలాపాలపై అధికారులు అణచివేతను తీవ్రతరం చేయడంతో ఆరుగురు మరణించారు.",
+      "explanation_hi": "ये झड़पें बांग्लादेश में हुईं, जहां अधिकारियों ने प्रतिबंधित अवामी लीग की गतिविधियों के खिलाफ कार्रवाई तेज कर दी, जिससे छह लोगों की मौत हो गई।"
+    },
+    {
+      "id": "mcq-2027-01-02-01",
+      "articleId": "ca-2027-01-02-01",
+      "category": "International Relations",
+      "region": "International",
+      "examTag": "APPSC Group-I Prelims",
+      "sourceName": "The Hindu International",
+      "sourceUrl": "https://www.thehindu.com/news/international/us-america-trump-israel-strikes-on-iran-on-january-2-2027-toll-updates/article71881679.ece",
+      "newsContext": "U.S. and Israel launched joint military strikes on Iran on January 2, 2027.",
+      "newsContext_te": "జనవరి 2, 2027న అమెరికా మరియు ఇజ్రాయెల్ దేశాలు ఇరాన్‌పై సంయుక్త సైనిక దాడులను ప్రారంభించాయి.",
+      "newsContext_hi": "2 जनवरी 2027 को अमेरिका और इज़राइल ने ईरान पर संयुक्त सैन्य हमले शुरू किए।",
+      "question": "Consider the following statements regarding the U.S.-Israel military strikes on Iran in January 2027:\n1. The joint military campaign included missile, aerial, and drone attacks.\n2. Israeli officials stated that the strikes specifically target Iran's nuclear capacity.\n3. The military action occurred after conclusions that diplomacy had run its course.\nWhich of the statements given above are correct?",
+      "question_te": "జనవరి 2027లో ఇరాన్‌పై అమెరికా-ఇజ్రాయెల్ సైనిక దాడులకు సంబంధించి క్రింది ప్రకటనలను పరిశీలించండి:\n1. ఈ సంయుక్త సైనిక చర్యలో క్షిపణి, వైమానిక మరియు డ్రోన్ దాడులు ఉన్నాయి.\n2. ఈ దాడులు ఇరాన్ అణు సామర్థ్యాన్ని లక్ష్యంగా చేసుకున్నాయని ఇజ్రాయెల్ అధికారులు తెలిపారు.\n3. చర్చలు విఫలమైనట్లు ముగింపునకు వచ్చిన తర్వాత ఈ సైనిక చర్య జరిగింది.\nపైన ఇవ్వబడిన ప్రకటనలలో ఏవి సరైనవి?",
+      "question_hi": "जनवरी 2027 में ईरान पर अमेरिका-इज़राइल सैन्य हमलों के संबंध में निम्नलिखित कथनों पर विचार करें:\n1. संयुक्त सैन्य अभियान में मिसाइल, हवाई और ड्रोन हमले शामिल थे।\n2. इज़राइली अधिकारियों ने कहा कि हमलों का मुख्य उद्देश्य ईरान की परमाणु क्षमता है।\n3. यह सैन्य कार्रवाई कूटनीति के विफल होने के निष्कर्ष के बाद की गई।\nउपर्युक्त में से कौन से कथन सही हैं?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "options_te": [
+        "1 మరియు 2 మాత్రమే",
+        "2 మరియు 3 మాత్రమే",
+        "1 మరియు 3 మాత్రమే",
+        "1, 2 మరియు 3"
+      ],
+      "options_hi": [
+        "केवल 1 और 2",
+        "केवल 2 और 3",
+        "केवल 1 और 3",
+        "1, 2 और 3"
+      ],
+      "correctIndex": 3,
+      "explanation": "All statements are correct. President Donald Trump and Israeli officials confirmed the synchronized missile, aerial, and drone strikes targeting Iran's nuclear capacity after diplomatic efforts concluded that diplomacy had run its course.",
+      "explanation_te": "అన్ని ప్రకటనలు సరైనవే. దౌత్య ప్రయత్నాలు విఫలమైన తర్వాత ఇరాన్ అణు సామర్థ్యాలను లక్ష్యంగా చేసుకుని క్షిపణి, వైమానిక మరియు డ్రోన్ దాడులను నిర్వహించినట్లు అధ్యక్షుడు డొనాల్డ్ ట్రంప్ మరియు ఇజ్రాయెల్ అధికారులు ధృవీకరించారు.",
+      "explanation_hi": "सभी कथन सही हैं। राष्ट्रपति डोनाल्ड ट्रम्प और इज़राइली अधिकारियों ने पुष्टि की कि कूटनीति के विफल होने के बाद ईरान की परमाणु क्षमता को लक्षित करते हुए मिसाइल, हवाई और ड्रोन हमले किए गए।"
+    },
+    {
+      "id": "mcq-2027-01-02-06",
+      "articleId": "ca-2027-01-02-08",
+      "category": "Polity & Governance",
+      "region": "National",
+      "examTag": "APPSC Group-I Prelims",
+      "sourceName": "www.pib.gov.in",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5VOC1GNlM2QnNZOXp6Q01YakdYZFM0Qmw2bVpIbC1paFNBczlJYWNCSldlY3EyRzBkTUdueXNsZkZMaTI2MlBNLUdzYUJxMW5GcjlCZjhnVmJNdTdMYkg3d2ctNlZ3UC1HZ3cw?oc=5",
+      "newsContext": "UIDAI extends free email update facility through Aadhaar app.",
+      "newsContext_te": "ఆధార్ యాప్ ద్వారా ఉచిత ఈమెయిల్ అప్‌డేట్ సదుపాయాన్ని UIDAI పొడిగించింది.",
+      "newsContext_hi": "UIDAI ने आधार ऐप के माध्यम से मुफ्त ईमेल अपडेट सुविधा बढ़ाई।",
+      "question": "Until what date has UIDAI extended the waiver of charges for updating email addresses through the Aadhaar mobile app?",
+      "question_te": "ఆధార్ మొబైల్ యాప్ ద్వారా ఈమెయిల్ చిరునామాలను అప్‌డేట్ చేయడానికి రుసుము మినహాయింపును UIDAI ఏ తేదీ వరకు పొడిగించింది?",
+      "question_hi": "UIDAI ने आधार मोबाइल ऐप के माध्यम से ईमेल पते को अपडेट करने के लिए शुल्क की छूट किस तारीख तक बढ़ाई है?",
+      "options": [
+        "June 30, 2027",
+        "September 30, 2027",
+        "December 31, 2027",
+        "March 31, 2028"
+      ],
+      "options_te": [
+        "జూన్ 30, 2027",
+        "సెప్టెంబర్ 30, 2027",
+        "డిసెంబర్ 31, 2027",
+        "మార్చి 31, 2028"
+      ],
+      "options_hi": [
+        "30 जून 2027",
+        "30 सितंबर 2027",
+        "31 दिसंबर 2027",
+        "31 मार्च 2028"
+      ],
+      "correctIndex": 2,
+      "explanation": "UIDAI has extended the waiver of charges for email address updates through the official Aadhaar mobile application until December 31, 2027.",
+      "explanation_te": "అధికారిక ఆధార్ మొబైల్ అప్లికేషన్ ద్వారా ఈమెయిల్ అప్‌డేట్‌ల రుసుము మినహాయింపును డిసెంబర్ 31, 2027 వరకు UIDAI పొడిగించింది.",
+      "explanation_hi": "UIDAI ने आधिकारिक आधार मोबाइल एप्लिकेशन के माध्यम से ईमेल अपडेट के लिए शुल्क छूट 31 दिसंबर 2027 तक बढ़ा दी है।"
+    },
+    {
+      "id": "mcq-2027-01-02-05",
+      "articleId": "ca-2027-01-02-07",
+      "category": "Defence & Security",
+      "region": "National",
+      "examTag": "APPSC Group-II Screening (30M)",
+      "sourceName": "News On AIR",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQcWJqNUExckh2QXNwdWxqQklHeW5DUDJyRndFZjlGN0htQTRZYmZyNXFkRmx6RGh2eDJ0TWVUYUdjUm0yaDVGQmdUalFYeXNIaTlVd1FUWDRaQVptSi1qSDE0WUtVWWlJYUZza0pUMnlUSGJTOEc0X3NFSzlFYjNBQjRQUjc5Nl85bWxHNjYxcDVaREd6NF9HRkliSk9sbjhyMGFKel9ybGNTMDNuLWc?oc=5",
+      "newsContext": "Annual exchange of lists of nuclear installations between India and Pakistan.",
+      "newsContext_te": "భారత్ మరియు పాకిస్తాన్ మధ్య అణు స్థాపనల జాబితాల వార్షిక మార్పిడి.",
+      "newsContext_hi": "भारत और पाकिस्तान के बीच परमाणु प्रतिष्ठानों की सूचियों का वार्षिक आदान-प्रदान।",
+      "question": "Since which year has the annual exchange of nuclear installations and facilities between India and Pakistan been taking place without interruption?",
+      "question_te": "భారత్ మరియు పాకిస్తాన్ మధ్య అణు స్థాపనల జాబితాల వార్షిక మార్పిడి ఏ సంవత్సరం నుండి నిరంతరం జరుగుతోంది?",
+      "question_hi": "भारत और पाकिस्तान के बीच परमाणु प्रतिष्ठानों की सूचियों का वार्षिक आदान-प्रदान किस वर्ष से बिना किसी रुकावट के हो रहा है?",
+      "options": [
+        "1988",
+        "1991",
+        "1992",
+        "1999"
+      ],
+      "options_te": [
+        "1988",
+        "1991",
+        "1992",
+        "1999"
+      ],
+      "options_hi": [
+        "1988",
+        "1991",
+        "1992",
+        "1999"
+      ],
+      "correctIndex": 2,
+      "explanation": "The annual exchange of nuclear installations between India and Pakistan has been taking place consecutively on January 1st since 1992, based on an agreement signed in 1988.",
+      "explanation_te": "1988 లో కుదిరిన ఒప్పందం ప్రకారం, భారత్-పాకిస్తాన్ మధ్య అణు స్థాపనల వార్షిక మార్పిడి 1992 నుండి ప్రతి సంవత్సరం జనవరి 1 న జరుగుతోంది.",
+      "explanation_hi": "1988 में हस्ताक्षरित समझौते के आधार पर, भारत और पाकिस्तान के बीच परमाणु प्रतिष्ठानों का वार्षिक आदान-प्रदान 1992 से हो रहा है।"
+    },
+    {
+      "id": "mcq-2027-01-02-04",
+      "articleId": "ca-2027-01-02-04",
+      "category": "Environment & Geography",
+      "region": "National",
+      "examTag": "APPSC Group-I Prelims",
+      "sourceName": "News On AIR",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxONWN6ZWpsTXhLVkRoSHE4Uk9mbWhoTnJUNHZWM1pLelNWb0wwcjZyMXAwTmhJUjc2WkFFM3JZSFZmeld1UTBRZE9wQ2JGOXEwdXlFWEczRVlHNlozaWlkVlFBRW15NUhwX3hvVFU0WGx5T3NqdGdTUEdkR1JPZjY1SkpzaThOR0FBZmg0SFZOVGZ6VFNlRHFzcUV5a1JNQm1ONFZIWXBlLU55V3ZFT0V4N3k2YVhVVTYxZHJCVU5hc0lqSnpiYlpVSXo0RHhRNE5lY0lXT3JkUHp4MkNGdGdCb2VGSW9UVGxHTlFzYjJPbnBqck9nN0E?oc=5",
+      "newsContext": "India adds heavy industry sector to Carbon Credit Trading Scheme.",
+      "newsContext_te": "కార్బన్ క్రెడిట్ ట్రేడింగ్ పథకంలో భారీ పరిశ్రమ రంగాన్ని చేర్చిన భారత్.",
+      "newsContext_hi": "भारत ने कार्बन क्रेडिट ट्रेडिंग योजना में भारी उद्योग क्षेत्र को जोड़ा।",
+      "question": "Which of the following high-emission industrial sectors has been recently brought under India's Carbon Credit Trading Scheme (CETS) to accelerate decarbonisation?",
+      "question_te": "డీకార్బనైజేషన్‌ను వేగవంతం చేయడానికి భారతదేశ కార్బన్ క్రెడిట్ ట్రేడింగ్ స్కీమ్ (CETS) కింద ఇటీవల ఏ అధిక ఉద్గార పారిశ్రామిక రంగాన్ని చేర్చారు?",
+      "question_hi": "डीकार्बोनाइजेशन में तेजी लाने के लिए हाल ही में भारत की कार्बन क्रेडिट ट्रेडिंग योजना (CETS) के तहत किस उच्च-उत्सर्जन औद्योगिक क्षेत्र को लाया गया है?",
+      "options": [
+        "Textile and Apparel Sector",
+        "Iron and Steel Sector",
+        "Automobile Manufacturing Sector",
+        "Information Technology Sector"
+      ],
+      "options_te": [
+        "టెక్స్‌టైల్ మరియు అప్పారెల్ రంగం",
+        "ఇనుము మరియు ఉక్కు రంగం",
+        "ఆటోమొబైల్ తయారీ రంగం",
+        "సమాచార సాంకేతిక రంగం"
+      ],
+      "options_hi": [
+        "कपड़ा और परिधान क्षेत्र",
+        "लौह और इस्पात क्षेत्र",
+        "ऑटोमोबाइल विनिर्माण क्षेत्र",
+        "सूचना प्रौद्योगिकी क्षेत्र"
+      ],
+      "correctIndex": 1,
+      "explanation": "India officially brought the emission-intensive iron and steel sector under the Carbon Credit Trading Scheme to promote green manufacturing and reduce emissions.",
+      "explanation_te": "హరిత తయారీని ప్రోత్సహించడానికి మరియు ఉద్గారాలను తగ్గించడానికి భారతదేశం ఇనుము మరియు ఉక్కు రంగాన్ని కార్బన్ క్రెడిట్ ట్రేడింగ్ పథకం కిందకు తెచ్చింది.",
+      "explanation_hi": "भारत ने हरित विनिर्माण को बढ़ावा देने और उत्सर्जन को कम करने के लिए लौह और इस्पात क्षेत्र को कार्बन क्रेडिट ट्रेडिंग योजना के तहत शामिल किया।"
+    },
+    {
+      "id": "mcq-2027-01-02-03",
+      "articleId": "ca-2027-01-02-03",
+      "category": "Polity & Governance",
+      "region": "National",
+      "examTag": "APPSC Group-II Screening (30M)",
+      "sourceName": "www.pib.gov.in",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB2Z1poWVZOSHBQSDIwWUxucGtKMlVJUnQ4TmxEYzNwNnM5eTdTOVAyTWVqdXk0WV9rMVRBREp1X3UwckpTRnNodnhWMkFibGdrbnl5eF9sTUlnZENNZHQ0ZVhZV2JmcG05?oc=5",
+      "newsContext": "New Chairman of Central Board of Direct Taxes (CBDT) appointed.",
+      "newsContext_te": "సెంట్రల్ బోర్డ్ ఆఫ్ డైరెక్ట్ టాక్సెస్ (CBDT) కొత్త చైర్మన్ నియామకం.",
+      "newsContext_hi": "केंद्रीय प्रत्यक्ष कर बोर्ड (CBDT) के नए अध्यक्ष की नियुक्ति।",
+      "question": "Shri Sunil Kumar Singh has taken charge as the Chairman of which of the following apex statutory bodies?",
+      "question_te": "శ్రీ సునీల్ కుమార్ సింగ్ క్రింది వాటిలో ఏ అత్యున్నత చట్టబద్ధమైన సంస్థకు చైర్మన్‌గా బాధ్యతలు స్వీకరించారు?",
+      "question_hi": "श्री सुनील कुमार सिंह ने निम्नलिखित में से किस शीर्ष सांविधिक निकाय के अध्यक्ष के रूप में कार्यभार संभाला है?",
+      "options": [
+        "Central Board of Indirect Taxes and Customs (CBIC)",
+        "Central Board of Direct Taxes (CBDT)",
+        "Securities and Exchange Board of India (SEBI)",
+        "Insurance Regulatory and Development Authority (IRDAI)"
+      ],
+      "options_te": [
+        "సెంట్రల్ బోర్డ్ ఆఫ్ ఇన్‌డైరెక్ట్ టాక్సెస్ అండ్ కస్టమ్స్ (CBIC)",
+        "సెంట్రల్ బోర్డ్ ఆఫ్ డైరెక్ట్ టాక్సెస్ (CBDT)",
+        "సెక్యూరిటీస్ అండ్ ఎక్స్ఛేంజ్ బోర్డ్ ఆఫ్ ఇండియా (SEBI)",
+        "ఇన్సూరెన్స్ రెగ్యులేటరీ అండ్ డెవలప్‌మెంట్ అథారిటీ (IRDAI)"
+      ],
+      "options_hi": [
+        "केंद्रीय अप्रत्यक्ष कर और सीमा शुल्क बोर्ड (CBIC)",
+        "केंद्रीय प्रत्यक्ष कर बोर्ड (CBDT)",
+        "भारतीय प्रतिभूति और विनिमय बोर्ड (SEBI)",
+        "बीमा नियामक और विकास प्राधिकरण (IRDAI)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Shri Sunil Kumar Singh took charge as the Chairman of the Central Board of Direct Taxes (CBDT), functioning under the Department of Revenue, Ministry of Finance.",
+      "explanation_te": "ఆర్థిక మంత్రిత్వ శాఖ రెవెన్యూ శాఖ పరిధిలో పనిచేస్తున్న సెంట్రల్ బోర్డ్ ఆఫ్ డైరెక్ట్ టాక్సెస్ (CBDT) చైర్మన్‌గా శ్రీ సునీల్ కుమార్ సింగ్ బాధ్యతలు స్వీకరించారు.",
+      "explanation_hi": "श्री सुनील कुमार सिंह ने वित्त मंत्रालय के राजस्व विभाग के तहत काम करने वाले केंद्रीय प्रत्यक्ष कर बोर्ड (CBDT) के अध्यक्ष के रूप में कार्यभार संभाला।"
+    },
+    {
+      "id": "mcq-2027-01-02-02",
+      "articleId": "ca-2027-01-02-02",
+      "category": "Polity & Governance",
+      "region": "National",
+      "examTag": "APPSC Group-I Prelims",
+      "sourceName": "News On AIR",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNWkR0eWRXbTlPWmJzdFowYjlPYlI5MHBhNEhDOTFBOWZPWmprYU9ObE4tNk91MUJXTnVZWHlGaVlXUUJnbTVjajAyRmRLa1RaWUl6RnRHQ0hYNGFzenZkRW9xNER1Q0dpMUZ2by1adGxaSjVSVkYydVZUekdPQ2JMRUR2VGs0RHdHT2xiWENfRGRmUFJleTlhbl93d211MFVFUTdaT2E0Zmt5M0oxOG50NzRNOUlvampfZUE?oc=5",
+      "newsContext": "Delimitation Commission constituted with a new chairperson.",
+      "newsContext_te": "కొత్త చైర్‌పర్సన్‌తో డీలిమిటేషన్ కమిషన్ ఏర్పాటు చేయబడింది.",
+      "newsContext_hi": "नए अध्यक्ष के साथ परिसीमन आयोग का गठन किया गया।",
+      "question": "Who has been appointed as the Chairperson of the newly constituted Delimitation Commission to redraw Lok Sabha and Assembly constituencies?",
+      "question_te": "లోక్‌సభ మరియు అసెంబ్లీ నియోజకవర్గాలను పునర్నిర్మించడానికి ఏర్పాటైన డీలిమిటేషన్ కమిషన్ చైర్‌పర్సన్‌గా ఎవరు నియమితులయ్యారు?",
+      "question_hi": "लोकसभा और विधानसभा क्षेत्रों का पुनर्निर्धारण करने के लिए नवनिर्मित परिसीमन आयोग के अध्यक्ष के रूप में किसे नियुक्त किया गया है?",
+      "options": [
+        "Justice Dipak Misra",
+        "Justice Satish Chandra Sharma",
+        "Justice Sanjiv Khanna",
+        "Justice U.U. Lalit"
+      ],
+      "options_te": [
+        "జస్టిస్ దీపక్ మిశ్రా",
+        "జస్టిస్ సతీష్ చంద్ర శర్మ",
+        "జస్టిస్ సంజీవ్ ఖన్నా",
+        "జస్టిస్ యు.యు. లలిత్"
+      ],
+      "options_hi": [
+        "न्यायमूर्ति दीपक मिश्रा",
+        "न्यायमूर्ति सतीश चंद्र शर्मा",
+        "न्यायमूर्ति संजीव खन्ना",
+        "न्यायमूर्ति यू.यू. ललित"
+      ],
+      "correctIndex": 1,
+      "explanation": "Former Supreme Court judge Satish Chandra Sharma has taken charge as the Chairperson of the Delimitation Commission tasked with redrawing electoral constituency boundaries.",
+      "explanation_te": "ఎన్నికల నియోజకవర్గాల సరిహద్దులను పునర్నిర్మించే డీలిమిటేషన్ కమిషన్ చైర్‌పర్సన్‌గా సుప్రీంకోర్టు మాజీ న్యాయమూర్తి సతీష్ చంద్ర శర్మ బాధ్యతలు స్వీకరించారు.",
+      "explanation_hi": "सर्वोच्च न्यायालय के पूर्व न्यायाधीश सतीश चंद्र शर्मा ने परिसीमन आयोग के अध्यक्ष के रूप में कार्यभार संभाला है।"
+    },
+    {
+      "id": "mcq-2027-01-02-01",
+      "articleId": "ca-2027-01-02-01",
+      "category": "Economy & Banking",
+      "region": "National",
+      "examTag": "APPSC Group-II Screening (30M)",
+      "sourceName": "News On AIR",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNLXo4d292MUViODlCWkF3cEVmS3M5QWVYQkFOQ0dyRnlwUXpIb2ExNVg2UDA5dmNvMzdteF9nc2ZvWEdTRmpma2NQeUNUcmFObmxRdjJIMkxqS3BsdjZLWkFYQXV5X0hIVzlNUVUycW1NckNUY2NjdFduVENFYkRPU25uZnJWSUQzMVJrM0t4WV9TWThTeFp2Vy1OcVByTU9XQU9Dd21lMA?oc=5",
+      "newsContext": "India's foodgrain production figures for 2025-26 released.",
+      "newsContext_te": "2025-26 సంవత్సరానికి భారతదేశ ఆహార ధాన్యాల ఉత్పత్తి గణాంకాలు విడుదలయ్యాయి.",
+      "newsContext_hi": "2025-26 के लिए भारत के खाद्यान्न उत्पादन के आंकड़े जारी किए गए।",
+      "question": "Consider the following statement regarding India's foodgrain production in the crop year 2025-26: What was the highest-ever foodgrain production recorded?",
+      "question_te": "2025-26 పంట సంవత్సరంలో భారతదేశ ఆహార ధాన్యాల ఉత్పత్తికి సంబంధించి క్రింది ప్రకటనను పరిశీలించండి: నమోదైన అత్యధిక ఆహార ధాన్యాల ఉత్పత్తి ఎంత?",
+      "question_hi": "फसल वर्ष 2025-26 में भारत के खाद्यान्न उत्पादन के संबंध में निम्नलिखित कथन पर विचार करें: दर्ज किया गया अब तक का सबसे अधिक खाद्यान्न उत्पादन कितना था?",
+      "options": [
+        "3,250 lakh tonnes",
+        "3,510 lakh tonnes",
+        "3,785 lakh tonnes",
+        "4,010 lakh tonnes"
+      ],
+      "options_te": [
+        "3,250 లక్షల టన్నులు",
+        "3,510 లక్షల టన్నులు",
+        "3,785 లక్షల టన్నులు",
+        "4,010 లక్షల టన్నులు"
+      ],
+      "options_hi": [
+        "3,250 लाख टन",
+        "3,510 लाख टन",
+        "3,785 लाख टन",
+        "4,010 लाख टन"
+      ],
+      "correctIndex": 2,
+      "explanation": "India recorded its highest-ever foodgrain production touching 3,785 lakh tonnes in the 2025-26 crop year, reflecting robust agricultural growth and favorable monsoon patterns.",
+      "explanation_te": "2025-26 పంట సంవత్సరంలో భారతదేశం అత్యధికంగా 3,785 లక్షల టన్నుల ఆహార ధాన్యాల ఉత్పత్తిని నమోదు చేసింది.",
+      "explanation_hi": "भारत ने फसल वर्ष 2025-26 में 3,785 लाख टन का सबसे अधिक खाद्यान्न उत्पादन दर्ज किया।"
+    },
+    {
+      "id": "mcq-2027-01-02-05",
+      "articleId": "ca-2027-01-02-05",
+      "category": "Schemes & Welfare",
+      "region": "Andhra Pradesh",
+      "examTag": "APPSC Group-II Screening (30M)",
+      "sourceName": "The Hindu Andhra Pradesh",
+      "sourceUrl": "https://www.thehindu.com/news/national/andhra-pradesh/andhra-pradesh-moots-3000-crore-plan-to-clear-crop-insurance-dues-of-2022-23/article71880020.ece",
+      "newsContext": "AP mooted a ₹3,000-crore plan to clear crop insurance dues of 2022-23.",
+      "newsContext_te": "2022-23 పంటల బీమా బకాయిలను క్లియర్ చేయడానికి ఏపీ రూ. 3,000 కోట్ల ప్రణాళికను ప్రతిపాదించింది.",
+      "newsContext_hi": "एपी ने 2022-23 के फसल बीमा बकाया को चुकाने के लिए ₹3,000 करोड़ की योजना बनाई।",
+      "question": "What is the financial outlay proposed by the Andhra Pradesh government to clear pending crop insurance dues pertaining to the 2022-23 period?",
+      "question_te": "2022-23 కాలానికి సంబంధించిన పెండింగ్ పంటల బీమా బకాయిలను క్లియర్ చేయడానికి ఆంధ్రప్రదేశ్ ప్రభుత్వం ప్రతిపాదించిన ఆర్థిక కేటాయింపు ఎంత?",
+      "question_hi": "2022-23 की अवधि के लंबित फसल बीमा बकाया को चुकाने के लिए आंध्र प्रदेश सरकार द्वारा प्रस्तावित वित्तीय परिव्यय कितना है?",
+      "options": [
+        "₹1,500 crore",
+        "₹2,000 crore",
+        "₹2,500 crore",
+        "₹3,000 crore"
+      ],
+      "options_te": [
+        "రూ. 1,500 కోట్లు",
+        "రూ. 2,000 కోట్లు",
+        "రూ. 2,500 కోట్లు",
+        "రూ. 3,000 కోట్లు"
+      ],
+      "options_hi": [
+        "₹1,500 करोड़",
+        "₹2,000 करोड़",
+        "₹2,500 करोड़",
+        "₹3,000 करोड़"
+      ],
+      "correctIndex": 3,
+      "explanation": "Agriculture Minister Atchannaidu stated that a ₹3,000-crore plan has been mooted to clear the pending crop insurance dues of the 2022-23 period.",
+      "explanation_te": "2022-23 కాలానికి సంబంధించిన పెండింగ్ పంటల బీమా బకాయిలను క్లియర్ చేయడానికి రూ. 3,000 కోట్ల ప్రణాళికను ప్రతిపాదించినట్లు వ్యవసాయ శాఖ మంత్రి అచ్చెన్నాయుడు తెలిపారు.",
+      "explanation_hi": "कृषि मंत्री किंजरापु अच्चनायडू ने बताया कि 2022-23 की अवधि के लंबित फसल बीमा बकाए को चुकाने के लिए ₹3,000 करोड़ की योजना का प्रस्ताव रखा गया है।"
+    },
+    {
+      "id": "mcq-2027-01-02-04",
+      "articleId": "ca-2027-01-02-04",
+      "category": "Economy & Banking",
+      "region": "Andhra Pradesh",
+      "examTag": "APPSC Group-I Prelims",
+      "sourceName": "New Indian Express AP",
+      "sourceUrl": "https://www.newindianexpress.com/states/andhra-pradesh/2027/Jan/01/andhra-clears-airtrunks-rs-103-lakh-crore-data-centre-projects-3120-jobs-expected",
+      "newsContext": "AP approved AirTrunk data centre projects worth ₹1.03 lakh crore.",
+      "newsContext_te": "రూ. 1.03 లక్షల కోట్ల విలువైన ఎయిర్‌ట్రంక్ డేటా సెంటర్ ప్రాజెక్ట్‌లకు ఏపీ ప్రభుత్వం ఆమోదం తెలిపింది.",
+      "newsContext_hi": "एपी ने ₹1.03 लाख करोड़ के एयरट्रंक डेटा सेंटर प्रोजेक्ट्स को मंजूरी दी।",
+      "question": "Which company's mega hyperscale data centre projects worth ₹1.03 lakh crore were recently approved by the Andhra Pradesh government, promising over 3,120 jobs?",
+      "question_te": "3,120కి పైగా ఉద్యోగాలను కల్పిస్తూ, రూ. 1.03 లక్షల కోట్ల విలువైన హైపర్‌స్కేల్ డేటా సెంటర్ ప్రాజెక్ట్‌లను ఏ సంస్థకు చెందిన వాటిని ఆంధ్రప్రదేశ్ ప్రభుత్వం ఇటీవల ఆమోదించింది?",
+      "question_hi": "3,120 से अधिक नौकरियों का वादा करते हुए, किस कंपनी के ₹1.03 लाख करोड़ के मेगा हाइपरस्केल डेटा सेंटर प्रोजेक्ट्स को हाल ही में आंध्र प्रदेश सरकार ने मंजूरी दी है?",
+      "options": [
+        "AdaniConneX",
+        "AirTrunk",
+        "CtrlS",
+        "Yotta Data Services"
+      ],
+      "options_te": [
+        "అదాని కనెక్స్",
+        "ఎయిర్‌ట్రంక్",
+        "కంట్రోల్-ఎస్",
+        "యోట్టా డేటా సర్వీసెస్"
+      ],
+      "options_hi": [
+        "अदानीकॉनेक्स",
+        "एयरट्रंक",
+        "CtrlS",
+        "योट्टा डेटा सर्विसेज"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Andhra Pradesh government cleared AirTrunk's hyperscale data centre projects valued at ₹1.03 lakh crore, expected to generate 3,120 direct employment opportunities.",
+      "explanation_te": "రూ. 1.03 లక్షల కోట్ల విలువైన ఎయిర్‌ట్రంక్ హైపర్‌స్కేల్ డేటా సెంటర్ ప్రాజెక్ట్‌లను ఆంధ్రప్రదేశ్ ప్రభుత్వం ఆమోదించింది. దీని ద్వారా 3,120 ప్రత్యక్ష ఉద్యోగాలు లభిస్తాయని అంచనా.",
+      "explanation_hi": "आंध्र प्रदेश सरकार ने एयरट्रंक के ₹1.03 लाख करोड़ मूल्य के हाइपरस्केल डेटा सेंटर प्रोजेक्ट्स को मंजूरी दी, जिससे 3,120 प्रत्यक्ष रोजगार के अवसर मिलने की उम्मीद है।"
+    },
+    {
+      "id": "mcq-2027-01-02-03",
+      "articleId": "ca-2027-01-02-03",
+      "category": "Economy & Banking",
+      "region": "Andhra Pradesh",
+      "examTag": "APPSC Group-II Screening (30M)",
+      "sourceName": "New Indian Express AP",
+      "sourceUrl": "https://www.newindianexpress.com/states/andhra-pradesh/2027/Jan/01/andhra-creates-strategic-barytes-reserves-at-mangampeta-for-energy-security-defence-needs",
+      "newsContext": "Andhra Pradesh created strategic barytes reserves at Mangampeta.",
+      "newsContext_te": "ఆంధ్రప్రదేశ్ ప్రభుత్వం మంగంపేటలో వ్యూహాత్మక బరైటీస్ నిల్వలను సృష్టించింది.",
+      "newsContext_hi": "आंध्र प्रदेश ने मंगमपेटा में रणनीतिक बैराइट्स भंडार बनाए।",
+      "question": "Mangampeta in Andhra Pradesh, which has been in the news for the creation of strategic mineral reserves for energy security and defence, is globally renowned for deposits of which mineral?",
+      "question_te": "శక్తి భద్రత మరియు రక్షణ కోసం వ్యూహాత్మక ఖనిజ నిల్వల ఏర్పాటు వార్తల్లో నిలిచిన ఆంధ్రప్రదేశ్‌లోని మంగంపేట, ఏ ఖనిజ నిక్షేపాలకు ప్రపంచవ్యాప్తంగా ప్రసిద్ధి చెందింది?",
+      "question_hi": "ऊर्जा सुरक्षा और रक्षा के लिए रणनीतिक खनिज भंडार के सृजन को लेकर चर्चा में रहा आंध्र प्रदेश का मंगमपेटा, किस खनिज के भंडारों के लिए विश्व स्तर पर प्रसिद्ध है?",
+      "options": [
+        "Bauxite",
+        "Barytes",
+        "Copper",
+        "Manganese"
+      ],
+      "options_te": [
+        "బాక్సైట్",
+        "బరైటీస్",
+        "రాగి (కాపర్)",
+        "మాంగనీస్"
+      ],
+      "options_hi": [
+        "बॉक्साइट",
+        "बैराइट्स",
+        "तांबा",
+        "मैंगनीज"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mangampeta is globally acclaimed for holding some of the largest reserves of barytes (barium sulfate), which is vital for oil/gas well drilling and strategic applications.",
+      "explanation_te": "మంగంపేట ప్రపంచంలోనే అతిపెద్ద బరైటీస్ (బేరియం సల్ఫేట్) నిల్వలను కలిగి ఉంది. ఇది చమురు/గ్యాస్ డ్రిల్లింగ్ మరియు వ్యూహాత్మక అనువర్తనాలకు অত্যন্ত కీలకం.",
+      "explanation_hi": "मंगमपेटा बैराइट्स (बेरियम सल्फेट) के सबसे बड़े भंडारों में से एक के लिए विश्व स्तर पर प्रशंसित है, जो तेल/गैस कुओं की ड्रिलिंग और रणनीतिक अनुप्रयोगों के लिए महत्वपूर्ण है।"
+    },
+    {
+      "id": "mcq-2027-01-02-02",
+      "articleId": "ca-2027-01-02-02",
+      "category": "Economy & Banking",
+      "region": "Andhra Pradesh",
+      "examTag": "APPSC Group-I Prelims",
+      "sourceName": "The Hindu Andhra Pradesh",
+      "sourceUrl": "https://www.thehindu.com/news/national/andhra-pradesh/new-year-celebrations-push-up-liquor-sales-in-andhra-pradesh-by-58-per-cent-on-zero-night/article71880010.ece",
+      "newsContext": "Andhra Pradesh recorded ₹272.20 crore liquor sales on Zero Night (Dec 31, 2026).",
+      "newsContext_te": "జీరో నైట్ (డిసెంబర్ 31, 2026) నాడు ఆంధ్రప్రదేశ్‌లో రూ. 272.20 కోట్ల మద్యం విక్రయాలు నమోదయ్యాయి.",
+      "newsContext_hi": "आंध्र प्रदेश में जीरो नाइट (31 दिसंबर 2026) को ₹272.20 करोड़ की शराब की बिक्री दर्ज की गई।",
+      "question": "What was the single-day liquor sales figure recorded in Andhra Pradesh on December 31, 2026 (Zero Night), which marked a 58% surge over regular days?",
+      "question_te": "సాధారణ రోజులతో పోలిస్తే 58% వృద్ధిని నమోదు చేస్తూ, డిసెంబర్ 31, 2026 (జీరో నైట్) నాడు ఆంధ్రప్రదేశ్‌లో నమోదైన ఒక్క రోజు మద్యం విక్రయాల మొత్తం ఎంత?",
+      "question_hi": "31 दिसंबर 2026 (जीरो नाइट) को सामान्य दिनों की तुलना में 58% की वृद्धि दर्ज करते हुए आंध्र प्रदेश में दर्ज की गई एक दिवसीय शराब की बिक्री का आंकड़ा कितना था?",
+      "options": [
+        "₹150.40 crore",
+        "₹210.50 crore",
+        "₹272.20 crore",
+        "₹315.80 crore"
+      ],
+      "options_te": [
+        "రూ. 150.40 కోట్లు",
+        "రూ. 210.50 కోట్లు",
+        "రూ. 272.20 కోట్లు",
+        "రూ. 315.80 కోట్లు"
+      ],
+      "options_hi": [
+        "₹150.40 करोड़",
+        "₹210.50 करोड़",
+        "₹272.20 करोड़",
+        "₹315.80 करोड़"
+      ],
+      "correctIndex": 2,
+      "explanation": "State excise records confirm that single-day liquor sales on December 31, 2026 touched ₹272.20 crore, a 58% jump, taking annual sales to ₹33,983 crore.",
+      "explanation_te": "డిసెంబర్ 31, 2026 నాడు ఒక్క రోజు మద్యం అమ్మకాలు రూ. 272.20 కోట్లకు (58% పెరుగుదల) చేరాయని, వార్షిక అమ్మకాలు రూ. 33,983 కోట్లకు చేరుకున్నాయని రాష్ట్ర ఎక్సైజ్ రికార్డులు ధృవీకరిస్తున్నాయి.",
+      "explanation_hi": "राज्य उत्पाद शुल्क रिकॉर्ड पुष्टि करते हैं कि 31 दिसंबर 2026 को एक दिन की शराब की बिक्री ₹272.20 करोड़ (58% की वृद्धि) तक पहुंच गई, जिससे वार्षिक बिक्री ₹33,983 करोड़ हो गई।"
+    },
+    {
+      "id": "mcq-2027-01-02-01",
+      "articleId": "ca-2027-01-02-01",
+      "category": "Polity & Governance",
+      "region": "Andhra Pradesh",
+      "examTag": "APPSC Group-II Screening (30M)",
+      "sourceName": "The Hindu Andhra Pradesh",
+      "sourceUrl": "https://www.thehindu.com/news/national/andhra-pradesh/acb-to-use-ai-to-track-assets-held-by-benamis-of-corrupt-officials-dg/article71880360.ece",
+      "newsContext": "ACB DG Atul Singh announced the deployment of AI to trace benami assets.",
+      "newsContext_te": "బినామీ ఆస్తులను ట్రేస్ చేయడానికి ఏఐని వినియోగిస్తామని ఏసీబీ డీజీ అతుల్ సింగ్ ప్రకటించారు.",
+      "newsContext_hi": "एसीबी डीजी अतुल सिंह ने बेनामी संपत्ति का पता लगाने के लिए AI के उपयोग की घोषणा की।",
+      "question": "Consider the following statements regarding the Anti-Corruption Bureau (ACB) of Andhra Pradesh in early 2027: \n1. The conviction rate achieved by the ACB touched 51.6% in 2026. \n2. The bureau announced plans to use Artificial Intelligence (AI) to track assets held by benamis of corrupt officials. \nWhich of the statements given above is/are correct?",
+      "question_te": "2027 ప్రారంభంలో ఆంధ్రప్రదేశ్ అవినీతి నిరోధక శాఖ (ACB) గురించిన క్రింది ప్రకటనలను పరిశీలించండి: \n1. 2026లో ఏసీబీ సాధించిన నేర నిరూపణ రేటు 51.6%. \n2. అవినీతి అధికారుల బినామీల ఆస్తులను ట్రాక్ చేయడానికి ఆర్టిఫిషియల్ ఇంటెలిజెన్స్ (AI) ఉపయోగించాలని బ్యూరో ప్రణాళిక ప్రకటించింది. \nపైన పేర్కొన్న ప్రకటనలలో ఏది/ఏవి సరైనది?",
+      "question_hi": "शुरुआती 2027 में आंध्र प्रदेश के भ्रष्टाचार निरोधक ब्यूरो (ACB) के संबंध में निम्नलिखित कथनों पर विचार करें: \n1. 2026 में एसीबी द्वारा प्राप्त दोषसिद्धि दर 51.6% थी। \n2. ब्यूरो ने भ्रष्ट अधिकारियों के बेनामी लोगों के पास मौजूद संपत्तियों को ट्रैक करने के लिए आर्टिफिशियल इंटेलिजेंस (AI) का उपयोग करने की योजना की घोषणा की। \nउपरोक्त में से कौन सा/से कथन सही है/हैं?",
+      "options": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_te": [
+        "1 మాత్రమే",
+        "2 మాత్రమే",
+        "1 మరియు 2 இரண்டும்",
+        "1 లేదా 2 ఏదీ కాదు"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "दोनों 1 और 2",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation": "Both statements are factually verified from the official ACB briefing. The conviction rate in 2026 stood at 51.6%, and DG Atul Singh announced the deployment of AI to trace benami assets across disproportionate asset cases.",
+      "explanation_te": "అధికారిక ఏసీబీ సమాచారం ప్రకారం రెండు ప్రకటనలు వాస్తవంగా ధృవీకరించబడ్డాయి. 2026లో నేర నిరూపణ రేటు 51.6%గా ఉంది మరియు అక్రమాస్తుల కేసులలో బినామీ ఆస్తులను గుర్తించడానికి ఏఐని ఉపయోగించనున్నట్లు డీజీ అతుల్ సింగ్ ప్రకటించారు.",
+      "explanation_hi": "आधिकारिक एसीबी ब्रीफिंग से दोनों कथन तथ्यात्मक रूप से सत्यापित हैं। 2026 में दोषसिद्धि दर 51.6% थी, और डीजी अतुल सिंह ने अनुपातहीन संपत्ति मामलों में बेनामी संपत्ति का पता लगाने के लिए AI के उपयोग की घोषणा की।"
+    },
     {
       "id": "mcq-2027-01-01-04",
       "articleId": "ca-2027-01-01-04",
